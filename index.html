@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning AI together</title>
+<meta name="claude:search" content="A bright, accessible learning platform for a workshop on using AI safely at a Nepali NGO. Session one, What is AI, runs as one flow: big one-idea slides and phone-friendly activities come one after another, one per screen, with Next. Guess the next word, an AI-or-not game, rating a Nepali answer, a confidence check-in and a short quiz. Warm cream background with soft lavender and peach glows, plum and coral accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffbf7;--ink:#2c1210;--mute:#5b4a4e;--acc:#cc3326;--coral:#ef473a;--plum:#5c0a26;--lav:#5e46b0;--soft:#f4ece8;--field:#ffffff;--edge:#9e8c90;--line:#e6dcdd;--tint:rgba(44,18,16,.06);--sun:#faf6c4;--ok:#3f7d2c;--no:#cc3326;--fs:18px;
+--page:radial-gradient(45% 50% at 30% 32%,rgba(175,158,215,.3),transparent 72%) fixed,radial-gradient(45% 50% at 72% 68%,rgba(253,201,180,.45),transparent 72%) fixed,radial-gradient(70% 70% at 50% 50%,rgba(253,230,136,.2),transparent 80%) fixed,#fffbf7}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.6 Mukta,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0 0 .4em}
+p{max-width:62ch}a{color:var(--acc)}
+button{font:inherit;color:var(--ink);cursor:pointer;min-height:48px;border-radius:999px;border:0;background:var(--tint);padding:8px 20px;font-weight:600}
+button:hover{background:rgba(44,18,16,.11)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* frame */
+.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(16px,4vw,40px);border-bottom:1px solid var(--line);background:rgba(255,251,247,.85);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--coral);box-shadow:10px 0 0 var(--lav);margin-right:10px;flex:none}
+.tools{display:flex;gap:8px;align-items:center}
+.tools button{min-height:44px;padding:4px 14px;font-size:.95rem}
+.tools .pres{background:var(--plum);color:#fff}.tools .pres:hover{background:#470719}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:560px){.brand span.t{display:none}}
+
+/* steps */
+#main{position:relative;overflow:hidden;container-type:size}
+.step{position:absolute;inset:0;display:none;overflow-y:auto;padding:clamp(18px,4vh,48px) clamp(18px,5vw,64px)}
+.step.on{display:flex;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateX(18px)}}
+.step.back{animation-name:inb}@keyframes inb{from{opacity:0;transform:translateX(-18px)}}
+.in{margin:auto;width:100%;max-width:880px}
+.step h2{font-size:clamp(30px,5.4vw,52px);color:var(--plum)}
+.lead{font-size:1.15rem;color:var(--mute);margin:0 0 1rem}
+.small{font-size:.95rem;color:var(--mute)}
+.num{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 14px;border-radius:999px;background:var(--plum);color:#fff;font-weight:800;font-size:1rem;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{font-size:1.05rem;margin:12px 0 0}
+
+/* slide steps: one big idea, full screen */
+#deck{position:fixed;inset:0;background:#2c1210;z-index:50;display:none;place-items:center}
+#deck.on{display:grid}
+.stage{width:min(100vw,177.78vh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:size}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3cqh;padding:6cqh 8cqw;background:#ffffff}
+.slide.on{display:flex;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(1.5cqh)}}
+.dots{position:absolute;bottom:2.5cqh;left:0;right:0;display:flex;justify-content:center;gap:1cqh;z-index:3}
+.dots i{width:1.1cqh;height:1.1cqh;border-radius:50%;background:#9e8c90;opacity:.55}.dots i.on{opacity:1;background:var(--coral)}
+.dk{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:60;flex-wrap:wrap;justify-content:flex-end}
+.dk button{background:rgba(44,18,16,.78);color:#fffbf7;min-height:44px;font-size:15px}.dk button:hover{background:rgba(44,18,16,.95)}
+.dk #dback{background:var(--coral)}
+.navz{position:absolute;top:0;bottom:0;width:30%;background:transparent;border:0;border-radius:0;z-index:2;min-height:0}.navz:hover{background:transparent}
+.navz.l{left:0}.navz.r{right:0}
+
+.slide .tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqh 2cqw;width:88cqw;text-align:left}
+.slide .tl div{background:#fff;border-radius:2cqh;padding:1.6cqh 1.6cqw;font-size:3cqh;line-height:1.25;color:var(--mute);border-left:.8cqh solid var(--lav)}
+.slide .tl b{display:block;font-size:4.2cqh;color:var(--ink);line-height:1.1}
+.slide .tl.nepal div{border-left-color:var(--acc);font-size:3.4cqh}.slide .tl.nepal{width:84cqw;gap:2.4cqh 2cqw}
+.slide .tl.im div{display:grid;grid-template-columns:8.6cqw 1fr;gap:0 1.2cqw;align-items:center}.slide .tl.im{gap:1.5cqh 1.6cqw}.slide .tl.im img{width:8.6cqw;height:13.5cqh;object-fit:cover;border-radius:1.4cqh;display:block}.slide .tl.im img.ct{object-fit:contain}.slide .tl.im b{font-size:3.7cqh}.slide .tl.im div{font-size:2.75cqh;padding:1.3cqh 1.2cqw}.slide .tl.im.nepal div{font-size:3.1cqh}.slide .tl.im.nepal img{height:17cqh}
+.slide .tl div.hot{border-left-color:var(--coral)}.slide .tl div.hot b{color:var(--acc)}
+.slide .chips{display:flex;flex-wrap:wrap;gap:1.4cqh;justify-content:center;max-width:80cqw}
+.slide .chips span{background:#fff;border:.3cqh solid var(--line);border-radius:999px;padding:1.2cqh 2.4cqw;font-size:3.6cqh;font-weight:600;color:var(--ink)}
+.slide .cols{display:grid;gap:2cqw;width:86cqw}
+.slide .cols.c2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:70cqw}.slide .cols.c2 p{font-size:4.4cqh;font-weight:800;color:var(--ink);margin:.6cqh 0}.slide .cols.c2 h3{font-size:6cqh}
+.slide .cols.c1{grid-template-columns:1fr;width:38cqw;gap:1.6cqh}.slide .cols.c1 div{padding:1.8cqh 2cqw}.slide .cols.c1 h3{font-size:4.4cqh;margin:0}.slide .cols.c1 p{font-size:3.2cqh}
+.slide .cols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.slide .cols.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.slide .cols div{background:#fff;border-radius:2.6cqh;padding:3cqh 2cqw;text-align:left;border:.3cqh solid var(--line)}
+.slide .cols h3{font-size:5cqh;margin:0 0 1cqh;color:var(--plum);line-height:1.05}
+.slide .cols p{font-size:3.3cqh;max-width:none;margin:0}
+.slide .cols .st{margin-top:1.6cqh;font-weight:800;color:var(--ink)}
+.slide .cols div.now{border-color:var(--coral);box-shadow:0 0 0 .5cqh rgba(239,71,58,.25)}.slide .cols div.now .st{color:var(--acc)}
+.slide .flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1.2cqh 1.2cqw;max-width:90cqw}
+.slide .flow span{background:#fff;border:.3cqh solid var(--line);border-radius:2cqh;padding:1.6cqh 1.6cqw;font-size:3.4cqh;font-weight:800;color:var(--ink);line-height:1.2}
+.slide .flow span.you{background:var(--plum);color:#fff;border-color:var(--plum)}
+.slide .flow.ag span{font-size:3cqh;padding:1.4cqh 1.2cqw}.slide .flow.ag{flex-wrap:nowrap;gap:.8cqw}
+.slide .flow i{font-style:normal;font-size:4.4cqh;color:var(--acc);font-weight:800}
+.slide .flow.big{flex-wrap:nowrap}.slide .flow.big span{display:grid;gap:.6cqh;max-width:26cqw;font-size:4cqh;padding:2.4cqh 2cqw}
+.slide .flow small{font-size:2.8cqh;font-weight:600;color:var(--mute)}.slide .flow span.you small{color:#fdc9b4}
+
+.slide .pic{display:block;width:auto;max-width:60cqw;object-fit:contain}
+.slide .side{display:flex;align-items:center;gap:5cqw;max-width:88cqw}
+.slide .side h2{max-width:52cqw}
+.slide .shots{display:flex;align-items:center;gap:4cqw}
+.slide .shots img{width:auto;border-radius:1.6cqh;box-shadow:0 1cqh 4cqh rgba(44,18,16,.15)}
+.slide .loop4{display:flex;align-items:center;gap:1.4cqw}
+.slide .loop4 .box{border:.35cqh solid var(--ink);border-radius:2.4cqh;padding:2cqh 1.4cqw;display:grid;justify-items:center;gap:1.4cqh;width:19cqw;height:34cqh;align-content:center}
+.slide .loop4 .box>img{height:20cqh;max-width:17cqw;object-fit:contain}
+.slide .loop4 .senses{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqh;justify-items:center;align-items:center}
+.slide .loop4 .senses img{height:8.5cqh;max-width:5.5cqw;object-fit:contain}
+.slide .loop4 b,.slide .loop6 b{font-size:4cqh;font-weight:800;color:var(--ink)}
+.slide .loop4 i,.slide .loop6 i{font-style:normal;font-size:5cqh;font-weight:800;color:var(--acc)}
+.slide .loop6{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:4cqh 2cqw;align-items:center;justify-items:center;width:78cqw}
+.slide .loop6>div{display:grid;justify-items:center;gap:1cqh}
+.slide .loop6 img{height:20cqh;width:auto}
+.slide .loop6>div:nth-of-type(4){grid-column:1}
+.slide .flow span.pics{display:grid;justify-items:center;background:#fff}
+.slide .flow span.pics img{width:auto}
+
+.slide .rv{visibility:hidden;opacity:0}
+.slide .rv.shown{visibility:visible;opacity:1;transition:opacity .35s ease}
+.slide .ans{font-size:max(17px,min(4.6cqh,4.4cqw));font-weight:800;color:var(--acc)}
+.slide .stack{position:relative;height:48cqh;aspect-ratio:260/320}
+.slide .stack svg{position:absolute;inset:0;height:100%;width:100%;max-width:none}
+/* talk cards in the activity flow */
+.talk{background:var(--plum);color:#fff;border-radius:26px;padding:clamp(24px,6vh,56px) clamp(22px,5vw,56px);background-image:radial-gradient(60% 70% at 85% 15%,rgba(239,71,58,.4),transparent 70%),radial-gradient(50% 60% at 10% 90%,rgba(94,70,176,.5),transparent 70%)}
+.talk .tag{font-weight:600;color:#fdc9b4;font-size:1.05rem}
+.talk h2{color:#fffbf7;margin:.15em 0 .3em}.talk h2.big{font-size:clamp(46px,9vw,96px)}
+.talk .pk{color:#fdc9b4}
+.talk p{color:#f4ece8;font-size:1.15rem;margin:0}
+.talk .open{margin-top:22px;background:var(--coral);color:#fff;font-size:1.15rem;min-height:56px;padding:8px 28px}.talk .open:hover{background:var(--acc)}
+.talk .look{font-size:.95rem;margin-top:14px;color:#fdc9b4}
+.slide h2{font-size:max(28px,min(11cqh,8.6cqw));line-height:1.04;letter-spacing:-.02em;margin:0;max-width:88cqw;color:var(--ink)}
+.slide h2.xl{font-size:min(17cqh,13cqw)}
+.slide h2.md{font-size:max(24px,min(8cqh,7cqw))}
+.slide p{font-size:max(17px,min(4.6cqh,4.4cqw));line-height:1.3;color:var(--mute);margin:0;max-width:72cqw}
+.slide .pk{color:var(--acc)}
+.slide svg{height:min(44cqh,60cqw);width:auto;max-width:84cqw}
+.slide .tag{font-size:max(15px,min(3.4cqh,4cqw));font-weight:600;color:var(--plum)}
+.slide ul{list-style:none;margin:0;padding:0;font-size:min(6.6cqh,6.4cqw);font-weight:800;line-height:1.3;color:var(--ink)}
+
+/* check-in */
+.ci{display:grid;gap:18px;margin-top:6px}
+.ci .qn{font-size:clamp(20px,3.2vw,26px);font-weight:800;margin:0 0 8px;line-height:1.2}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.five button{padding:0;font-size:1.15rem}
+.five button.pick{background:var(--lav);color:#fff}
+.ends{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute);margin-top:4px}
+
+/* mentimeter */
+[hidden]{display:none!important}
+.mq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;margin:8px 0 14px}
+.qr{background:#fff;border-radius:20px;padding:10px;border:1px solid var(--line);width:min(42vh,340px)}.qr svg{display:block;width:100%;height:auto}
+.mq a.open{display:inline-block;background:var(--coral);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 24px}
+.mq a.open.alt{background:var(--lav)}.lnk{background:none;padding:6px 0;min-height:0;text-decoration:underline;color:var(--mute);font-weight:500}.lnk:hover{background:none;color:var(--ink)}
+@media(max-width:900px){.mq a.open.alt{display:none}}
+@media(max-width:700px){.mq{grid-template-columns:1fr}.qr{display:none}.mq a.open{font-size:1.15rem;padding:14px 28px}
+.bm .bars div{grid-template-columns:104px minmax(0,1fr) 20px!important;gap:10px;font-size:.95rem;line-height:1.2}.bm .bars{gap:5px;margin-top:12px}.bm .bars i{height:20px}.bm .msg{font-size:.95rem;line-height:1.35;margin-top:10px}.bm .small{margin:0}.bm .nextcard{margin-top:8px}}
+#g1s span{display:inline-block;min-width:2.6em;height:.9em}
+.menti.alt .mq{display:none}
+/* spot the AI */
+.spot{padding:clamp(12px,2.4vh,22px) clamp(14px,2.6vw,26px)}
+.spot .sp{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;justify-items:center}.spot .sp.one{grid-template-columns:1fr}
+.spot .ph{position:relative;display:block;padding:0;background:none;border-radius:16px;min-height:0;max-width:100%;border:4px solid transparent}
+.spot .ph img{display:block;max-width:100%;max-height:min(46vh,calc(100vh - 500px));width:auto;border-radius:12px}
+.spot .ph.pick{border-color:var(--plum);background:none}.spot button.ph.pick{color:inherit}
+.spot .ph em{position:absolute;left:10px;top:10px;font-style:normal;font-weight:800;background:#fff;color:var(--ink);border-radius:999px;padding:4px 14px;font-size:1.15rem;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.spot .ph i{position:absolute;right:10px;bottom:10px;font-style:normal;font-weight:800;color:#fff;border-radius:999px;padding:5px 16px;font-size:1.15rem;background:var(--ok)}.spot .ph i.ai{background:var(--acc)}
+.spot .row{margin-top:12px;align-items:center}.spot .why{margin:10px 0 0;min-height:0;max-width:none}.spot .nextcard{margin-top:0;flex:0 1 auto}
+.step[data-t="Spot the AI"] h2{margin-bottom:8px;font-size:clamp(26px,3.4vw,40px)}.step[data-t="Spot the AI"] .num{display:none}.spot .big3{display:grid;gap:10px;margin:0 0 14px;padding:0;list-style:none}.spot .big3 li{background:var(--soft);border-radius:14px;padding:12px 16px;font-size:1.1rem}
+@media(max-width:600px){.spot .sp{grid-template-columns:1fr;gap:6px}.spot .ph img{max-height:calc(50vh - 190px)}.spot .sp.one .ph img{max-height:calc(100vh - 430px)}.spot.opn .ph img{max-height:calc(50vh - 215px)}.spot.opn .sp.one .ph img{max-height:calc(100vh - 470px)}.spot .ct{margin-bottom:6px}.spot .ph em,.spot .ph i{font-size:.95rem;padding:2px 11px}.spot .row button{min-height:46px;flex:1 1 120px}.spot .why{font-size:.95rem;line-height:1.35}}
+/* beat the machine */
+.sent{font-size:clamp(23px,3.4vw,38px);font-weight:800;line-height:1.15;margin:10px 0 16px}
+.sent span{color:var(--acc);border-bottom:4px solid var(--coral)}
+input[type=text]{font:inherit;font-size:1.1rem;padding:12px 18px;border-radius:999px;border:1.5px solid var(--edge);background:var(--field);color:var(--ink);flex:1 1 200px}
+.go{background:var(--coral);color:#fff}.go:hover{background:var(--acc)}
+.bars{margin-top:18px;display:grid;gap:8px}
+.bars div{display:grid;grid-template-columns:118px minmax(0,1fr) 28px;gap:12px;align-items:center;font-weight:600}
+.bars i{height:26px;border-radius:999px;background:var(--coral);transform-origin:left;animation:grow .6s ease-out both}
+.bars .you i{background:var(--lav)}
+@keyframes grow{from{transform:scaleX(0)}}
+.bm{display:grid;gap:8px 40px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:860px){.bm{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.bm .bars{margin-top:0}}
+
+/* AI or not */
+.flash{background:var(--field);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vh,36px) clamp(20px,4vw,36px);box-shadow:0 14px 40px rgba(44,18,16,.08)}
+.flash .ct{font-size:.95rem;color:var(--mute);margin:0 0 10px}
+.flash .item{font-size:clamp(24px,4.4vw,36px);font-weight:800;line-height:1.2;margin:0 0 20px}
+.flash .row button{flex:1 1 140px;font-size:1.1rem;min-height:56px}
+.flash button.pick{background:var(--plum);color:#fff}
+.flash .why{font-size:1.05rem;margin:16px 0 0;min-height:1.6em}
+.flash.right{border-color:var(--ok);box-shadow:0 0 0 3px rgba(63,125,44,.25)}.flash.wrong{border-color:var(--no);box-shadow:0 0 0 3px rgba(204,51,38,.2)}
+.nextcard{margin-top:14px;background:var(--lav);color:#fff}.nextcard:hover{background:#4b3790}
+
+/* would you print */
+.demo{background:var(--sun);border-radius:22px;padding:18px 22px}
+.demo p{margin:.2em 0}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:12px}
+.scale button{padding:0}
+.scale button.pick{background:var(--coral);color:#fff}
+@media(max-width:480px){.scale{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* quiz */
+.q p.qq{font-size:clamp(24px,4.2vw,34px);font-weight:800;line-height:1.2;margin:6px 0 18px}
+.q .opts{display:grid;gap:10px}
+.q .opts button{text-align:start;border-radius:18px;padding:14px 18px;background:var(--field);border:1.5px solid var(--line);font-size:1.1rem}
+.q .opts button.pick{background:var(--plum);color:#fff;border-color:var(--plum)}
+.fb{font-size:1.05rem;margin-top:14px}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+
+/* recap */
+.truths{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.truths div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--field);border:1px solid var(--line);border-radius:18px;padding:16px}
+.truths b{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--lav);color:#fff;font-size:1.3rem}
+.truths h3{font-size:1.2rem;margin:4px 0 2px}.truths p{margin:0;color:var(--mute);font-size:1rem}
+
+/* footer */
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px clamp(16px,4vw,40px) max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(255,251,247,.9);backdrop-filter:blur(8px)}
+.foot button{min-width:110px}
+.foot #nx{background:var(--coral);color:#fff}.foot #nx:hover{background:var(--acc)}
+.foot button:disabled{opacity:.35;cursor:default}
+.prog{display:grid;gap:6px;justify-items:center;text-align:center}
+.prog .track{width:100%;max-width:420px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .track i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--lav));border-radius:99px;transition:width .3s}
+.prog span{font-size:.9rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:480px){.foot button{min-width:0;padding:8px 16px}}
+
+/* small screens */
+@media (max-width:600px){
+ .bar{padding:8px 14px}.tools button{min-height:40px;padding:2px 12px}
+ .step{padding:14px 16px}
+ .step h2{font-size:27px;margin-bottom:.25em}
+ .lead{font-size:1rem;margin-bottom:.6rem;line-height:1.4}
+ .num{height:30px;min-width:30px;font-size:.85rem;margin-bottom:8px;padding:0 10px}
+ .ci{gap:12px}.ci .qn{font-size:19px}
+ .sent{font-size:23px;margin:4px 0 10px}
+ input[type=text]{padding:10px 14px;font-size:1rem}
+ .bars{gap:5px;margin-top:12px}.bars div{grid-template-columns:56px minmax(0,1fr) 40px;font-size:.95rem}.bars i{height:18px}
+ .msg{font-size:.95rem;line-height:1.4;margin-top:8px}
+ .flash{padding:16px}.flash .item{font-size:22px;margin-bottom:12px}.flash .row button{min-height:48px}.flash .why{font-size:.95rem;margin-top:10px;line-height:1.4}.nextcard{margin-top:10px}
+ .demo{padding:12px 14px;font-size:.95rem;line-height:1.4}
+ .scale{gap:5px;margin-top:8px}.scale button{min-height:44px}
+ .truths{gap:8px}.truths div{padding:10px 12px;grid-template-columns:36px minmax(0,1fr);gap:10px;border-radius:14px}.truths b{width:36px;height:36px;font-size:1rem;border-radius:10px}.truths h3{font-size:1.02rem;margin:2px 0 0}.truths p{font-size:.9rem;line-height:1.35}
+ .q p.qq{font-size:22px;margin-bottom:12px}.q .opts button{padding:10px 14px;font-size:1rem;min-height:48px}
+ .foot{padding:8px 12px max(8px,env(safe-area-inset-bottom));gap:10px}
+}
+@media (max-width:600px) and (max-height:700px){
+ .lead{display:none}.truths p{display:none}
+ label[for=g1]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .bars i{height:15px}.bars{gap:3px}.msg .small{display:none}
+}
+@media (max-height:640px){#rl{display:none}}
+.sess{font-size:.9rem;font-weight:600;color:var(--plum);text-decoration:none;padding:6px 10px;border-radius:999px;background:var(--tint)}@media(max-width:560px){.sess{display:none}}
+.talk a.open{display:inline-block;text-decoration:none;line-height:40px}
+.tools a.help{display:inline-grid;place-items:center;min-height:44px;padding:4px 14px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none;font-size:.95rem}@media (max-width:560px){.tools{gap:6px}.tools button,.tools a.help{padding:4px 11px}}.slide .gloss.g3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:560px){.brand span{white-space:nowrap}.bar{padding-left:12px;padding-right:10px}.bar .tools a.help,.bar .tools button{padding:4px 9px;font-size:.88rem}}.five button{line-height:1.1}.five button small{display:block;font-size:.78rem;font-weight:600}.five{grid-auto-rows:1fr}.bar .tools a.help{white-space:nowrap}@media(max-width:420px){.five{gap:5px}.five button small{font-size:.68rem}.five button{padding:4px 0;border-radius:16px}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="app">
+<header class="bar">
+<div class="brand"><span class="dot"></span><span class="t">Learning AI together</span><span style="font-weight:600">· Session 1</span></div>
+<div class="tools">
+<a class="sess" href="session2.html">Session 2 →</a><a class="help" href="session5.html#start">Help</a><button id="txt" aria-label="Make text bigger">A+</button>
+<a class="help" href="resources.html">Resources</a>
+</div>
+</header>
+
+<main id="main">
+
+<section class="step" data-t="Welcome">
+<div class="in"><div class="talk hero">
+<span class="tag">Session 1 of 6</span>
+<h2 class="big">What is <span class="pk">AI</span>?</h2>
+<p>No jargon. How it works, and where it goes wrong. Press <b>Next</b> to begin.</p>
+</div></div>
+</section>
+
+<section class="step" data-t="Check-in">
+<div class="in">
+<span class="num">Check-in</span>
+<h2>Before we start</h2>
+<p class="lead">Two quick questions. No names.</p>
+<div class="menti" id="menti"></div>
+<div id="cibox"><div class="ci" id="ci">
+<div><p class="qn">How sure are you using AI tools?</p><div class="five" data-k="use" role="group" aria-label="How sure are you using AI tools, 1 to 5"></div></div>
+<div><p class="qn">How sure are you that you can tell when AI is wrong?</p><div class="five" data-k="judge" role="group" aria-label="How sure are you that you can tell when AI is wrong, 1 to 5"></div></div>
+</div>
+<p class="msg" id="cim" aria-live="polite"></p></div>
+</div>
+</section>
+
+<section class="step" data-t="Spot the AI">
+<div class="in">
+<span class="num">Warm-up</span>
+<h2>Spot the AI</h2>
+<div class="flash spot" id="spot" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="step" data-t="Beat the machine">
+<div class="in">
+<span class="num">Warm-up</span>
+<h2>Beat the machine</h2>
+<p class="lead">Finish the sentence with one word. Can the machine guess it, too?</p>
+<div class="bm"><div>
+<p class="ct small" id="g1c"></p><p class="sent" id="g1s"></p>
+<div class="row"><label for="g1" class="small" style="flex-basis:100%">Your word</label><input type="text" id="g1" autocomplete="off" placeholder="Type one word"><button class="go" id="g1b">Reveal</button></div>
+</div><div>
+<div class="bars" id="g1o" aria-live="polite"></div>
+<p class="msg" id="g1m"></p><button class="nextcard" id="g1n" hidden>Next sentence</button>
+</div></div>
+</div>
+</section>
+
+<section class="step" data-t="Talk: What is AI?">
+<div class="in"><div class="talk">
+<span class="tag">Talk 1</span>
+<h2>What is AI?</h2>
+<p>A short history, in the world and in Nepal. How you and AI learn from patterns (with four puzzles), the AI you already use, and the three kinds.</p>
+<button class="open" data-p="a">▶ Present slides</button>
+<p class="look">On your phone? Look up at the big screen. Press Next when we're done.</p>
+</div></div>
+</section>
+
+<section class="step" data-t="AI or not?">
+<div class="in">
+<span class="num">Activity</span>
+<h2>AI or not?</h2>
+<p class="lead">AI learned a pattern from examples. Not AI follows rules someone wrote.</p>
+<div class="flash" id="flash" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="step" data-t="Talk: How a chatbot works">
+<div class="in"><div class="talk">
+<span class="tag">Talk 2</span>
+<h2>How a chatbot works</h2>
+<p>Where a chatbot learned, how it writes, and a live demo.</p>
+<button class="open" data-p="b">▶ Present slides</button>
+<p class="look">On your phone? Look up at the big screen. Press Next when we're done.</p>
+</div></div>
+</section>
+
+<section class="step q" data-t="Check yourself" id="q0"></section>
+
+<section class="step" data-t="Talk: Remember, and choose">
+<div class="in"><div class="talk">
+<span class="tag">Talk 3</span>
+<h2>Remember, and choose</h2>
+<p>Four things to remember, good at and bad at, and why it is your choice.</p>
+<button class="open" data-p="c">▶ Present slides</button>
+<p class="look">On your phone? Look up at the big screen. Press Next when we're done.</p>
+</div></div>
+</section>
+
+<section class="step" data-t="Four things to remember">
+<div class="in">
+<span class="num">Remember</span>
+<h2>Four things to remember</h2>
+<div class="truths">
+<div><b>1</b><span><h3>Fluent is not the same as true.</h3><p>It writes like an expert even when it's guessing.</p></span></div>
+<div><b>2</b><span><h3>Same question, different answer.</h3><p>If two answers disagree, at least one is wrong.</p></span></div>
+<div><b>3</b><span><h3>It may not know recent news.</h3><p>Its knowledge stops at a date, unless it searches.</p></span></div>
+<div><b>4</b><span><h3>What you type leaves the room.</h3><p>It goes to a company. More in the next session.</p></span></div>
+</div>
+</div>
+</section>
+
+<section class="step tall" data-t="Cheat sheet">
+<div class="in"><span class="num">Session 1 on one page</span><h2>Cheat sheet</h2><div id="sheet"></div></div>
+</section>
+
+<section class="step tall" data-t="Read and watch">
+<div class="in"><span class="num">For home</span><h2>Read and watch more</h2><div id="reads"></div></div>
+</section>
+
+<section class="step" data-t="Up next">
+<div class="in"><div class="talk">
+<span class="tag">Up next · Session 2</span>
+<h2>How to talk to it. <span class="pk">Safely.</span></h2>
+<p>How to ask it well, and how to set it up so it doesn't keep what it shouldn't.</p>
+<a class="open" href="session2.html">Go to Session 2 →</a>
+</div></div>
+</section>
+</main>
+
+<nav class="foot" aria-label="Steps">
+<button id="bk" aria-label="Previous">← Back</button>
+<div class="prog"><div class="track"><i id="pbar"></i></div><span id="plabel" aria-live="polite"></span></div>
+<button id="nx" aria-label="Next">Next →</button>
+</nav>
+</div>
+
+<div id="deck" role="dialog" aria-modal="true" aria-label="Slides">
+<div class="stage" id="stage">
+<button class="navz l" id="zl" aria-label="Previous slide"></button><button class="navz r" id="zr" aria-label="Next slide"></button>
+<!-- ===== TALK 1 · What is AI? (part a) ===== -->
+<div class="slide" data-p="a">
+<img class="pic" src="img/robot.webp" alt="" style="height:38cqh">
+<span class="tag">Talk 1</span>
+<h2 class="xl">What is <span class="pk">AI</span>?</h2>
+</div>
+
+<div class="slide" data-p="a">
+<div class="side"><img class="pic" src="img/mccarthy.webp" alt="Photo of John McCarthy" style="height:50cqh">
+<div style="text-align:left"><span class="tag">Where the name comes from</span>
+<h2 class="md" style="text-align:left">“The science and engineering of making <span class="pk">intelligent machines</span>.”</h2>
+<p style="margin-top:2cqh">John McCarthy, who named the field. First AI meeting: Dartmouth College, USA, 1956.</p></div></div>
+</div>
+<div class="slide" data-p="a">
+<span class="tag">70 years in one slide</span>
+<div class="tl im">
+<div><img src="img/h-bombe.webp" alt=""><span><b>1950</b>Alan Turing asks: can machines think?</span></div>
+<div><img src="img/h-dart.webp" alt=""><span><b>1956</b>The name “artificial intelligence”</span></div>
+<div><img src="img/h-eliza.webp" alt=""><span><b>1966</b>ELIZA, one of the first chatbots</span></div>
+<div><img src="img/h-snow.webp" alt=""><span><b>1970s–80s</b>“AI winters”: hope and money run out</span></div>
+<div><img src="img/h-deep.webp" alt=""><span><b>1997</b>Deep Blue beats the world chess champion</span></div>
+<div><img src="img/h-phone.webp" alt=""><span><b>2011</b>Siri arrives on phones</span></div>
+<div><img src="img/h-go.webp" alt=""><span><b>2016</b>AlphaGo wins at Go. Tay chatbot pulled for racist, sexist posts</span></div>
+<div><img src="img/transformer.webp" alt="" class=ct><span><b>2017</b>The transformer, the engine of today's chatbots</span></div>
+<div class="hot"><img src="img/h-chat.webp" alt=""><span><b>2022</b>ChatGPT. AI goes mainstream</span></div>
+</div>
+</div>
+<div class="slide" data-p="a">
+<span class="tag">And in Nepal</span>
+<div class="tl nepal im">
+<div><img src="img/h-key.webp" alt=""><span><b>2013</b>Google Translate adds Nepali. Early results are rough</span></div>
+<div><img src="img/robot.webp" alt="" class=ct><span><b>2018</b>Ginger, a Nepal-built robot waiter, serves in Kathmandu. Speaks Nepali and English</span></div>
+<div><img src="img/book.webp" alt="" class=ct><span><b>Late 2010s</b>NAAMII, a Nepali AI research institute, starts a yearly AI school</span></div>
+<div><img src="img/h-nbh.webp" alt="" class=ct><span><b>2024</b>Google Translate adds Nepal Bhasa (Newari)</span></div>
+<div><img src="img/h-singha.webp" alt=""><span><b>2024</b>Government's first AI concept paper</span></div>
+<div class="hot"><img src="img/h-flag.svg" alt="" class=ct><span><b>2025</b>National AI Policy 2082 approved. A National AI Centre is planned</span></div>
+</div>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">You</span>
+<div class="loop4">
+<div class="box"><div class="senses"><img src="img/ear.webp" alt="ear"><img src="img/eyes.webp" alt="eyes"><img src="img/nose.webp" alt="nose"><img src="img/tongue.webp" alt="tongue"><img src="img/hand.webp" alt="hand"></div><b>Sense</b></div>
+<i>→</i>
+<div class="box"><img src="img/brain.webp" alt="brain"><b>Think</b></div>
+<i>→</i>
+<div class="box"><img src="img/faces.webp" alt="three faces: happy, shocked, crying"><b>React</b></div>
+<i>→</i>
+<div class="box"><img src="img/bulb.webp" alt="light bulb"><b>Learn</b></div>
+</div>
+<p>See, hear, smell, taste, touch. Then think, react, learn.</p>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Read it aloud</span>
+<h2 class="md">Bnurs are pveretnable wehn fmiliaes keep hot wtaer out of cihldren's raech.</h2>
+<p class="rv ans">Burns are preventable when families keep hot water out of children's reach.</p>
+</div>
+<div class="slide" data-p="a">
+<span class="tag">Fill in the gaps</span>
+<h2 class="md">Ev_ry m_nth, M_ya k_eps h_r s_vings in the b _ _ _ .</h2>
+<p class="rv ans">… in the <b>book</b>. Between the pages, at home. Did you say “bank”?</p>
+</div>
+<div class="slide" data-p="a">
+<span class="tag">What is this?</span>
+<div class="stack">
+<svg viewBox="0 0 260 320" role="img" aria-label="Broken outline of a shape">
+<path d="M20 12 L210 168 L95 168 L230 306 L20 306 Z" fill="none" stroke="#2c1210" stroke-width="7" stroke-dasharray="34 22" stroke-linejoin="round"/>
+</svg>
+<svg class="rv" viewBox="0 0 260 320" role="img" aria-label="The flag of Nepal">
+<path d="M20 12 L210 168 L95 168 L230 306 L20 306 Z" fill="#dc143c" stroke="#003893" stroke-width="12" stroke-linejoin="round"/>
+<path d="M50 112 A28 28 0 0 0 106 112 A28 18 0 0 1 50 112Z" fill="#fff"/><path d="M62 106 A16 16 0 0 1 94 106Z" fill="#fff"/><path d="M92.9 100.3L104.5 100.7L94.0 105.6ZM89.6 95.0L100.4 91.0L92.6 99.5ZM84.5 91.4L93.0 83.6L89.0 94.4ZM78.4 90.0L83.3 79.5L83.7 91.1ZM72.3 91.1L72.7 79.5L77.6 90.0ZM67.0 94.4L63.0 83.6L71.5 91.4ZM63.4 99.5L55.6 91.0L66.4 95.0ZM62.0 105.6L51.5 100.7L63.1 100.3Z" fill="#fff"/>
+<circle cx="78" cy="240" r="17" fill="#fff"/><path d="M93.7 236.8L108.0 240.0L93.7 243.2ZM90.0 229.4L104.0 225.0L93.2 234.9ZM83.1 224.8L93.0 214.0L88.6 228.0ZM74.8 224.3L78.0 210.0L81.2 224.3ZM67.4 228.0L63.0 214.0L72.9 224.8ZM62.8 234.9L52.0 225.0L66.0 229.4ZM62.3 243.2L48.0 240.0L62.3 236.8ZM66.0 250.6L52.0 255.0L62.8 245.1ZM72.9 255.2L63.0 266.0L67.4 252.0ZM81.2 255.7L78.0 270.0L74.8 255.7ZM88.6 252.0L93.0 266.0L83.1 255.2ZM93.2 245.1L104.0 255.0L90.0 250.6Z" fill="#fff"/>
+</svg>
+</div>
+<p class="rv ans">Nepal's flag. A broken outline was enough, because you have seen it all your life.</p>
+</div>
+<div class="slide" data-p="a">
+<span class="tag">What do you see?</span>
+<svg viewBox="0 0 300 300" style="height:46cqh" role="img" aria-label="A white wall plate with two small round holes above one large round hole">
+<rect x="30" y="30" width="240" height="240" rx="34" fill="#fff" stroke="#2c1210" stroke-width="7"/>
+<rect x="62" y="62" width="176" height="176" rx="88" fill="#f4ece8" stroke="#9e8c90" stroke-width="4"/>
+<circle cx="118" cy="120" r="13" fill="#2c1210"/><circle cx="182" cy="120" r="13" fill="#2c1210"/>
+<circle cx="150" cy="182" r="22" fill="#2c1210"/>
+</svg>
+<p class="rv ans">A plug socket. Our brains see faces everywhere, even where there are none.</p>
+</div>
+<div class="slide" data-p="a">
+<span class="tag">So</span>
+<h2 class="md">You guess from patterns you've seen before.<br><span class="pk">AI does something similar, with far more data. And it can guess wrong, too.</span></h2>
+</div>
+<div class="slide" data-p="a">
+<span class="tag">AI, the same way</span>
+<div class="loop6">
+<div><img src="img/data.webp" alt=""><b>Take in data</b></div><i>→</i>
+<div><img src="img/gear.webp" alt=""><b>Find patterns</b></div><i>→</i>
+<div><img src="img/printer.webp" alt=""><b>Make a guess</b></div>
+<div><img src="img/feedback.webp" alt=""><b>Get feedback</b></div><i>→</i>
+<div><img src="img/regear.webp" alt=""><b>Try again</b></div><i>→</i>
+<div><img src="img/book.webp" alt=""><b>Learn</b></div>
+</div>
+</div>
+
+<div class="slide" data-p="a">
+<div class="side"><img class="pic" src="img/robot.webp" alt="" style="height:44cqh">
+<div><span class="tag">So, AI is</span>
+<h2 class="md" style="text-align:left">A system that takes in data, finds patterns and makes a guess. <span class="pk">Feedback makes the next guess better.</span></h2></div></div>
+</div>
+
+<div class="slide" data-p="a">
+<div class="side"><img class="pic" src="img/think.webp" alt="" style="height:56cqh">
+<div style="text-align:left"><span class="tag">Your turn</span>
+<h2 class="md" lang="ne" style="text-align:left">ChatGPT आउनु अघि कुन एआई (AI) ले हाम्रो जीवन ‘धन्य’ बनाएको थियो होला?</h2>
+<p style="margin-top:2cqh">Before ChatGPT, which AI was already in your life?</p></div></div>
+</div>
+
+<div class="slide" data-p="a">
+<div class="shots"><img src="img/daraz.webp" alt="Daraz app screenshot: Just for you" style="height:56cqh"><img src="img/spotify.webp" alt="Spotify screenshot: More of what you like" style="height:30cqh"></div>
+<h2 class="md">It <span class="pk">recommends</span>.</h2>
+<p>Daraz's “Just for you”. Spotify's “More of what you like”.</p>
+</div>
+
+<div class="slide" data-p="a">
+<div class="shots"><img src="img/google.webp" alt="Google search suggestions after typing why does my" style="height:56cqh"><img src="img/keyboard.webp" alt="Phone keyboard suggesting Good and Food" style="height:40cqh"></div>
+<h2 class="md">It <span class="pk">finishes</span> your sentence.</h2>
+</div>
+
+<div class="slide" data-p="a">
+<svg viewBox="0 0 700 220" aria-hidden="true">
+<g style="font:800 26px Mukta,sans-serif" text-anchor="middle">
+<rect x="10" y="40" width="180" height="140" rx="24" fill="#ef473a"/><text x="100" y="122" fill="#fff">Shop</text>
+<rect x="260" y="40" width="180" height="140" rx="24" fill="#2c1210"/><text x="350" y="122" fill="#fff">Music</text>
+<rect x="510" y="40" width="180" height="140" rx="24" fill="#5e46b0"/><text x="600" y="122" fill="#fff">Keyboard</text>
+<g fill="#fffbf7" stroke="#cc3326" stroke-width="5"><circle cx="225" cy="110" r="22"/><circle cx="475" cy="110" r="22"/></g>
+<g stroke="#cc3326" stroke-width="5" stroke-linecap="round"><path d="M215 100l20 20M235 100l-20 20M465 100l20 20M485 100l-20 20"/></g>
+</g></svg>
+<h2 class="md">Each one does <span class="pk">one job</span>.</h2>
+<p>The shop's AI can't pick your music. This is called narrow AI.</p>
+</div>
+<div class="slide" data-p="a">
+<span class="tag">Three kinds you'll meet</span>
+<div class="side"><div class="cols c1">
+<div><h3>Predictive</h3><p>Guesses what comes next.</p></div>
+<div class="now"><h3>Generative</h3><p>Makes new text, pictures, sound, video.</p></div>
+<div><h3>Agentic</h3><p>Plans the steps and does the task.</p></div>
+</div><img class="pic" src="img/agentic.webp" alt="Cartoon: a woman asks to book a trip; an agentic AI handles flights, hotels and calendar, while a simple agent only finds flights" style="height:56cqh;max-width:46cqw;border-radius:2cqh"></div>
+</div>
+
+
+<!-- ===== TALK 2 · How a chatbot works (part b) ===== -->
+<div class="slide" data-p="b">
+<img class="pic" src="img/robot.webp" alt="" style="height:34cqh;transform:scaleX(-1)">
+<span class="tag">Talk 2</span>
+<h2>How does a <span class="pk">chatbot</span> work?</h2>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Where it learned</span>
+<div class="flow big"><span>Billions of web pages<small>e.g. Common Crawl, a free copy of the web</small></span><i>→</i><span class="pics"><img src="img/transformer.webp" alt="Diagram of the transformer model" style="height:34cqh"><small>A model learns the patterns</small></span><i>→</i><span class="you">Chatbots<small>ChatGPT · Gemini · Claude · Copilot · Perplexity</small></span></div>
+<p>Mostly English. Very little Nepali.</p>
+</div>
+
+<div class="slide " data-p="b">
+<svg viewBox="0 0 600 260" role="img" aria-label="Bar chart: budget 46 percent, cost 21 percent, scope 14 percent">
+<g style="font:800 40px Mukta,sans-serif">
+<rect x="0" y="20" width="420" height="64" rx="32" fill="#ef473a"/><text x="30" y="65" fill="#fff">budget</text><text x="440" y="66" fill="#2c1210">46%</text>
+<rect x="0" y="104" width="220" height="56" rx="28" fill="#5e46b0"/><text x="30" y="144" fill="#fff" style="font-size:34px">cost</text><text x="240" y="145" fill="#2c1210" style="font-size:34px">21%</text>
+<rect x="0" y="180" width="146" height="50" rx="25" fill="#5e46b0" opacity=".45"/><text x="26" y="215" fill="#2c1210" style="font-size:30px">scope</text><text x="166" y="216" fill="#2c1210" style="font-size:30px">14%</text>
+</g></svg>
+<p>“… asked us to reduce the ___” The words are real, the numbers are made up.</p>
+</div>
+<div class="slide plum" data-p="b">
+<h2>It guesses the <span class="pk">next word</span>.</h2>
+</div>
+<div class="slide " data-p="b">
+<svg viewBox="0 0 600 300" aria-hidden="true">
+<rect x="40" y="40" width="520" height="240" rx="18" fill="#f4ece8"/>
+<g fill="#2c1210"><rect x="70" y="70" width="22" height="110" rx="3"/><rect x="98" y="80" width="18" height="100" rx="3"/><rect x="122" y="66" width="26" height="114" rx="3"/><rect x="154" y="86" width="16" height="94" rx="3"/><rect x="176" y="72" width="22" height="108" rx="3"/></g>
+<g fill="#ef473a"><rect x="410" y="70" width="20" height="110" rx="3"/><rect x="436" y="84" width="24" height="96" rx="3"/><rect x="466" y="74" width="18" height="106" rx="3"/><rect x="490" y="64" width="26" height="116" rx="3"/></g>
+<rect x="40" y="180" width="520" height="8" fill="#2c1210"/>
+<circle cx="300" cy="150" r="26" fill="#2c1210"/><path d="M262 250 q38 -80 76 0z" fill="#2c1210"/>
+<rect x="268" y="200" width="64" height="40" rx="6" fill="#fff" stroke="#2c1210" stroke-width="4"/>
+</svg>
+<h2 class="md">Read almost everything.<br><span class="pk">Never left the room.</span></h2>
+</div>
+
+<div class="slide " data-p="b">
+<svg viewBox="0 0 640 180" role="img" aria-label="Four icons: text, a photo, a voice, a document">
+<g fill="none" stroke="#2c1210" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<rect x="10" y="20" width="130" height="130" rx="26" fill="#fffbf7"/>
+<rect x="175" y="20" width="130" height="130" rx="26" fill="#fffbf7"/>
+<rect x="340" y="20" width="130" height="130" rx="26" fill="#fffbf7"/>
+<rect x="505" y="20" width="130" height="130" rx="26" fill="#fffbf7"/>
+<path d="M198 125l32-38 22 26 14-16 22 28z" fill="#ef473a" stroke="#ef473a"/>
+<circle cx="275" cy="58" r="11" fill="#5e46b0" stroke="#5e46b0"/>
+<path d="M365 85v0M385 65v40M405 50v70M425 65v40M445 85v0" stroke="#5e46b0"/>
+<path d="M540 40h40l22 22v68h-62z"/><path d="M580 40v22h22"/><path d="M554 85h34M554 105h34" stroke="#ef473a"/>
+</g>
+<text x="75" y="106" text-anchor="middle" style="font:800 56px Mukta,sans-serif;fill:#2c1210">Aa</text>
+</svg>
+<h2 class="md">It can also read <span class="pk">photos</span>,<br>hear <span class="pk">voices</span> and open <span class="pk">files</span>.</h2>
+</div>
+
+<div class="slide coral" data-p="b">
+<span class="tag">Watch the screen</span>
+<h2 class="xl">Let's <span class="pk">try.</span></h2>
+</div>
+
+<!-- ===== TALK 3 · Remember and choose (part c) ===== -->
+<div class="slide coral" data-p="c">
+<span class="tag">Remember 1</span>
+<h2 class="xl">Fluent <span class="pk">≠</span> true.</h2>
+</div>
+<div class="slide " data-p="c">
+<span class="tag">Remember 2</span>
+<h2>Same question.<br><span class="pk">Different answer.</span></h2>
+</div>
+<div class="slide " data-p="c">
+<span class="tag">Remember 3</span>
+<h2>It may not know<br>what happened <span class="pk">yesterday</span>.</h2>
+</div>
+<div class="slide plum" data-p="c">
+<span class="tag">Remember 4</span>
+<h2>What you type<br><span class="pk">leaves the room.</span></h2>
+</div>
+<div class="slide" data-p="c">
+<div class="cols c2">
+<div class="now"><h3>Good at</h3><p>First drafts</p><p>Summarising <b>your</b> text</p><p>Rewording for a reader</p></div>
+<div><h3>Bad at</h3><p>Facts from memory</p><p>Nepal's laws</p><p>Keeping secrets</p></div>
+</div>
+</div>
+<div class="slide plum" data-p="c">
+<h2>Using it is a choice.<br><span class="pk">So is not using it.</span></h2>
+</div>
+
+<div class="dots" id="dots"></div>
+</div>
+<div class="dk"><button id="dfs">Full screen (F)</button><button id="dback">Back to activities (Esc)</button></div>
+</div>
+
+<script src="menti.js"></script>
+<script src="extras.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('lat-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('lat-'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* text size */
+const sizes=[18,21,24];let si=store.get('fs',0);const applyFs=()=>{document.documentElement.style.setProperty('--fs',sizes[si]+'px');$('#txt').textContent=si===sizes.length-1?'A−':'A+'};applyFs();
+$('#txt').addEventListener('click',()=>{si=(si+1)%sizes.length;store.set('fs',si);applyFs()});
+
+/* check-in */
+const ci=store.get('checkin-start',{});
+$$('.five').forEach(g=>{const k=g.dataset.k;g.innerHTML=[1,2,3,4,5].map(n=>`<button data-v="${n}" aria-pressed="${ci[k]===n}" class="${ci[k]===n?'pick':''}">${n}<small>${['Not at all','A little','Some&shy;what','Quite sure','Very sure'][n-1]}</small></button>`).join('');
+ g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ci[k]=+b.dataset.v;store.set('checkin-start',ci);
+  g.querySelectorAll('button').forEach(x=>{x.classList.toggle('pick',x===b);x.setAttribute('aria-pressed',x===b)});ciMsg()})});
+function ciMsg(){$('#cim').textContent=(ci.use&&ci.judge)?'Saved on this phone. We ask again at the end of the day.':''}ciMsg();
+
+/* quiz */
+const qs=[
+ {q:'How does a chatbot write an answer?',o:['It looks up facts in a database','It guesses the next word, again and again','A person types it'],a:1,w:'It predicts likely next words. That is why it can be fluent and wrong.'}];
+qs.forEach((x,i)=>{$('#q'+i).innerHTML=`<div class="in"><span class="num">Check yourself</span><p class="qq">${esc(x.q)}</p><div class="opts">${x.o.map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`;
+ $('#q'+i).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.j===x.a;$$('#q'+i+' .opts button').forEach(y=>y.classList.toggle('pick',y===b));const f=$('#q'+i+' .fb');f.className='fb '+(ok?'ok':'no');f.textContent=(ok?'Right. ':'Not quite. ')+x.w})});
+
+/* pager */
+const steps=$$('.step');let at=0;
+function go(i,dir){at=Math.max(0,Math.min(steps.length-1,i));steps.forEach((s,k)=>{s.classList.toggle('on',k===at);s.classList.toggle('back',dir<0)});
+ $('#bk').disabled=at===0;$('#nx').disabled=at===steps.length-1;$('#nx').textContent=at===steps.length-1?'Done':'Next →';
+ $('#pbar').style.width=((at+1)/steps.length*100)+'%';$('#plabel').textContent=`${at+1} of ${steps.length} · ${steps[at].dataset.t}`;
+ store.set('step',at);steps[at].scrollTop=0;const f=steps[at].querySelector('h2,.qq');if(f&&dir){f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}}
+const next=()=>go(at+1,1),prev=()=>go(at-1,-1);
+$('#nx').addEventListener('click',next);$('#bk').addEventListener('click',prev);
+
+
+/* slide decks: each talk opens only its own slides */
+const deck=$('#deck');let set=[],cur=0;
+function show(i){if(set[cur]&&i===cur+1&&deck.classList.contains('on')){const h=set[cur].querySelector('.rv:not(.shown)');if(h){set[cur].querySelectorAll('.rv:not(.shown)').forEach((x,k,all)=>{if(k===0||x.classList.contains('ans')&&all[0].tagName==='svg')x.classList.add('shown')});return}}
+ if(i>=set.length){closeDeck(true);return}cur=Math.max(0,i);set[cur].querySelectorAll('.rv').forEach(x=>x.classList.remove('shown'));
+ set.forEach((s,k)=>s.classList.toggle('on',k===cur));$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===cur));
+ $('#dback').textContent=cur===set.length-1?'Back to activities →':'Back to activities (Esc)'}
+function openDeck(p){set=$$('.slide[data-p="'+p+'"]');$$('.slide').forEach(s=>s.classList.remove('on'));
+ $('#dots').innerHTML=set.map(()=>'<i></i>').join('');deck.classList.add('on');show(0);
+ if(!document.fullscreenElement)deck.requestFullscreen?.().catch(()=>{});$('#dback').focus({preventScroll:true})}
+function closeDeck(advance){deck.classList.remove('on');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ if(advance)next();else{const b=steps[at].querySelector('.open');b&&b.focus()}}
+$$('.open').forEach(b=>b.addEventListener('click',()=>openDeck(b.dataset.p)));
+$('#zl').addEventListener('click',()=>show(cur-1));$('#zr').addEventListener('click',()=>show(cur+1));
+$('#dback').addEventListener('click',()=>closeDeck(true));
+$('#dfs').addEventListener('click',()=>{if(!document.fullscreenElement)deck.requestFullscreen?.().catch(()=>{});else document.exitFullscreen().catch(()=>{})});
+
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const k=e.key;
+ if(deck.classList.contains('on')){
+  if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();show(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();show(cur-1)}
+  else if(k==='Escape')closeDeck(false);
+  else if(k==='f'||k==='F')$('#dfs').click();
+  return}
+ if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();next()}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+ else if((k==='p'||k==='P')&&steps[at].querySelector('.open'))steps[at].querySelector('.open').click()});
+let sx=null;$('#main').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('#main').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70&&!e.target.closest('input,button'))dx<0?next():prev();sx=null});
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();const f=steps[at].querySelector('h2,.qq');if(f){f.setAttribute('tabindex','-1');f.focus()}});
+
+/* beat the machine */
+const BM=[
+ {s:'The donor liked our proposal, but asked us to reduce the',w:['budget','cost','scope','timeline','expenses'],m:'Every NGO in the world knows this sentence. The machine has read it many times.'},
+ {s:'The report is ready. We are only waiting for the',w:['approval','sign-off','signature','feedback','clearance'],m:'Did you think this happens only in your office? The machine has read about all the other offices.'},
+ {s:'Before the programme could begin, we waited one hour for the chief',w:['guest','organiser','speaker','coordinator','delegate'],m:'It never came to a programme in Nepal. It never waited for anyone. It only read about it.'}];
+const same={'बजेट':'budget',costs:'cost',expense:'expenses',money:'budget','खर्च':'expenses','स्वीकृति':'approval','हस्ताक्षर':'signature',sign:'signature',signoff:'sign-off','अतिथि':'guest',guests:'guest',atithi:'guest'};
+let bi=0;
+function sent(){const b=BM[bi];$('#g1c').textContent=`${bi+1} of ${BM.length}`;$('#g1s').innerHTML=esc(b.s)+' <span></span>';$('#g1').value='';$('#g1o').innerHTML='';$('#g1m').textContent='';$('#g1n').hidden=true}
+function reveal(){const b=BM[bi],w0=($('#g1').value||'').trim().toLowerCase().replace(/[.!?]+$/,'').split(/\s+/)[0],w=same[w0]||w0,i=b.w.indexOf(w);
+ $('#g1o').innerHTML=b.w.map((k,n)=>`<div class="${k===w?'you':''}"><span>${k}</span><i style="width:${[100,62,44,32,22][n]}%"></i><span>${n+1}</span></div>`).join('');
+ $('#g1m').innerHTML=(!w?'':i===0?'<b>The machine said the same!</b> ':i>0?`<b>Your word is number ${i+1} on its list.</b> `:'<b>You surprised the machine.</b> ')+esc(b.m)+'<br><span class="small">Gemini\'s own order, 29 December 2026.</span>';
+ $('#g1n').hidden=false;$('#g1n').textContent=bi===BM.length-1?'Play again':'Next sentence'}
+$('#g1b').addEventListener('click',reveal);$('#g1').addEventListener('keydown',e=>{if(e.key==='Enter')reveal()});
+$('#g1n').addEventListener('click',()=>{bi=(bi+1)%BM.length;sent();$('#g1').focus({preventScroll:true})});sent();
+
+/* AI or not */
+const items=[
+ ['Your phone keyboard suggesting the next word','AI','The same trick as a chatbot, just smaller.'],
+ ['Facebook choosing which posts you see first','AI','It learns from what millions of people click.'],
+ ['A calculator adding up a budget','Not AI','Fixed rules. Nothing is learned.'],
+ ['Google Translate','AI','It learned from huge amounts of translated text.'],
+ ['An Excel SUM formula','Not AI','A fixed instruction someone wrote.'],
+ ['Gmail moving a scam email to spam','AI','It learned from millions of examples.'],
+ ['A form that warns you if your age is under 18','Not AI','A hand-written rule, even if a company calls it "smart".']];
+let cI=0,right=0,answered=false;
+function card(){const fl=$('#flash');fl.className='flash';answered=false;
+ if(cI>=items.length){fl.innerHTML=`<p class="ct">All done</p><p class="item">You got ${right} of ${items.length}.</p><p class="why">${right>=6?'Sharp! You can tell learning from rules.':'Good start. The trick: did it learn from examples, or follow a rule someone wrote?'}</p><button class="nextcard" id="again">Play again</button>`;return}
+ const it=items[cI];fl.innerHTML=`<p class="ct">Card ${cI+1} of ${items.length}</p><p class="item">${esc(it[0])}</p><div class="row"><button data-v="AI">AI</button><button data-v="Not AI">Not AI</button></div><p class="why"></p>`}
+$('#flash').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='again'){cI=0;right=0;card();return}
+ if(b.classList.contains('nextcard')){cI++;card();return}
+ if(answered)return;const it=items[cI],ok=b.dataset.v===it[1];answered=true;if(ok)right++;
+ b.classList.add('pick');$('#flash').classList.add(ok?'right':'wrong');$('#flash .why').textContent=(ok?'Yes! ':`It's ${it[1]}. `)+it[2];
+ $('#flash').insertAdjacentHTML('beforeend',`<button class="nextcard">${cI===items.length-1?'See my score':'Next card'}</button>`)});
+card();
+
+/* spot the AI: choose first, then check */
+(function(){
+ const S=[
+ {a:'sp1a',b:'sp1b',x:'A',w:'Very smooth skin, soft light, and the square behind her is a bit like many places. But a good camera and make-up can do this too. Hard, isn\'t it?'},
+ {a:'sp2a',b:'sp2b',x:'A',w:'Who knows Patan well? Compare every temple with the real square. People who know the place are better than any detector.'},
+ {a:'sp3a',b:'sp3b',x:'B',w:'Look at the shop sign on the right. The big letters look like Nepali. The small letters below are not real letters.'},
+ {a:'sp4',x:'AI',w:'This man does not exist. Nothing here is clearly wrong. That is the problem: a kind face is not proof.'},
+ {a:'sp5a',b:'sp5b',x:'B',w:'Look at the letters on the white shirt and on the red banner. They look like words, but they say nothing.'},
+ {a:'sp6a',b:'sp6b',x:'A',w:'B looks too beautiful to be true, but it is a real pagoda in Japan. “Too beautiful” is not a good test.'},
+ {a:'sp7',x:'REAL',w:'Both are real, the giraffe and the plane. The plane is far behind. Strange things happen in front of a camera.'},
+ {a:'sp8',x:'AI',w:'Nobody cooked this dal bhat. We asked Gemini for “an ordinary, slightly badly framed phone photo”. AI can make boring pictures too.'},
+ {a:'sp9',x:'REAL',w:'A blue dragon, a small sea animal. It looks like a film, but nature made it.'},
+ {a:'sp10',x:'REAL',w:'Fly Geyser in Nevada, USA. People drilled a hole for water, and minerals and tiny living things gave it these colours.'}];
+ const box=$('#spot');let k=0,p=null,open=false,hit=0;
+ const ph=(n,l,v,s)=>`<button class="ph${p===v?' pick':''}" data-v="${v}" ${s.b?'':'disabled'} aria-label="Picture ${l||''}"><img src="img/${n}.webp" alt="Picture ${l||k+1}">${l?`<em>${l}</em>`:''}${open?(s.b?(s.x===l?'<i class="ai">AI</i>':'<i>Real</i>'):`<i class="${s.x==='AI'?'ai':''}">${s.x==='AI'?'AI':'Real'}</i>`):''}</button>`;
+ function draw(){box.classList.toggle('opn',open);
+  if(k>=S.length){box.innerHTML=`<p class="ct">You found ${hit} of ${S.length}</p><p class="item">Our eyes are not enough.</p><ul class="big3"><li><b>Who</b> posted it first?</li><li><b>Where else</b> is it? Search with the picture in Google Lens.</li><li><b>Does it make you angry or sad?</b> Then wait before you share.</li></ul><div class="row"><button data-a="again">Play again</button></div>`;return}
+  const s=S[k];
+  box.innerHTML=`<p class="ct">${k+1} of ${S.length} · ${s.b?'Which one is AI?':'Real or AI?'}</p><div class="sp${s.b?'':' one'}">${s.b?ph(s.a,'A','A',s)+ph(s.b,'B','B',s):ph(s.a,'','',s)}</div>${open?`<p class="why"><b>${p===s.x?'Yes!':p?'Not this time.':'Look.'}</b> ${esc(s.w)}</p>`:''}<div class="row">${open?`<button class="nextcard" data-a="next">${k===S.length-1?'What did we learn?':'Next picture'}</button>`:(s.b?`<button data-v="A" class="${p==='A'?'pick':''}">A is AI</button><button data-v="B" class="${p==='B'?'pick':''}">B is AI</button>`:`<button data-v="REAL" class="${p==='REAL'?'pick':''}">Real</button><button data-v="AI" class="${p==='AI'?'pick':''}">AI</button>`)+`<button class="nextcard" data-a="show" ${p?'':'disabled'}>Show the answer</button>`}</div>`;
+  const nx=S[k+1];if(nx)[nx.a,nx.b].forEach(n=>{if(n)new Image().src='img/'+n+'.webp'})}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(b.dataset.v){if(!open){p=b.dataset.v;draw()}return}
+  if(a==='show'){open=true;if(p===S[k].x)hit++}else if(a==='next'){k++;p=null;open=false}else if(a==='again'){k=0;p=null;open=false;hit=0}
+  draw()});
+ draw()})();
+
+mentiPanel($('#menti'),'start',$('#cibox'));
+
+
+sheetPanel('#sheet',1);readsPanel('#reads',1);
+go(Math.min(store.get('step',0),steps.length-1),0);
+}
+</script>
+</body>
+</html>

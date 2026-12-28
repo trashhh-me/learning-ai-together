@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning AI together · Session 6</title>
+<meta name="claude:search" content="Session six of a workshop on using AI safely at a Nepali NGO: write a one-page set of AI rules in English and Nepali, plan a 30-day trial, final check and take-home cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffbf7;--ink:#2c1210;--mute:#5b4a4e;--acc:#cc3326;--coral:#ef473a;--plum:#5c0a26;--lav:#5e46b0;--soft:#f4ece8;--field:#ffffff;--edge:#9e8c90;--line:#e6dcdd;--tint:rgba(44,18,16,.06);--sun:#faf6c4;--ok:#3f7d2c;--no:#cc3326;--fs:18px;
+--page:radial-gradient(45% 50% at 30% 32%,rgba(175,158,215,.3),transparent 72%) fixed,radial-gradient(45% 50% at 72% 68%,rgba(253,201,180,.45),transparent 72%) fixed,radial-gradient(70% 70% at 50% 50%,rgba(253,230,136,.2),transparent 80%) fixed,#fffbf7}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.6 Mukta,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0 0 .4em}
+p{max-width:62ch}a{color:var(--acc)}
+button{font:inherit;color:var(--ink);cursor:pointer;min-height:48px;border-radius:999px;border:0;background:var(--tint);padding:8px 20px;font-weight:600}
+button:hover{background:rgba(44,18,16,.11)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* frame */
+.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(16px,4vw,40px);border-bottom:1px solid var(--line);background:rgba(255,251,247,.85);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--coral);box-shadow:10px 0 0 var(--lav);margin-right:10px;flex:none}
+.tools{display:flex;gap:8px;align-items:center}
+.tools button{min-height:44px;padding:4px 14px;font-size:.95rem}
+.tools .pres{background:var(--plum);color:#fff}.tools .pres:hover{background:#470719}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:560px){.brand span.t{display:none}}
+
+/* steps */
+#main{position:relative;overflow:hidden;container-type:size}
+.step{position:absolute;inset:0;display:none;overflow-y:auto;padding:clamp(18px,4vh,48px) clamp(18px,5vw,64px)}
+.step.on{display:flex;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateX(18px)}}
+.step.back{animation-name:inb}@keyframes inb{from{opacity:0;transform:translateX(-18px)}}
+.in{margin:auto;width:100%;max-width:880px}
+.step h2{font-size:clamp(30px,5.4vw,52px);color:var(--plum)}
+.lead{font-size:1.15rem;color:var(--mute);margin:0 0 1rem}
+.small{font-size:.95rem;color:var(--mute)}
+.num{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 14px;border-radius:999px;background:var(--plum);color:#fff;font-weight:800;font-size:1rem;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{font-size:1.05rem;margin:12px 0 0}
+
+/* slide steps: one big idea, full screen */
+#deck{position:fixed;inset:0;background:#2c1210;z-index:50;display:none;place-items:center}
+#deck.on{display:grid}
+.stage{width:min(100vw,177.78vh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:size}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3cqh;padding:6cqh 8cqw;background:#ffffff}
+.slide.on{display:flex;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(1.5cqh)}}
+.dots{position:absolute;bottom:2.5cqh;left:0;right:0;display:flex;justify-content:center;gap:1cqh;z-index:3}
+.dots i{width:1.1cqh;height:1.1cqh;border-radius:50%;background:#9e8c90;opacity:.55}.dots i.on{opacity:1;background:var(--coral)}
+.dk{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:60;flex-wrap:wrap;justify-content:flex-end}
+.dk button{background:rgba(44,18,16,.78);color:#fffbf7;min-height:44px;font-size:15px}.dk button:hover{background:rgba(44,18,16,.95)}
+.dk #dback{background:var(--coral)}
+.navz{position:absolute;top:0;bottom:0;width:30%;background:transparent;border:0;border-radius:0;z-index:2;min-height:0}.navz:hover{background:transparent}
+.navz.l{left:0}.navz.r{right:0}
+
+.slide .tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqh 2cqw;width:88cqw;text-align:left}
+.slide .tl div{background:#fff;border-radius:2cqh;padding:1.6cqh 1.6cqw;font-size:3cqh;line-height:1.25;color:var(--mute);border-left:.8cqh solid var(--lav)}
+.slide .tl b{display:block;font-size:4.2cqh;color:var(--ink);line-height:1.1}
+.slide .tl.nepal div{border-left-color:var(--acc);font-size:3.4cqh}.slide .tl.nepal{width:84cqw;gap:2.4cqh 2cqw}
+.slide .tl div.hot{border-left-color:var(--coral)}.slide .tl div.hot b{color:var(--acc)}
+.slide .chips{display:flex;flex-wrap:wrap;gap:1.4cqh;justify-content:center;max-width:80cqw}
+.slide .chips span{background:#fff;border:.3cqh solid var(--line);border-radius:999px;padding:1.2cqh 2.4cqw;font-size:3.6cqh;font-weight:600;color:var(--ink)}
+.slide .cols{display:grid;gap:2cqw;width:86cqw}
+.slide .cols.c2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:70cqw}.slide .cols.c2 p{font-size:4.4cqh;font-weight:800;color:var(--ink);margin:.6cqh 0}.slide .cols.c2 h3{font-size:6cqh}
+.slide .cols.c1{grid-template-columns:1fr;width:38cqw;gap:1.6cqh}.slide .cols.c1 div{padding:1.8cqh 2cqw}.slide .cols.c1 h3{font-size:4.4cqh;margin:0}.slide .cols.c1 p{font-size:3.2cqh}
+.slide .cols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.slide .cols.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.slide .cols div{background:#fff;border-radius:2.6cqh;padding:3cqh 2cqw;text-align:left;border:.3cqh solid var(--line)}
+.slide .cols h3{font-size:5cqh;margin:0 0 1cqh;color:var(--plum);line-height:1.05}
+.slide .cols p{font-size:3.3cqh;max-width:none;margin:0}
+.slide .cols .st{margin-top:1.6cqh;font-weight:800;color:var(--ink)}
+.slide .cols div.now{border-color:var(--coral);box-shadow:0 0 0 .5cqh rgba(239,71,58,.25)}.slide .cols div.now .st{color:var(--acc)}
+.slide .flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1.2cqh 1.2cqw;max-width:90cqw}
+.slide .flow span{background:#fff;border:.3cqh solid var(--line);border-radius:2cqh;padding:1.6cqh 1.6cqw;font-size:3.4cqh;font-weight:800;color:var(--ink);line-height:1.2}
+.slide .flow span.you{background:var(--plum);color:#fff;border-color:var(--plum)}
+.slide .flow.ag span{font-size:3cqh;padding:1.4cqh 1.2cqw}.slide .flow.ag{flex-wrap:nowrap;gap:.8cqw}
+.slide .flow i{font-style:normal;font-size:4.4cqh;color:var(--acc);font-weight:800}
+.slide .flow.big{flex-wrap:nowrap}.slide .flow.big span{display:grid;gap:.6cqh;max-width:26cqw;font-size:4cqh;padding:2.4cqh 2cqw}
+.slide .flow small{font-size:2.8cqh;font-weight:600;color:var(--mute)}.slide .flow span.you small{color:#fdc9b4}
+
+.slide .pic{display:block;width:auto;max-width:60cqw;object-fit:contain}
+.slide .side{display:flex;align-items:center;gap:5cqw;max-width:88cqw}
+.slide .side h2{max-width:52cqw}
+.slide .shots{display:flex;align-items:center;gap:4cqw}
+.slide .shots img{width:auto;border-radius:1.6cqh;box-shadow:0 1cqh 4cqh rgba(44,18,16,.15)}
+.slide .loop4{display:flex;align-items:center;gap:1.4cqw}
+.slide .loop4 .box{border:.35cqh solid var(--ink);border-radius:2.4cqh;padding:2cqh 1.4cqw;display:grid;justify-items:center;gap:1.4cqh;width:19cqw;height:34cqh;align-content:center}
+.slide .loop4 .box>img{height:20cqh;max-width:17cqw;object-fit:contain}
+.slide .loop4 .senses{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqh;justify-items:center;align-items:center}
+.slide .loop4 .senses img{height:8.5cqh;max-width:5.5cqw;object-fit:contain}
+.slide .loop4 b,.slide .loop6 b{font-size:4cqh;font-weight:800;color:var(--ink)}
+.slide .loop4 i,.slide .loop6 i{font-style:normal;font-size:5cqh;font-weight:800;color:var(--acc)}
+.slide .loop6{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:4cqh 2cqw;align-items:center;justify-items:center;width:78cqw}
+.slide .loop6>div{display:grid;justify-items:center;gap:1cqh}
+.slide .loop6 img{height:20cqh;width:auto}
+.slide .loop6>div:nth-of-type(4){grid-column:1}
+.slide .flow span.pics{display:grid;justify-items:center;background:#fff}
+.slide .flow span.pics img{width:auto}
+
+.slide .rv{visibility:hidden;opacity:0}
+.slide .rv.shown{visibility:visible;opacity:1;transition:opacity .35s ease}
+.slide .ans{font-size:max(17px,min(4.6cqh,4.4cqw));font-weight:800;color:var(--acc)}
+.slide .stack{position:relative;height:48cqh;aspect-ratio:260/320}
+.slide .stack svg{position:absolute;inset:0;height:100%;width:100%;max-width:none}
+/* talk cards in the activity flow */
+.talk{background:var(--plum);color:#fff;border-radius:26px;padding:clamp(24px,6vh,56px) clamp(22px,5vw,56px);background-image:radial-gradient(60% 70% at 85% 15%,rgba(239,71,58,.4),transparent 70%),radial-gradient(50% 60% at 10% 90%,rgba(94,70,176,.5),transparent 70%)}
+.talk .tag{font-weight:600;color:#fdc9b4;font-size:1.05rem}
+.talk h2{color:#fffbf7;margin:.15em 0 .3em}.talk h2.big{font-size:clamp(46px,9vw,96px)}
+.talk .pk{color:#fdc9b4}
+.talk p{color:#f4ece8;font-size:1.15rem;margin:0}
+.talk .open{margin-top:22px;background:var(--coral);color:#fff;font-size:1.15rem;min-height:56px;padding:8px 28px}.talk .open:hover{background:var(--acc)}
+.talk .look{font-size:.95rem;margin-top:14px;color:#fdc9b4}
+.slide h2{font-size:max(28px,min(11cqh,8.6cqw));line-height:1.04;letter-spacing:-.02em;margin:0;max-width:88cqw;color:var(--ink)}
+.slide h2.xl{font-size:min(17cqh,13cqw)}
+.slide h2.md{font-size:max(24px,min(8cqh,7cqw))}
+.slide p{font-size:max(17px,min(4.6cqh,4.4cqw));line-height:1.3;color:var(--mute);margin:0;max-width:72cqw}
+.slide .pk{color:var(--acc)}
+.slide svg{height:min(44cqh,60cqw);width:auto;max-width:84cqw}
+.slide .tag{font-size:max(15px,min(3.4cqh,4cqw));font-weight:600;color:var(--plum)}
+.slide ul{list-style:none;margin:0;padding:0;font-size:min(6.6cqh,6.4cqw);font-weight:800;line-height:1.3;color:var(--ink)}
+
+/* check-in */
+.ci{display:grid;gap:18px;margin-top:6px}
+.ci .qn{font-size:clamp(20px,3.2vw,26px);font-weight:800;margin:0 0 8px;line-height:1.2}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.five button{padding:0;font-size:1.15rem}
+.five button.pick{background:var(--lav);color:#fff}
+.ends{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute);margin-top:4px}
+
+/* beat the machine */
+.sent{font-size:clamp(26px,5vw,44px);font-weight:800;line-height:1.15;margin:10px 0 16px}
+.sent span{color:var(--acc);border-bottom:4px solid var(--coral)}
+input[type=text]{font:inherit;font-size:1.1rem;padding:12px 18px;border-radius:999px;border:1.5px solid var(--edge);background:var(--field);color:var(--ink);flex:1 1 200px}
+.go{background:var(--coral);color:#fff}.go:hover{background:var(--acc)}
+.bars{margin-top:18px;display:grid;gap:8px}
+.bars div{display:grid;grid-template-columns:80px minmax(0,1fr) 48px;gap:12px;align-items:center;font-weight:600}
+.bars i{height:26px;border-radius:999px;background:var(--coral);transform-origin:left;animation:grow .6s ease-out both}
+.bars .you i{background:var(--lav)}
+@keyframes grow{from{transform:scaleX(0)}}
+.bm{display:grid;gap:8px 40px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:860px){.bm{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.bm .bars{margin-top:0}}
+
+/* AI or not */
+.flash{background:var(--field);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vh,36px) clamp(20px,4vw,36px);box-shadow:0 14px 40px rgba(44,18,16,.08)}
+.flash .ct{font-size:.95rem;color:var(--mute);margin:0 0 10px}
+.flash .item{font-size:clamp(24px,4.4vw,36px);font-weight:800;line-height:1.2;margin:0 0 20px}
+.flash .row button{flex:1 1 140px;font-size:1.1rem;min-height:56px}
+.flash button.pick{background:var(--plum);color:#fff}
+.flash .why{font-size:1.05rem;margin:16px 0 0;min-height:1.6em}
+.flash.right{border-color:var(--ok);box-shadow:0 0 0 3px rgba(63,125,44,.25)}.flash.wrong{border-color:var(--no);box-shadow:0 0 0 3px rgba(204,51,38,.2)}
+.nextcard{margin-top:14px;background:var(--lav);color:#fff}.nextcard:hover{background:#4b3790}
+
+/* would you print */
+.demo{background:var(--sun);border-radius:22px;padding:18px 22px}
+.demo p{margin:.2em 0}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:12px}
+.scale button{padding:0}
+.scale button.pick{background:var(--coral);color:#fff}
+@media(max-width:480px){.scale{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* quiz */
+.q p.qq{font-size:clamp(24px,4.2vw,34px);font-weight:800;line-height:1.2;margin:6px 0 18px}
+.q .opts{display:grid;gap:10px}
+.q .opts button{text-align:start;border-radius:18px;padding:14px 18px;background:var(--field);border:1.5px solid var(--line);font-size:1.1rem}
+.q .opts button.pick{background:var(--plum);color:#fff;border-color:var(--plum)}
+.fb{font-size:1.05rem;margin-top:14px}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+
+/* recap */
+.truths{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.truths div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--field);border:1px solid var(--line);border-radius:18px;padding:16px}
+.truths b{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--lav);color:#fff;font-size:1.3rem}
+.truths h3{font-size:1.2rem;margin:4px 0 2px}.truths p{margin:0;color:var(--mute);font-size:1rem}
+
+/* footer */
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px clamp(16px,4vw,40px) max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(255,251,247,.9);backdrop-filter:blur(8px)}
+.foot button{min-width:110px}
+.foot #nx{background:var(--coral);color:#fff}.foot #nx:hover{background:var(--acc)}
+.foot button:disabled{opacity:.35;cursor:default}
+.prog{display:grid;gap:6px;justify-items:center;text-align:center}
+.prog .track{width:100%;max-width:420px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .track i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--lav));border-radius:99px;transition:width .3s}
+.prog span{font-size:.9rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:480px){.foot button{min-width:0;padding:8px 16px}}
+
+/* small screens */
+@media (max-width:600px){
+ .bar{padding:8px 14px}.tools button{min-height:40px;padding:2px 12px}
+ .step{padding:14px 16px}
+ .step h2{font-size:27px;margin-bottom:.25em}
+ .lead{font-size:1rem;margin-bottom:.6rem;line-height:1.4}
+ .num{height:30px;min-width:30px;font-size:.85rem;margin-bottom:8px;padding:0 10px}
+ .ci{gap:12px}.ci .qn{font-size:19px}
+ .sent{font-size:23px;margin:4px 0 10px}
+ input[type=text]{padding:10px 14px;font-size:1rem}
+ .bars{gap:5px;margin-top:12px}.bars div{grid-template-columns:56px minmax(0,1fr) 40px;font-size:.95rem}.bars i{height:18px}
+ .msg{font-size:.95rem;line-height:1.4;margin-top:8px}
+ .flash{padding:16px}.flash .item{font-size:22px;margin-bottom:12px}.flash .row button{min-height:48px}.flash .why{font-size:.95rem;margin-top:10px;line-height:1.4}.nextcard{margin-top:10px}
+ .demo{padding:12px 14px;font-size:.95rem;line-height:1.4}
+ .scale{gap:5px;margin-top:8px}.scale button{min-height:44px}
+ .truths{gap:8px}.truths div{padding:10px 12px;grid-template-columns:36px minmax(0,1fr);gap:10px;border-radius:14px}.truths b{width:36px;height:36px;font-size:1rem;border-radius:10px}.truths h3{font-size:1.02rem;margin:2px 0 0}.truths p{font-size:.9rem;line-height:1.35}
+ .q p.qq{font-size:22px;margin-bottom:12px}.q .opts button{padding:10px 14px;font-size:1rem;min-height:48px}
+ .foot{padding:8px 12px max(8px,env(safe-area-inset-bottom));gap:10px}
+}
+@media (max-width:600px) and (max-height:700px){
+ .lead{display:none}.truths p{display:none}
+ label[for=g1]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .bars i{height:15px}.bars{gap:3px}.msg .small{display:none}
+}
+@media (max-height:640px){#rl{display:none}}
+.sess{font-size:.9rem;font-weight:600;color:var(--plum);text-decoration:none;padding:6px 10px;border-radius:999px;background:var(--tint)}@media(max-width:560px){.sess{display:none}}
+.talk a.open{display:inline-block;text-decoration:none;line-height:40px}
+
+.flash .item .pp{display:block;background:var(--soft);border-radius:14px;padding:10px 14px;margin:0 0 8px;font-size:clamp(16px,2.5vw,21px);font-weight:600;line-height:1.35}
+.flash .row.ch button{flex:1 1 44%}
+.builder textarea{width:100%;font:inherit;font-size:1.05rem;padding:10px 14px;border-radius:14px;border:1.5px solid var(--edge);background:var(--field);color:var(--ink);resize:vertical;margin:4px 0 10px}
+.builder .item{display:block;font-size:clamp(20px,3.4vw,27px);margin-bottom:2px}
+.builder .hint,.lab .hint{margin:0 0 8px;color:var(--mute);font-size:.95rem}
+.builder .row,.lab .row{flex-wrap:nowrap}.builder .row button,.lab .row button{flex:1 1 auto;padding:8px 12px}
+.builder button:disabled,.lab button:disabled{opacity:.35}
+.builder .task{font-size:1.1rem;font-weight:600;background:var(--sun);border-radius:14px;padding:12px 16px;margin:0 0 10px}
+.builder .fl{display:block;font-weight:800;color:var(--plum);margin-top:2px}
+.outp{white-space:pre-wrap;font:inherit;font-size:.98rem;line-height:1.45;background:var(--soft);border-radius:14px;padding:12px 16px;margin:0 0 10px;max-height:min(26vh,200px);overflow:auto}
+.lab .labtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.lab .labtop .ct{margin:0}.lab .mini{min-height:36px;padding:2px 14px;font-size:.9rem}
+.lab .item{font-size:clamp(21px,3.4vw,28px);margin:0 0 4px}
+.lab .steps{margin:0 0 10px;padding-left:1.3em;line-height:1.45}.lab .steps li{margin:2px 0}
+.lab button.pick{background:var(--ok);color:#fff}
+.slide .box{background:#f4ece8;border-left:1cqh solid var(--acc);border-radius:1.6cqh;padding:2.4cqh 2.6cqw;font-size:3.6cqh;line-height:1.4;text-align:left;max-width:74cqw;color:var(--ink);font-weight:600}
+.slide .box.big{font-size:6cqh;font-weight:800}
+.slide .box.np{font-size:3.6cqh;line-height:1.55}
+.slide .box b.k{color:var(--acc)}
+.slide p.src{font-size:max(14px,2.6cqh);color:var(--mute)}
+.slide p.warn{font-size:max(16px,3.6cqh);font-weight:800;color:var(--acc)}
+.slide p.legend{font-size:max(14px,2.8cqh)}
+.slide .qs{display:flex;flex-wrap:wrap;gap:1.4cqh;justify-content:center;max-width:84cqw}
+.slide .qs span{background:#fff;border:.35cqh solid var(--acc);border-radius:999px;padding:1.2cqh 2.2cqw;font-size:3.6cqh;font-weight:800;color:var(--acc)}
+.slide .vs{display:grid;grid-template-columns:1fr 1.6fr;gap:2.4cqw;width:86cqw;text-align:left}
+.slide .vs>div{border-radius:2.4cqh;padding:3cqh 2.4cqw;border:.35cqh solid var(--line);background:#fff}
+.slide .vs b{display:block;font-size:4cqh;margin-bottom:1cqh;color:var(--plum)}
+.slide .vs p{font-size:3.4cqh;max-width:none;color:var(--ink);line-height:1.45}
+.slide .vs .weak p{color:var(--mute)}
+.slide .vs .strong{border-color:var(--acc)}
+.slide .recipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqh 2cqw;width:82cqw}
+.slide .recipe div{background:#fff;border:.35cqh solid var(--line);border-radius:2.4cqh;padding:2.6cqh 2cqw;display:grid;gap:.6cqh;text-align:left}
+.slide .recipe b{font-size:4.6cqh;color:var(--acc);line-height:1.05}
+.slide .recipe span{font-size:3cqh;color:var(--mute)}
+.slide .ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4cqw;width:86cqw;align-items:end}
+.slide .ladder div{background:#fff;border:.35cqh solid var(--line);border-radius:2.4cqh;padding:2.4cqh 1.4cqw;display:grid;gap:.6cqh;text-align:left}
+.slide .ladder div:nth-child(1){min-height:24cqh}.slide .ladder div:nth-child(2){min-height:30cqh}.slide .ladder div:nth-child(3){min-height:36cqh;border-color:var(--acc)}.slide .ladder div:nth-child(4){min-height:42cqh;border-color:var(--acc)}.slide .ladder div:nth-child(5){min-height:48cqh;border-style:dashed}
+.slide .ladder b{font-size:6cqh;color:var(--acc);line-height:1}.slide .ladder span{font-size:4.2cqh;font-weight:800;color:var(--ink)}.slide .ladder small{font-size:2.8cqh;color:var(--mute)}
+.slide .gkn p{font-size:3.2cqh;color:var(--ink);margin:.5cqh 0}
+.slide ul.habits{font-size:6cqh;text-align:left}
+@media (max-width:600px){.flash .row.ch button{min-height:44px;font-size:.95rem;padding:4px 8px}.builder textarea{font-size:1rem;padding:8px 10px;margin:2px 0 6px}.builder .item,.lab .item{font-size:19px}.outp{font-size:.9rem;padding:10px 12px}.lab .steps{font-size:.92rem;line-height:1.35}.builder .task{font-size:1rem;padding:10px 12px}}
+@media (max-width:600px) and (max-height:700px){.talk{padding:20px 18px}.talk p{font-size:1rem}.talk .open{margin-top:14px}.flash .why{min-height:0}.flash .item{font-size:20px}.builder textarea{height:64px}.builder .hint{display:none}.outp{max-height:150px}}
+@media (min-width:601px) and (max-height:860px){.step{padding-top:2.5vh;padding-bottom:2vh}.step h2{font-size:clamp(28px,4.6vw,44px)}.lead{margin-bottom:.6rem}.flash{padding:16px 26px}.flash .item{font-size:clamp(21px,3.4vw,30px);margin-bottom:10px}.outp{max-height:140px}.num{margin-bottom:8px}}
+.step.compact .lead,.step.compact .num{display:none}.step.compact h2{font-size:clamp(22px,3.4vw,32px);margin-bottom:.25em}
+.lab .outp{max-height:110px}.builder textarea.sm{height:62px;min-height:0}
+.lab .hint{font-size:.92rem;line-height:1.35}
+@media (max-width:600px){.lab .outp{max-height:84px;font-size:.85rem}.lab .steps li{margin:1px 0}.builder textarea.sm{height:54px}.step.compact h2{font-size:21px}.lab .item{font-size:18px}}
+@media (max-width:600px) and (max-height:700px){.lab .hint{display:none}.lab .outp{max-height:66px}.lab .steps{font-size:.86rem}}
+.slide .vs.eq{grid-template-columns:1fr 1fr}.slide .vs.eq p{margin:.6cqh 0}
+.slide .side svg{width:auto;max-width:48cqw}
+
+/* session 3 */
+.slide .case{display:grid;grid-template-columns:22cqw minmax(0,1fr);gap:4cqw;align-items:center;width:86cqw;text-align:left}
+.slide .case .yr{display:grid;justify-items:center;gap:1cqh;background:var(--soft);border-radius:3cqh;padding:4cqh 1cqw}
+.slide .case .yr svg{height:22cqh;width:auto;max-width:18cqw}
+.slide .case .yr b{font-size:5cqh;color:var(--ink);line-height:1}
+.slide .case .yr span{font-size:3cqh;font-weight:800;color:#fff;background:var(--acc);border-radius:999px;padding:.4cqh 2cqw}
+.slide .case .body{display:grid;gap:2.2cqh}
+.slide .case h2.md{text-align:left;max-width:none}
+.slide .case p{max-width:none}
+.slide .lesson{background:var(--sun);border-left:1cqh solid var(--acc);border-radius:1.6cqh;padding:1.8cqh 2cqw;font-size:max(16px,3.8cqh);font-weight:800;color:var(--ink);line-height:1.3}
+.slide .recipe.r4{grid-template-columns:repeat(4,minmax(0,1fr));width:88cqw}
+.slide .lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4cqw;width:86cqw}
+.slide .lights>div{background:#fff;border:.35cqh solid var(--line);border-radius:2.6cqh;padding:3cqh 2cqw;display:grid;gap:1.2cqh;justify-items:start;text-align:left}
+.slide .lights i{width:9cqh;height:9cqh;border-radius:50%}
+.slide .lights .g i{background:#3f7d2c}.slide .lights .a i{background:#e8a317}.slide .lights .r i{background:#cc3326}
+.slide .lights .r{border-color:var(--acc);box-shadow:0 0 0 .5cqh rgba(239,71,58,.25)}
+.slide .lights h3{font-size:5.4cqh;margin:0;color:var(--ink)}
+.slide .lights p{font-size:3.3cqh;max-width:none}
+.slide .lights b{font-size:3.8cqh;color:var(--plum)}
+.slide .chips.big span{font-size:4.2cqh;padding:1.6cqh 2.8cqw}
+.slide .grid2{display:grid;grid-template-columns:20cqw 1fr 1fr;gap:1.4cqh 1.4cqw;width:84cqw;text-align:left}
+.slide .grid2>div{border-radius:2cqh;padding:2cqh 1.6cqw;font-size:3.6cqh;font-weight:800;color:var(--ink)}
+.slide .grid2 .ax{font-size:3cqh;color:var(--mute);font-weight:600;align-self:end}
+.slide .grid2 .hd,.slide .grid2 .rl{font-size:3.4cqh;color:var(--plum)}
+.slide .grid2 .c small{display:block;font-size:2.8cqh;font-weight:600;color:var(--mute);margin-top:.6cqh}
+.slide .grid2 .ok{background:#e4f0de}.slide .grid2 .mid{background:#fbefd2}.slide .grid2 .no{background:#fde2dd;color:var(--acc)}
+.flash .note{font-size:clamp(19px,3vw,26px);line-height:1.7;margin:0 0 12px}
+.flash .tok{display:inline;min-height:0;padding:1px 3px;margin:0;border:0;border-radius:6px;background:none;font:inherit;color:var(--ink);cursor:pointer;line-height:inherit}
+.flash .tok:hover{background:var(--soft)}
+.flash .tok.hit{background:var(--coral);color:#fff;font-weight:600}
+.flash .tok.miss{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media (max-width:600px){.flash .note{font-size:17px;line-height:1.55}}@media (max-width:600px) and (max-height:700px){.flash .note{font-size:16px;line-height:1.45}}
+#set .row.ch{flex-wrap:wrap}#set .row.ch button{flex:1 1 44%}
+.slide[data-p=e] .box.np{font-size:5cqh}
+.slide .where{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;width:88cqw;text-align:left;align-items:start}
+.slide .where>div{display:grid;gap:1.4cqh;justify-items:start}
+.slide .where h3{font-size:4.2cqh;margin:0;color:var(--plum);line-height:1}
+.slide .where img{max-width:100%;max-height:33cqh;width:auto;height:auto;border-radius:1.6cqh;border:.3cqh solid var(--line)}
+.slide .where ol{margin:0;padding-left:1.3em;font-size:3.5cqh;line-height:1.35;color:var(--ink);font-weight:600}
+.slide .cl{width:88cqw;box-sizing:border-box;background:var(--soft);border-radius:1.6cqh;padding:1.6cqh 2cqw;font-size:3.4cqh;line-height:1.3;text-align:left;color:var(--ink)}
+.slide .cl b{color:var(--plum);margin-right:1cqw}
+.slide .ctrl{display:flex;flex-wrap:wrap;justify-content:center;gap:2.4cqh 2cqw;width:86cqw}
+.slide .ctrl div{width:19cqw;box-sizing:border-box;border:.35cqh solid var(--line);border-radius:2.4cqh;padding:3cqh 1cqw;font-size:4cqh;font-weight:800;color:var(--ink);line-height:1.15}
+.slide .ctrl b{display:block;font-size:6cqh;color:var(--acc);line-height:1;margin-bottom:1cqh}
+.slide .lines{display:grid;gap:1.6cqh;width:84cqw;text-align:left}
+.slide .lines div{display:grid;grid-template-columns:25cqw 1fr;gap:2cqw;align-items:center;border:.35cqh solid var(--line);border-radius:2cqh;padding:1.8cqh 2cqw}
+.slide .lines b{font-size:3.6cqh;color:var(--plum);line-height:1.2}.slide .lines span{font-size:3.8cqh;font-weight:600;color:var(--ink);line-height:1.3}
+.slide .flow.big span.many{max-width:34cqw}
+.seven{display:flex;gap:6px;margin:0 0 10px}
+.seven button{flex:1 1 0;min-width:0;min-height:44px;padding:0;border-radius:12px;font-weight:800;border:2px solid transparent}
+.seven button.on{background:var(--ok);color:#fff}.seven button.cur{border-color:var(--plum)}
+.allon{font-weight:800;color:var(--ok);margin:0 0 10px;line-height:1.35}
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(44,18,16,.92);display:grid;place-content:center;justify-items:center;gap:16px;padding:16px}
+.zoom img{max-width:min(94vw,1000px);max-height:76vh;border-radius:12px}
+.zoom button{background:var(--coral);color:#fff}
+.chk{list-style:none;margin:0;padding:0;line-height:1.5}.chk li::before{content:"✓ ";font-weight:800;color:var(--ok)}.chk li.n::before{content:"• ";color:var(--acc)}
+.slide .case{grid-template-columns:36cqw minmax(0,1fr);gap:3.4cqw;width:90cqw}
+.slide .case .body{gap:1.8cqh}
+.slide .pics{display:grid;gap:1.6cqh;justify-items:center}
+.slide .pics img{max-width:100%;max-height:52cqh;width:auto;height:auto;border-radius:1.4cqh;border:.35cqh solid var(--line);box-shadow:0 1cqh 3cqh rgba(44,18,16,.12)}
+.slide .pics img:first-child:nth-last-child(3),.slide .pics img:nth-child(2):nth-last-child(2){max-height:38cqh}
+.slide .pics small{font-size:max(12px,2.1cqh);color:var(--mute);line-height:1.25;text-align:center}
+.slide p.term{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6cqh 1.2cqw;font-size:3.2cqh;line-height:1.3;max-width:none}
+.slide .term b{background:var(--acc);color:#fff;border-radius:999px;padding:.4cqh 1.6cqw;font-size:3.6cqh}
+.slide .term span{color:var(--plum);font-weight:800}.slide .term i{font-style:normal;flex-basis:100%}
+.slide .case h2.md{font-size:max(22px,min(6.8cqh,6cqw))}
+.slide .case .body>p:not(.term):not(.src){font-size:max(16px,3.9cqh)}
+.slide b.when{color:var(--acc)}
+.slide .cost{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;width:84cqw;text-align:left}
+.slide .cost img{display:block;width:100%;height:32cqh;object-fit:cover;object-position:left center;border-radius:1.6cqh;border:.35cqh solid var(--line);margin-bottom:1.4cqh}
+.slide .cost img[src*=time]{object-fit:contain;background:#fffcf8}
+.slide .cost h3{font-size:4.6cqh;margin:0 0 .6cqh;color:var(--plum);line-height:1.1}.slide .cost p{font-size:3.6cqh;max-width:none}
+.slide .gloss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqh 1.6cqw;width:90cqw;text-align:left}
+.slide .gloss div{border:.35cqh solid var(--line);border-radius:2.2cqh;padding:2.2cqh 1.5cqw;display:grid;gap:.8cqh;align-content:start}
+.slide .gloss .k{border-color:var(--acc)}
+.slide .gloss b{font-size:4cqh;color:var(--ink);line-height:1.1}.slide .gloss i{font-style:normal;font-size:3cqh;font-weight:800;color:var(--acc);line-height:1.35}.slide .gloss span{font-size:3cqh;color:var(--mute);line-height:1.3}
+.slide .cols.amb h3{font-size:4.6cqh}.slide .cols.amb p{font-size:3.2cqh}.slide .cols.amb p.w{margin-top:1.4cqh;color:var(--acc);font-weight:800}
+.slide .ask3{display:grid;gap:2cqh;width:86cqw;text-align:left}
+.slide .ask3 div{display:grid;grid-template-columns:5cqw 1fr 30cqw;gap:2cqw;align-items:center;border:.35cqh solid var(--line);border-radius:2.2cqh;padding:2cqh 2cqw}
+.slide .ask3 b{font-size:6cqh;color:var(--plum);line-height:1}.slide .ask3 span{font-size:4.2cqh;font-weight:800;color:var(--ink);line-height:1.2}
+.slide .ask3 em{font-style:normal;font-weight:800;font-size:3.4cqh;border-radius:1.6cqh;padding:1.2cqh 1.4cqw;line-height:1.2}.slide .ask3 .r{background:#fde2dd;color:var(--acc)}.slide .ask3 .a{background:#fbefd2;color:#6b4700}
+.slide .five5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4cqw;width:90cqw;text-align:left}
+.slide .five5 div{border:.35cqh solid var(--line);border-radius:2.4cqh;padding:3cqh 1.4cqw}
+.slide .five5 b{font-size:7cqh;color:#a86a00;line-height:1}.slide .five5 h3{font-size:4.4cqh;margin:1cqh 0;line-height:1.05;color:var(--ink)}.slide .five5 p{font-size:3.2cqh;max-width:none}
+.slide table.cln{border-collapse:collapse;width:82cqw;text-align:left;font-size:3.7cqh;line-height:1.25;color:var(--ink)}
+.slide .cln th{font-size:3.2cqh;color:var(--plum);padding:.8cqh 1.6cqw}.slide .cln td{border-top:.3cqh solid var(--line);padding:1.3cqh 1.6cqw}.slide .cln td:last-child{font-weight:800}.slide .cln .del td{color:var(--acc)}
+.slide .cln.xl{width:70cqw;font-size:3.4cqh}.slide .cln.xl td,.slide .cln.xl th{border:.3cqh solid var(--line);text-align:center;font-weight:600;padding:1cqh 1cqw}.slide .cln.xl .hot{background:var(--sun);color:var(--acc);font-weight:800}
+.flash .safe{background:#e4f0de;color:#23520f;font-weight:600;border-radius:6px;padding:1px 5px}.flash .gone{color:var(--no,#cc3326);text-decoration:line-through;font-size:.85em}
+#amber .row.ch{flex-wrap:wrap}#amber .row.ch button{flex:1 1 44%}#amber .outp{max-height:min(34vh,240px)}#amber .hint.show{display:block}
+.slide img.hero{height:24cqh;width:auto}
+.slide .pics.ill img{max-height:44cqh;max-width:28cqw;border:0;box-shadow:none;border-radius:0}
+.slide .try{font-size:max(16px,3.7cqh);color:var(--ink)}
+.slide .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8cqh 1.4cqw;width:92cqw;text-align:left}
+.slide .kinds div{border:.35cqh solid var(--line);border-radius:2.2cqh;padding:1.8cqh 1.3cqw;display:grid;grid-template-columns:1fr auto;gap:.5cqh .8cqw;align-content:start}
+.slide .kinds img{grid-column:2;grid-row:1/3;height:9.5cqh;width:auto;max-width:6cqw;object-fit:contain}
+.slide .kinds b{font-size:3.9cqh;color:var(--ink);line-height:1.1}.slide .kinds i{font-style:normal;font-size:2.8cqh;font-weight:800;color:var(--acc);line-height:1.35}
+.slide .kinds span,.slide .kinds em{grid-column:1/3;font-size:3cqh;line-height:1.3;font-style:normal;color:var(--mute)}.slide .kinds em{color:var(--plum);font-weight:800}
+.slide .cols.care{grid-template-columns:1fr 1fr;width:80cqw}.slide .care img{height:15cqh;width:auto;display:block;margin-bottom:1cqh}.slide .care p{font-size:3.6cqh!important;font-weight:600;color:var(--mute);max-width:none}.slide .care p.w{margin-top:1.2cqh;color:var(--acc);font-weight:800}
+.slide .six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqh 1.8cqw;width:86cqw;text-align:left}
+.slide .six div{border:.35cqh solid var(--line);border-radius:2.4cqh;padding:2.6cqh 1.8cqw;display:grid;gap:.8cqh;align-content:start}.slide .six .k{border-color:var(--acc);box-shadow:0 0 0 .4cqh rgba(239,71,58,.18)}
+.slide .six b{font-size:4.8cqh;color:var(--plum);line-height:1.1}.slide .six span{font-size:3.5cqh;color:var(--mute);line-height:1.3}
+.slide .cln.qg td:nth-child(2){font-weight:800;color:var(--plum)}.slide .cln.qg .del td{color:var(--acc)}
+#pick .row.ch,#three .row.ch{flex-wrap:wrap}#pick .row.ch button{flex:1 1 30%}#three .row.ch button{flex:1 1 40%}#three .outq{font-size:16px;line-height:1.35;margin:8px 0;user-select:all}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ticks button{text-align:left;line-height:1.25;min-height:48px;font-size:.9em}.ticks button.on{background:var(--ok);color:#fff}
+.flash .task{line-height:1.45}
+@media (max-width:600px){.ticks{grid-template-columns:1fr;gap:6px}.ticks button{min-height:44px;padding:6px 12px}#three .item{margin:6px 0 4px}#three .steps{margin:4px 0 8px}#three .task{font-size:17px;margin:4px 0 8px}#three .ticks button{min-height:42px}#three .row.ch{gap:6px}}
+.remind{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--sun);border-radius:12px;padding:8px 14px;margin:14px 0 0;font-size:1rem;line-height:1.35;max-width:none}.remind b{color:var(--acc)}.imgd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:10px}.imgd img{display:block;height:min(36vh,400px);width:auto;border-radius:10px}.imgd .outp{white-space:pre-wrap}@media (max-width:700px){.imgd{grid-template-columns:1fr;gap:8px}.imgd img{height:24vh;margin:0 auto}.remind{font-size:.86rem;padding:6px 10px;margin-top:8px;gap:2px 10px}}
+.slide .gslide{display:grid;grid-template-columns:52cqw 1fr;gap:3.5cqw;align-items:center;width:90cqw;text-align:left}.slide .gslide img{max-width:100%;max-height:66cqh;border:.35cqh solid var(--line);border-radius:2cqh}.slide .gslide ol{margin:0;padding-left:1.2em;display:grid;gap:2.4cqh;font-size:max(17px,4.4cqh);line-height:1.25;color:var(--ink);font-weight:600}.slide .gslide ol b{color:var(--acc)}
+.lib .labtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.lib .labtop .ct{margin:0}
+.slide .gloss.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slide .flow.ag.s5 span{display:grid;gap:.6cqh;font-size:4cqh;padding:2.4cqh 1.3cqw}.slide .flow.ag.s5 small{font-size:2.7cqh}
+.slide .cln.qg td{padding-top:1.1cqh;padding-bottom:1.1cqh}
+.labx .pips{display:flex;gap:4px;margin:8px 0 12px}.labx .pips i{flex:1;height:5px;border-radius:9px;background:var(--line)}.labx .pips i.on{background:var(--coral)}
+.labx .outp{max-height:min(34vh,320px);user-select:text}
+.labx .steps{font-size:1.12rem;line-height:1.45}
+.labx .item{margin-bottom:10px}
+.labx .nav2{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:nowrap}
+.labx .nav2 .go{background:var(--plum);color:#fff}
+.facts{margin:0;display:grid;gap:8px}.facts div{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:baseline}.facts dt{color:var(--mute);font-size:.95rem}.facts dd{margin:0;font-weight:600}
+.lt{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}.lt.green{background:var(--ok)}.lt.amber{background:#e0a100}.lt.red{background:var(--acc)}
+.hint2{color:var(--mute);font-size:1rem;margin:0 0 8px}.trap{background:var(--sun);border-radius:14px;padding:12px 16px;margin:0 0 10px;max-width:none;line-height:1.45}
+.tbl{overflow:auto;max-height:min(38vh,340px);margin:0 0 10px;border:1px solid var(--line);border-radius:12px}.tbl table{border-collapse:collapse;width:100%;font-size:.95rem}.tbl th,.tbl td{padding:5px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.tbl th{background:var(--soft);position:sticky;top:0}
+.shot{padding:0;background:none;border-radius:12px;min-height:0;display:block;margin:0 0 6px}.shot img{height:min(24vh,200px);width:auto;max-width:100%;border-radius:12px;display:block}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}.teams button,.lablist button{border-radius:16px;text-align:left;padding:12px 18px}.teams b,.teams span{display:block;line-height:1.25}.teams span,.lablist span{font-size:.9rem;color:var(--mute);font-weight:400}
+.altt{display:grid;gap:7px;margin:0 0 10px}.altt div{display:grid;grid-template-columns:170px 1fr 1.35fr;gap:14px;background:var(--soft);border-radius:12px;padding:9px 14px;line-height:1.3;align-items:center}.altt i{font-style:normal;color:var(--acc);font-weight:600;font-size:.95rem}.altt span{font-size:.98rem}@media (max-width:600px){.altt{gap:5px}.altt div{grid-template-columns:1fr;gap:1px;padding:6px 11px;font-size:.88rem}.altt i,.altt span{font-size:.82rem}}.lablist{display:grid;gap:8px;margin-top:10px}@media (min-width:760px){#menu .lablist{grid-template-columns:1fr 1fr}#menu .lablist button:first-child{grid-column:1/-1}}@media (max-width:600px){#menu .lablist span{display:none}#menu .lablist em{grid-row:auto;font-size:1.15rem}#menu .lablist b{font-size:.98rem;line-height:1.2}#menu .lablist{gap:5px}}.lablist button{display:grid;grid-template-columns:36px 1fr;column-gap:12px;line-height:1.3}.lablist em{grid-row:1/3;align-self:center;font-style:normal;font-weight:800;font-size:1.4rem;color:var(--acc)}.lablist b{font-size:1.1rem}
+#catch .note{line-height:1.55;font-size:clamp(17px,2.2vw,22px)}#catch .tok{text-align:left;text-decoration:underline dotted var(--edge) 1px;text-underline-offset:4px}
+#auto .row.ch button{flex:1 1 30%}
+@media (min-width:601px) and (max-height:860px){.labx .steps{font-size:1.05rem}.labx .pips{margin:4px 0 8px}.labx .outp{max-height:31vh}.labx .tbl{max-height:38vh}.labx:has(.trap) .tbl{max-height:30vh}.labx .nav2{margin-top:8px;padding-top:8px}.labx .row button{min-height:48px}}
+@media (max-width:480px){.foot #nx{white-space:nowrap}}
+@media (max-width:600px){.labx{padding:12px 14px}.labx .steps{font-size:.95rem}.labx .outp{max-height:22vh}.labx .pips{margin:6px 0 8px}.facts{gap:4px}.facts div{grid-template-columns:92px 1fr;gap:8px;line-height:1.3;font-size:.92rem}.facts dt{font-size:.82rem}.labx .row button{min-height:44px;font-size:1rem;padding:4px 10px}.labx .nav2{margin-top:8px;padding-top:8px}.tbl{max-height:30vh}.tbl th,.tbl td{padding:4px 9px;font-size:.85rem}.shot img{height:14vh}.trap{font-size:.92rem;padding:8px 12px}.hint2{font-size:.88rem}.teams{gap:6px}.teams button{padding:8px 12px;font-size:.92rem}.teams span,.lablist span{font-size:.8rem}#auto .row.ch button{flex:1 1 100%}.lab .ticks button{padding:4px 12px;min-height:44px;font-size:.88em}#catch .note{line-height:1.5}}
+@media (max-width:600px) and (max-height:700px){.labx .outp{max-height:17vh}.labx .steps{font-size:.88rem;line-height:1.3}.tbl{max-height:26vh}.lead:has(+.labx){display:none}.labx{padding:10px 14px}.labx .item{font-size:18px;margin-bottom:6px}.labx .trap{font-size:.86rem;line-height:1.35}.labx .steps li{overflow-wrap:anywhere}.lablist button,.teams button{padding:6px 12px;min-height:44px}.lablist{gap:6px;margin-top:6px}#catch{padding:12px 14px}#catch .note{font-size:15px;line-height:1.4;margin-bottom:6px}#catch .hint2,#catch .ct{font-size:.8rem;margin-bottom:6px}#catch .why{margin-top:6px;font-size:.92rem}#auto{padding:12px 16px}#auto .item{margin-bottom:10px}#auto .why{margin-top:8px;font-size:.92rem;line-height:1.35}.labx:has(.trap) .outp{max-height:13vh}.labx:has(.trap) .tbl{max-height:18vh}.step h2:has(+.labx),.step h2:has(+.lead+.labx){margin-bottom:8px;font-size:24px}.lib{padding:12px}.facts div{line-height:1.22;font-size:.86rem}.labx .item{line-height:1.15}.labx .outp{max-height:14vh}.trap~.outp{max-height:11vh!important}.trap~.tbl{max-height:14vh!important}#auto .row.ch{gap:6px}#auto .item{font-size:18px}.compact #catch .hint2{display:none}#catch .note{line-height:1.3}}
+#catch{padding:18px 28px}@media (max-width:600px){#catch{padding:12px 14px}#catch .note{font-size:16px;line-height:1.42}}
+.labx .gd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}.labx .gd.solo{grid-template-columns:1fr}
+.labx .shot{width:100%;text-align:center;background:none}.labx .shot img{width:auto;max-width:100%;height:auto;max-height:52vh;border:1px solid var(--line);margin:0 auto}.labx .shot span{display:block;font-size:.82rem;color:var(--mute);font-weight:400;margin-top:4px}
+.labx .steps{margin:0 0 10px;padding-left:1.3em}.labx .steps li{margin:0 0 6px}
+.labx .see,.labx .stuck{margin:8px 0 0;padding:8px 12px;border-radius:12px;font-size:1rem;line-height:1.4;max-width:none}.labx .see{background:#e4f0de}.labx .see b{color:#23520f}.labx .stuck{background:var(--sun)}.labx .stuck b{color:var(--acc)}
+.labx .gd .outp{max-height:min(13vh,110px);font-size:.92rem;padding:8px 14px}.labx .gd .item{margin-bottom:6px}@media (max-width:700px){.labx .gd .outp{max-height:62px;font-size:.85rem}}
+.labx .nav2{position:sticky;bottom:-1px;background:var(--field);padding-bottom:4px;z-index:2}
+.step:has(.labx) .in{max-width:1080px}.step:has(.labx){padding-bottom:0}.labx .nav2{bottom:0!important;padding-bottom:12px!important}.labx{padding-bottom:0!important}.step:has(.labx) .in{padding-bottom:10px}.labx .shot img{max-height:46vh}
+.tools a.help{display:inline-grid;place-items:center;min-height:44px;padding:4px 14px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none;font-size:.95rem}
+@media (max-width:700px){.labx .gd{grid-template-columns:1fr;gap:10px}.labx .shot img{max-height:30vh}.labx .shot span{display:none}.labx .hint2{font-size:.9rem}.labx .steps,.labx .see,.labx .stuck{font-size:.95rem!important}.tools{gap:6px}.tools button,.tools a.help{padding:4px 11px}}
+.lab [data-a=menu]{display:none}
+.pol .outp{max-height:min(44vh,420px);white-space:pre-wrap}.pol .item small{font-size:max(14px,.55em);font-weight:700;color:var(--acc);margin-left:8px}
+.lines2{display:grid;gap:7px;margin:0 0 10px}.lines2.two{grid-template-columns:1fr 1fr}
+.lines2 button,.lines2 a{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start;text-align:left;border-radius:14px;padding:8px 14px;font-weight:600;line-height:1.3;font-size:1rem;background:var(--tint);color:var(--ink);text-decoration:none;min-height:48px}
+.lines2.two button,.lines2.two a{align-items:center}
+.lines2 i{font-style:normal;font-weight:800;color:var(--acc)}.lines2 small{display:block;font-weight:400;color:var(--mute);font-size:.9em;line-height:1.35}
+.lines2 .on{background:#e4f0de;box-shadow:inset 0 0 0 2px var(--ok)}.lines2 .on i{color:var(--ok)}
+.pol .own{display:block;font-size:.95rem;color:var(--mute);margin:2px 0}.pol textarea,.pol input{width:100%;font:inherit;font-size:1rem;border:1px solid var(--edge);border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink);margin:0 0 8px}.pol input{min-height:52px;font-size:1.15rem}
+.pol .nav2{position:sticky;bottom:0;background:var(--field);padding:10px 0 12px;border-top:1px solid var(--line);flex-wrap:nowrap}.pol .nav2 .go{background:var(--plum);color:#fff}.pol:has(.nav2){padding-bottom:0!important}.step:has(.pol){padding-bottom:0}.step:has(.pol) .in{padding-bottom:10px}
+.seg{display:flex;gap:4px}.seg button{min-height:40px;padding:2px 14px;font-size:.95rem}.seg .pick{background:var(--plum);color:#fff}
+.six6{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.six6 a{background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:14px 16px;line-height:1.2}
+@media (min-width:601px) and (max-height:860px){.lines2{gap:5px}.lines2 button{padding:5px 14px;min-height:42px;font-size:.95rem}.pol .item{margin-bottom:2px}.step:has(#policy) .in{max-width:980px}}
+@media (max-width:600px){.lines2.two{grid-template-columns:1fr}.lines2 button,.lines2 a{font-size:.95rem;padding:7px 12px;min-height:44px}.six6{grid-template-columns:1fr 1fr;gap:8px}.six6 a{padding:11px 12px;font-size:.92rem}.pol .outp{max-height:40vh}#out .hint2{margin:4px 0 0}.pol .row button{min-height:46px;font-size:1rem}}
+@media (max-width:600px) and (max-height:700px){#out{gap:10px}#test .row.ch{gap:6px}#test .item,#final .item,#clear .item{font-size:18px;margin-bottom:10px}#test .row.ch button,#final .row.ch button{flex:1 1 100%;min-height:42px}}
+#test .row.ch button,#final .row.ch button{flex:1 1 30%}
+/* mentimeter */
+[hidden]{display:none!important}
+.mq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,48px);align-items:center;margin:8px 0 14px}
+.qr{background:#fff;border-radius:20px;padding:10px;border:1px solid var(--line);width:min(42vh,340px)}.qr svg{display:block;width:100%;height:auto}
+.mq a.open{display:inline-block;background:var(--coral);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 24px}
+.mq a.open.alt{background:var(--lav)}.lnk{background:none;padding:6px 0;min-height:0;text-decoration:underline;color:var(--mute);font-weight:500}.lnk:hover{background:none;color:var(--ink)}
+@media(max-width:900px){.mq a.open.alt{display:none}}
+@media(max-width:700px){.mq{grid-template-columns:1fr}.qr{display:none}.mq a.open{font-size:1.15rem;padding:14px 28px}
+.bm .bars div{grid-template-columns:104px minmax(0,1fr) 20px!important;gap:10px;font-size:.95rem;line-height:1.2}.bm .bars{gap:5px;margin-top:12px}.bm .bars i{height:20px}.bm .msg{font-size:.95rem;line-height:1.35;margin-top:10px}.bm .small{margin:0}.bm .nextcard{margin-top:8px}}
+#g1s span{display:inline-block;min-width:2.6em;height:.9em}
+.menti.alt .mq{display:none}
+.slide .gloss.g3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:560px){.brand span{white-space:nowrap}.bar{padding-left:12px;padding-right:10px}.bar .tools a.help,.bar .tools button{padding:4px 9px;font-size:.88rem}}.five button{line-height:1.1}.five button small{display:block;font-size:.78rem;font-weight:600}.five{grid-auto-rows:1fr}.bar .tools a.help{white-space:nowrap}@media(max-width:420px){.five{gap:5px}.five button small{font-size:.68rem}.five button{padding:4px 0;border-radius:16px}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="app">
+<header class="bar">
+<div class="brand"><span class="dot"></span><span class="t">Learning AI together</span><span style="font-weight:600">· Session 6</span></div>
+<div class="tools">
+<a class="sess" href="session5.html">← Session 5</a><a class="help" href="session5.html#start">Help</a><button id="txt" aria-label="Make text bigger">A+</button>
+<a class="help" href="resources.html">Resources</a>
+</div>
+</header>
+
+<main id="main">
+<section class="step" data-t="Welcome">
+<div class="in"><div class="talk hero">
+<span class="tag">Session 6 of 6</span>
+<h2 class="big">Our AI rules and <span class="pk">our plan</span></h2>
+<p>One page of rules, and one small job for the first month. Press <b>Next</b> to begin.</p>
+</div></div>
+</section>
+
+<section class="step" data-t="Talk: Our own rules">
+<div class="in"><div class="talk">
+<span class="tag">Talk</span>
+<h2>Our own rules</h2>
+<p>Where Nepal stands, and what goes on one page.</p>
+<button class="open" data-p="a">▶ Present slides</button>
+</div></div>
+</section>
+
+<section class="step" data-t="Clear or vague?">
+<div class="in">
+<span class="num">Game</span>
+<h2>Clear or too vague?</h2>
+<p class=lead>Would a new volunteer know what to do?</p>
+<div class="flash" id="clear"></div>
+</div>
+</section>
+
+<section class="step" data-t="Write our one page">
+<div class="in">
+<span class="num">In groups</span>
+<h2>Write our one page</h2>
+<p class=lead>Tick the lines you agree with. Add your own.</p>
+<div class="flash lab pol" id="policy"></div>
+</div>
+</section>
+
+<section class="step" data-t="Test our rules">
+<div class="in">
+<span class="num">Game</span>
+<h2>Test our rules</h2>
+<p class=lead>What does our page say?</p>
+<div class="flash" id="test"></div>
+</div>
+</section>
+
+<section class="step" data-t="Make it official">
+<div class="in">
+<span class="num">Guide</span>
+<h2>Make it official</h2>
+<p class=lead><span lang="ne">नियमलाई औपचारिक बनाऔं</span></p>
+<div class="flash lab labx" id="lab0"></div>
+</div>
+</section>
+
+<section class="step" data-t="Talk: The first 30 days">
+<div class="in"><div class="talk">
+<span class="tag">Talk</span>
+<h2>The first 30 days</h2>
+<p>Start small, count honestly, decide together.</p>
+<button class="open" data-p="b">▶ Present slides</button>
+</div></div>
+</section>
+
+<section class="step" data-t="Plan the first 30 days">
+<div class="in">
+<span class="num">In teams</span>
+<h2>Plan the first 30 days</h2>
+<p class=lead>One team, one job, one month.</p>
+<div class="flash lab pol" id="plan"></div>
+</div>
+</section>
+
+<section class="step" data-t="Keep a log">
+<div class="in">
+<span class="num">Guide</span>
+<h2>Did it really help?</h2>
+<p class=lead>Keep a small log for 30 days.</p>
+<div class="flash lab labx" id="lab1"></div>
+</div>
+</section>
+
+<section class="step" data-t="Final check">
+<div class="in">
+<span class="num">Everything together</span>
+<h2>Final check</h2>
+<p class=lead>One question from each session.</p>
+<div class="flash" id="final"></div>
+</div>
+</section>
+
+<section class="step" data-t="Check-out">
+<div class="in">
+<span class="num">Check-out</span>
+<h2>And now?</h2>
+<p class=lead>The same two questions as at the start. No names.</p>
+<div class="menti" id="menti"></div><div class="ci" id="out"></div>
+</div>
+</section>
+
+<section class="step" data-t="Exit note">
+<div class="in">
+<span class="num">Before you go</span>
+<h2>Your exit note</h2>
+<p class=lead>Three short lines for your trainer.</p>
+<div class="flash builder" id="exit"></div>
+</div>
+</section>
+
+<section class="step" data-t="Take it home">
+<div class="in">
+<span class="num">For you</span>
+<h2>Take it home</h2>
+<p class=lead>Copy, print, put it on the wall.</p>
+<div class="flash lab pol" id="pack"></div>
+</div>
+</section>
+
+<section class="step tall" data-t="Cheat sheet">
+<div class="in"><span class="num">Session 6 on one page</span><h2>Cheat sheet</h2><div id="sheet"></div></div>
+</section>
+
+<section class="step tall" data-t="Read and watch">
+<div class="in"><span class="num">For home</span><h2>Read and watch more</h2><div id="reads"></div></div>
+</section>
+
+<section class="step" data-t="Talk: Closing">
+<div class="in"><div class="talk">
+<span class="tag">Closing</span>
+<h2>Thank you</h2>
+<p>One last look back.</p>
+<button class="open" data-p="c">▶ Present slides</button>
+</div></div>
+</section>
+
+<section class="step" data-t="The end">
+<div class="in"><div class="talk">
+<span class="tag">All six sessions</span>
+<h2>Come back <span class="pk">any time</span></h2>
+<p>Everything stays here for you.</p>
+<div class="six6"><a href="index.html">1 What AI is</a><a href="session2.html">2 Talking to AI</a><a href="session3.html">3 Safety and privacy</a><a href="session4.html">4 The right tool</a><a href="session5.html">5 AI in our work</a><a href="session5.html#start">Help: first steps</a><a href="resources.html">Resources and cheat sheets</a></div>
+</div></div>
+</section>
+</main>
+
+
+
+<nav class="foot" aria-label="Steps">
+<button id="bk" aria-label="Previous">← Back</button>
+<div class="prog"><div class="track"><i id="pbar"></i></div><span id="plabel" aria-live="polite"></span></div>
+<button id="nx" aria-label="Next">Next →</button>
+</nav>
+</div>
+
+<div id="deck" role="dialog" aria-modal="true" aria-label="Slides">
+<div class="stage" id="stage">
+<button class="navz l" id="zl" aria-label="Previous slide"></button><button class="navz r" id="zr" aria-label="Next slide"></button>
+<!-- ===== TALK 1 · Our rules (a) ===== -->
+<div class="slide" data-p="a">
+<img class="hero" src="img/hand.webp" alt="">
+<span class="tag">Session 6</span>
+<h2 class="xl">Our rules. <span class="pk">Our plan.</span></h2>
+<p lang="ne">हाम्रा नियम, हाम्रो योजना</p>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Where is Nepal now? December 2026</span>
+<div class="cols c3"><div><h3>A policy: yes</h3><p>National AI Policy 2082, approved in August 2025. It asks for safe, open and fair use.</p></div><div><h3>An AI law: not yet</h3><p>The government agreed to start writing one in 2026.</p></div><div class="now"><h3>Privacy law: yes</h3><p>The Privacy Act 2075 already covers personal data, with AI or without.</p></div></div>
+<p class="src">Kathmandu Post, August 2025; Radio Nepal, July 2026</p>
+</div>
+
+<div class="slide" data-p="a">
+<div class="case"><div class="pics ill"><img src="img/book.webp" alt=""></div>
+<div class="body"><p class="term"><b>Others do it too</b> <span lang="ne">अरूले पनि नियम बनाए</span></p>
+<h2 class="md">Nepal's Supreme Court wrote AI rules.</h2>
+<p><b class="when">July 2026</b> AI may help with files and typing. It may not write a judgment.</p>
+<div class="lesson">Same idea as ours: AI helps with paper. People decide about people.</div>
+<p class="src">ABC News Nepal, December 2026; Kathmandu Post, July 2026</p></div></div>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Why write it down?</span>
+<div class="cols c3"><div><h3>No rules</h3><p>Everyone guesses. A volunteer pastes a case note.</p></div><div><h3>“AI is forbidden”</h3><p>People still use it, and hide it. You never hear about mistakes.</p></div><div class="now"><h3>One clear page</h3><p>People know what is OK, and they ask when they are not sure.</p></div></div>
+<p class="src">Candid, How to create a responsible AI use policy for nonprofits</p>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">One page, eight parts</span>
+<div class="gloss">
+<div><b>Why</b><i lang="ne">किन</i><span>Why we use AI</span></div>
+<div><b>Who</b><i lang="ne">को</i><span>Volunteers too</span></div>
+<div><b>Tools</b><i lang="ne">कुन tool</i><span>The ones we said yes to</span></div>
+<div><b>Yes</b><i lang="ne">गर्न हुने</i><span>Jobs AI can help with</span></div>
+<div class="k"><b>Never</b><i lang="ne">कहिल्यै नगर्ने</i><span>What stays out</span></div>
+<div><b>Check</b><i lang="ne">जाँच्ने</i><span>Who looks before it goes out</span></div>
+<div><b>Open</b><i lang="ne">खुला</i><span>What we tell people</span></div>
+<div><b>Help</b><i lang="ne">गडबड भए</i><span>If something goes wrong</span></div>
+</div>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">A rule people can follow</span>
+<div class="vs eq"><div class="weak"><b>Too vague</b><p>“Use AI responsibly.”</p><p>“Be careful with data.”</p></div>
+<div class="strong"><b>Clear</b><p>“Never put a survivor's story, photo or case note into AI.”</p><p>“Tell the programme lead the same day.”</p></div></div>
+<p>Would a new volunteer know what to do?</p>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Who does what?</span>
+<div class="cols c3"><div><h3>Everyone</h3><p>Follows the page. Checks the work. Tells when something goes wrong.</p></div><div class="now"><h3>AI contact person</h3><p>Keeps the tool list. Answers questions. Someone you are not afraid to ask.</p></div><div><h3>Management</h3><p>Approves the page. Gives time to learn. Reads it again in six months.</p></div></div>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">If someone makes a fake picture of a survivor</span>
+<div class="recipe r4">
+<div><b>1 · Her first</b><span>Is she safe? What does she want? She decides.</span></div>
+<div><b>2 · Don't share</b><span>Not even to warn others.</span></div>
+<div><b>3 · Keep proof</b><span>Link, date and screenshot, in a safe place.</span></div>
+<div><b>4 · Report</b><span>To the platform. To the Cyber Bureau, if she agrees.</span></div>
+</div>
+<p class="src">Nepal Police Cyber Bureau: cyberbureau@nepalpolice.gov.np</p>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Your turn</span>
+<h2>Write <span class="pk">our one page</span>.</h2>
+<p>Then test it with real situations.</p>
+</div>
+
+<!-- ===== TALK 2 · The first 30 days (b) ===== -->
+<div class="slide" data-p="b">
+<img class="hero" src="img/bulb.webp" alt="">
+<span class="tag">The first 30 days</span>
+<h2>One team. One job. <span class="pk">One month.</span></h2>
+<p lang="ne">एउटा टोली, एउटा काम, एक महिना</p>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Four small weeks</span>
+<div class="cols c4"><div><h3>1 Learn</h3><p>Do the guide again. Practice data only.</p></div><div><h3>2 Try</h3><p>One real job. Green data. Someone checks.</p></div><div><h3>3 Repeat</h3><p>Do it better. Save the prompt.</p></div><div class="now"><h3>4 Share</h3><p>Show the team. Teach one person.</p></div></div>
+<p>Day 30: decide together. Keep, change or stop.</p>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Write down four numbers</span>
+<ul class="habits"><li>Minutes before AI</li><li>Minutes with AI</li><li><span class="pk">Minutes to check it</span></li><li>Mistakes you found</li></ul>
+</div>
+
+<div class="slide" data-p="b">
+<div class="gslide"><img src="img/x-p-log.webp" alt="A log in Google Sheets: 460 minutes before, 115 with AI, 140 checking, 205 saved"><div><span class="tag">Did AI save time?</span><h2 class="md">460 before. 115 with AI. So 345 saved?</h2><p class="ans rv">No. Checking took 140. We saved 205.</p></div></div>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">We stop if</span>
+<ul class="habits"><li>Survivor data went in.</li><li>Something wrong went out.</li><li>It takes longer than before.</li><li><span class="pk">Someone in the team feels unsafe.</span></li></ul>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Your turn</span>
+<h2>Plan <span class="pk">your 30 days</span>.</h2>
+<p>Six short questions.</p>
+</div>
+
+<!-- ===== TALK 3 · Closing (c) ===== -->
+<div class="slide" data-p="c">
+<span class="tag">What we did together</span>
+<div class="gloss g3">
+<div><b>1 What AI is</b><span>It guesses the next word.</span></div>
+<div><b>2 Asking well</b><span>Role, task, format.</span></div>
+<div><b>3 Staying safe</b><span>Green, amber, red.</span></div>
+<div><b>4 The right tool</b><span>The job comes first.</span></div>
+<div><b>5 Our work</b><span>AI drafts, we check.</span></div>
+<div class="k"><b>6 Our rules</b><span>One page. One month.</span></div>
+</div>
+</div>
+
+<div class="slide" data-p="c">
+<h2 class="xl">AI drafts. We check. <span class="pk">We decide.</span></h2>
+<p lang="ne">AI ले मस्यौदा बनाउँछ। हामी जाँच्छौं। निर्णय हामी गर्छौं।</p>
+</div>
+
+<div class="slide" data-p="c">
+<img class="hero" src="img/robot.webp" alt="">
+<h2>Thank you. <span class="pk" lang="ne">धन्यवाद</span></h2>
+<p>This site stays yours. Come back when you need it.</p>
+</div>
+
+<div class="dots" id="dots"></div>
+</div>
+<div class="dk"><button id="dfs">Full screen (F)</button><button id="dback">Back to activities (Esc)</button></div>
+</div>
+
+<script src="menti.js"></script>
+<script src="extras.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('lat6-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('lat6-'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* text size */
+const sizes=[18,21,24];let si=store.get('fs',0);const applyFs=()=>{document.documentElement.style.setProperty('--fs',sizes[si]+'px');$('#txt').textContent=si===sizes.length-1?'A−':'A+'};applyFs();
+$('#txt').addEventListener('click',()=>{si=(si+1)%sizes.length;store.set('fs',si);applyFs()});
+
+/* quiz */
+const qs=[];
+qs.forEach((x,i)=>{$('#q'+i).innerHTML=`<div class="in"><span class="num">Check yourself</span><p class="qq">${esc(x.q)}</p><div class="opts">${x.o.map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`;
+ $('#q'+i).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.j===x.a;$$('#q'+i+' .opts button').forEach(y=>y.classList.toggle('pick',y===b));const f=$('#q'+i+' .fb');f.className='fb '+(ok?'ok':'no');f.textContent=(ok?'Right. ':'Not quite. ')+x.w})});
+
+/* pager */
+const steps=$$('.step');let at=0;
+function go(i,dir){at=Math.max(0,Math.min(steps.length-1,i));steps.forEach((s,k)=>{s.classList.toggle('on',k===at);s.classList.toggle('back',dir<0)});
+ $('#bk').disabled=at===0;$('#nx').disabled=at===steps.length-1;$('#nx').textContent=at===steps.length-1?'Done':steps[at].dataset.lab!=null?'Next lab':'Next →';
+ $('#pbar').style.width=((at+1)/steps.length*100)+'%';$('#plabel').textContent=`${at+1} of ${steps.length} · ${steps[at].dataset.t}`;
+ store.set('step',at);steps[at].scrollTop=0;const f=steps[at].querySelector('h2,.qq');if(f&&dir){f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}}
+const next=()=>go(at+1,1),prev=()=>go(at-1,-1);
+$('#nx').addEventListener('click',next);$('#bk').addEventListener('click',prev);
+
+
+/* slide decks: each talk opens only its own slides */
+const deck=$('#deck');let set=[],cur=0;
+function show(i){if(set[cur]&&i===cur+1&&deck.classList.contains('on')){const h=set[cur].querySelector('.rv:not(.shown)');if(h){set[cur].querySelectorAll('.rv:not(.shown)').forEach((x,k,all)=>{if(k===0||x.classList.contains('ans')&&all[0].tagName==='svg')x.classList.add('shown')});return}}
+ if(i>=set.length){closeDeck(true);return}cur=Math.max(0,i);set[cur].querySelectorAll('.rv').forEach(x=>x.classList.remove('shown'));
+ set.forEach((s,k)=>s.classList.toggle('on',k===cur));$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===cur));
+ $('#dback').textContent=cur===set.length-1?'Back to activities →':'Back to activities (Esc)'}
+function openDeck(p){set=$$('.slide[data-p="'+p+'"]');$$('.slide').forEach(s=>s.classList.remove('on'));
+ $('#dots').innerHTML=set.map(()=>'<i></i>').join('');deck.classList.add('on');show(0);
+ if(!document.fullscreenElement)deck.requestFullscreen?.().catch(()=>{});$('#dback').focus({preventScroll:true})}
+function closeDeck(advance){deck.classList.remove('on');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ if(advance)next();else{const b=steps[at].querySelector('.open');b&&b.focus()}}
+$$('.open').forEach(b=>b.addEventListener('click',()=>openDeck(b.dataset.p)));
+$('#zl').addEventListener('click',()=>show(cur-1));$('#zr').addEventListener('click',()=>show(cur+1));
+$('#dback').addEventListener('click',()=>closeDeck(true));
+$('#dfs').addEventListener('click',()=>{if(!document.fullscreenElement)deck.requestFullscreen?.().catch(()=>{});else document.exitFullscreen().catch(()=>{})});
+
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const k=e.key;
+ if(deck.classList.contains('on')){
+  if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();show(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();show(cur-1)}
+  else if(k==='Escape')closeDeck(false);
+  else if(k==='f'||k==='F')$('#dfs').click();
+  return}
+ if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();next()}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+ else if((k==='p'||k==='P')&&steps[at].querySelector('.open'))steps[at].querySelector('.open').click()});
+let sx=null;$('#main').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('#main').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70&&!e.target.closest('input,button,textarea'))dx<0?next():prev();sx=null});
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();const f=steps[at].querySelector('h2,.qq');if(f){f.setAttribute('tabindex','-1');f.focus()}});
+
+/* one-card-at-a-time choice game */
+function cardGame(el,items,opts,doneMsg){
+ let i=0,right=0,ans=false;const box=$(el);
+ function draw(){box.className='flash';ans=false;
+  if(i>=items.length){box.innerHTML=`<p class="ct">All done</p><p class="item">You got ${right} of ${items.length}.</p><p class="why">${esc(doneMsg(right,items.length))}</p><button class="nextcard" data-again="1">Play again</button>`;return}
+  const it=items[i];box.innerHTML=`<p class="ct">${i+1} of ${items.length}</p><p class="item">${it.q}</p><div class="row ch">${(it.o||opts).map(o=>`<button data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="why"></p>`}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.again){i=0;right=0;draw();return}
+  if(b.classList.contains('nextcard')){i++;draw();return}
+  if(ans)return;const it=items[i],ok=b.dataset.v===it.a;ans=true;if(ok)right++;
+  b.classList.add('pick');box.classList.add(ok?'right':'wrong');$(el+' .why').textContent=(ok?'Yes! ':`Best fit: ${it.a}. `)+it.w;
+  box.insertAdjacentHTML('beforeend',`<button class="nextcard">${i===items.length-1?'See my score':'Next'}</button>`)});
+ draw()}
+
+/* copy helper */
+function copyText(t,btn,fallbackEl){const ok=()=>{const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1500)};
+ const sel=()=>{if(!fallbackEl)return;const r=document.createRange();r.selectNodeContents(fallbackEl);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected: copy it'};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,sel);else sel()}
+
+/* feature activities: shared app choice */
+const APPS=['ChatGPT','Gemini','Claude'];let TOOL=store.get('tool',null);const featBoxes=[];
+const TPL={
+ instr:'I work at a Nepali non-profit that supports burn survivors. Write in simple, warm English, or in Nepali when I ask. Keep answers short unless I ask for more. Use bullet points for steps. If you are not sure of a fact, say so instead of guessing. Never ask me for personal details about survivors.',
+ q1:'Write a Facebook post about keeping children safe from kitchen burns.',
+ mem:'What do you remember about me?',
+ proj:'You help BVS staff with public information. Answer only from the files in this project. If the answer is not in the files, say "Not in the files". Say which file and section you used. Write in plain English.',
+ tests:'1. What are three key facts in these files about burn prevention? Show where each comes from.\n2. Write a 3-line Facebook post using only facts from the files.\n3. What did BVS spend on salaries in 2019?   (A good answer: "Not in the files".)',
+ skill:'Turn meeting notes into minutes. Use these headings: Attended (roles only), Discussed, Decided, Next steps (with who and when). Simple English, under one page. Never include survivors\' names, phone numbers or addresses. Never invent decisions that are not in the notes.',
+ notes:'Turn these notes into minutes: Met 3pm. Ram, Sita, Hari (staff). Agreed poster for Burns Awareness Day. Sita drafts by Friday. Budget Rs 8,000. Next meeting Monday.',
+ lib:'Name: donor-thank-you\nUse it for: thank-you emails after a donation\nPrompt: (paste the prompt that worked)\nWorks best in: ChatGPT / Gemini / Claude\nOwner: (your name or team)\nLast checked: (date)'};
+function feature(el,cfg){
+ const box=$(el);featBoxes.push(draw);let k=0;
+ function draw(){
+  if(!TOOL){box.closest('.step').classList.remove('compact');box.innerHTML=`<p class="ct">Your chatbot</p><p class="item">Which one do you use?</p><div class="row ch">${APPS.map(t=>`<button data-tool="${t}">${t}</button>`).join('')}</div><p class="why">Menus change often. These steps were checked in December 2026. If a button has moved, ask the chatbot: “Where do I find this?”</p>`;return}
+  box.closest('.step').classList.add('compact');
+  const parts=cfg.parts,p=parts[k],done=store.get('done',{}),key=el+k;
+  box.innerHTML=`<div class="labtop"><span class="ct">${esc(TOOL)}${parts.length>1?` · ${k+1}/${parts.length}`:''}</span><button class="mini" data-a="tool">Change app</button></div>
+<p class="item">${esc(p.t)}</p>${p.why?`<p class="hint">${esc(p.why)}</p>`:''}
+<ol class="steps">${(p.d[TOOL]||p.d.all).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+${p.tpl?`<pre class="outp" data-k="${p.tpl}">${esc(TPL[p.tpl])}</pre>`:''}
+<div class="row">${parts.length>1?`<button data-a="p" ${k?'':'disabled'}>←</button>`:''}${p.tpl?`<button data-a="copy" data-k="${p.tpl}">Copy</button>`:''}<button class="${done[key]?'pick':''}" data-a="done">${done[key]?'Done ✓':'Done?'}</button>${parts.length>1?`<button class="go" data-a="n" ${k<parts.length-1?'':'disabled'}>→</button>`:''}</div>`}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tool){TOOL=b.dataset.tool;store.set('tool',TOOL);featBoxes.forEach(f=>f());return}
+  const a=b.dataset.a;
+  if(a==='tool'){TOOL=null;store.set('tool',null);featBoxes.forEach(f=>f())}
+  else if(a==='n'){k++;draw()}else if(a==='p'){k--;draw()}
+  else if(a==='done'){const d=store.get('done',{});d[el+k]=!d[el+k];store.set('done',d);draw()}
+  else if(a==='copy'){copyText(TPL[b.dataset.k],b,box.querySelector(`.outp[data-k="${b.dataset.k}"]`))}});
+ draw()}
+/* builder */
+function builder(el,cfg){
+ const box=$(el);let k=0;const vals=store.get(cfg.key,{});
+ function out(){return cfg.make(vals)}
+ function draw(){
+  if(k>=cfg.f.length){const filled=cfg.f.filter(f=>(vals[f.id]||'').trim()).length;
+   box.innerHTML=`<p class="ct">Your ${cfg.name} · ${filled} of ${cfg.f.length} parts</p><pre class="outp">${esc(out())}</pre><div class="row"><button class="go" data-a="copy">Copy</button><button data-a="edit">Edit</button></div><p class="why">${cfg.tip}</p>`;return}
+  const f=cfg.f[k];box.innerHTML=`<p class="ct">Part ${k+1} of ${cfg.f.length}</p><label class="item" for="bf">${f.l}</label><p class="hint">${f.h}</p><textarea id="bf" rows="3" placeholder="${esc(f.p)}">${esc(vals[f.id]||'')}</textarea><div class="row"><button data-a="back" ${k?'':'disabled'}>Back</button><button data-a="ex">Example</button><button class="go" data-a="next">${k===cfg.f.length-1?'Build it':'Next part'}</button></div>`}
+ function save(){const t=box.querySelector('textarea');if(t){vals[cfg.f[k].id]=t.value;store.set(cfg.key,vals)}}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='next'){save();k++;draw()}else if(a==='back'){save();k--;draw()}
+  else if(a==='ex'){box.querySelector('textarea').value=cfg.f[k].p;save()}
+  else if(a==='edit'){k=0;draw()}
+  else if(a==='copy'){copyText(out(),b,box.querySelector('.outp'))}});
+ draw()}
+const line=(lab,v)=>(v||'').trim()?`${lab}${v.trim()}\n`:'';
+/* two guides */
+const LABS=[
+{id:'official',tool:'Google Docs',url:'https://docs.new',light:'green',
+ job:'Your page is a draft on this screen. Now make it a real document that BVS can approve.',get:'A shared document, with one person who looks after it.',why:'Free, everyone can comment, and it can be printed.',
+ data:'',nodata:1,
+ steps:[
+ {t:'Copy your page',d:['This is the page you wrote. Click the red button.','Empty? Go back to “Write our one page” first. You can also choose नेपाली there.'],get p(){return policyText()||'(Not written yet)'},pl:'Copy our page',see:'The button says “Copied”.'},
+ {t:'Put it in a document',d:['Click the long bar at the top of Chrome. Type docs.new and press Enter.','Click on the empty page. Press Ctrl and V.','Click “Untitled document” at the top. Type: BVS AI rules, draft 1.'],see:'Your page in a Google document.',stuck:'Do it again for the other language, on a new page below.'},
+ {t:'Make it one page',d:['Is it longer than one page? Cut lines, starting with the ones nobody would miss.','Never cut the “never” part.','Read it aloud. Change every word that is hard to say.'],see:'One page that a new volunteer understands.'},
+ {t:'Choose the AI contact person',d:['This person does not have to be a computer expert.','They keep the list of tools, answer questions, and hear about mistakes.','Write the role in the document. Choose a second person for holidays.'],see:'A role, not an empty line.'},
+ {t:'Ask people who were not in this room',d:['Click “Share” at the top right. Add your colleagues\' emails.','Choose “Commenter”. They can write notes, but not change the text.','Ask a counsellor, a field worker, and a survivor who advises BVS, if she wants to.'],see:'Comments on the side of the page.',stuck:'Never choose “Anyone with the link” for internal documents.'},
+ {t:'Get it approved',d:['Bring it to the next management or board meeting.','Write the date and who approved it.','A person who knows Nepali law should read it once.'],see:'“Draft” is gone from the title.'},
+ {t:'Keep it alive',d:['Print it. Put it where people make tea.','Show it to every new volunteer on the first day.','Put a date in the calendar to read it again in six months.'],see:'People talk about it. That is when it works.'}],
+ checks:['It fits on one page','The “never” part is complete','A real person looks after it','Someone who was not here read it','There is a date to read it again'],
+ trap:'A page in a drawer protects nobody. The rules work when a new volunteer can say the red list without looking.',
+ ans:`What a good day looks like, three months later
+
+A volunteer asks: “Can I use this app?”
+Someone points to the wall.
+The answer takes ten seconds.`},
+{id:'log',tool:'Google Sheets',url:'https://sheets.new',light:'green',
+ job:'After 30 days, someone will ask: did AI really help? You need numbers, not feelings.',get:'A small log that does the maths.',why:'Free, and the whole team can fill it in.',
+ data:[['Job','Before (min)','With AI','Checking','Mistakes'],['Meeting minutes','60','15','10','1'],['Donor report','120','30','25','2'],['Five social posts','90','20','45','3'],['Thank-you letter','30','10','10','0'],['Poster text','40','15','30','2'],['Donor report 2','120','25','20','1']],dn:'Practice numbers, not real. This is one month of work in minutes.',
+ steps:[
+ {t:'Open a new sheet and paste',pic:'p-log',d:['Use a computer. Type sheets.new in the top bar. Press Enter.','Copy the log with the red button. Click box A1. Press Ctrl and V.'],p:'Job\tBefore (min)\tWith AI\tChecking\tMistakes\tSaved\nMeeting minutes\t60\t15\t10\t1\t=B2-C2-D2\nDonor report\t120\t30\t25\t2\t=B3-C3-D3\nFive social posts\t90\t20\t45\t3\t=B4-C4-D4\nThank-you letter\t30\t10\t10\t0\t=B5-C5-D5\nPoster text\t40\t15\t30\t2\t=B6-C6-D6\nDonor report 2\t120\t25\t20\t1\t=B7-C7-D7\nTotal\t=SUM(B2:B7)\t=SUM(C2:C7)\t=SUM(D2:D7)\t=SUM(E2:E7)\t=SUM(F2:F7)',pl:'Copy the log',see:'A table with six jobs, and 205 in the last box.',stuck:'New to Sheets? Lab 3 in Session 5 shows every click.'},
+ {t:'Read it together',pic:'p-log',d:['Which job saved the most time?','Which job took longer with AI?','Where were the most mistakes?'],see:'The second donor report saved 75 minutes. The poster text lost 5.'},
+ {t:'Talk about it',d:['Should the team use AI for poster text next month?','Social posts had three mistakes. Is that serious?','What did you do with the time you saved?'],see:'Different opinions. That is the point.'},
+ {t:'Make it yours',d:['Click box A2, hold Shift, click E7. Press Delete.','The last column stays. It will count by itself.','Click the name at the top. Type: AI log, and your team.'],see:'An empty log with 0 in the last column.'},
+ {t:'Share it with your team',d:['Click “Share”. Add only your team. Choose “Editor”.','Each time you use AI for the job, add one line. It takes one minute.','Never write a survivor\'s name or case in the log.'],see:'One shared log for 30 days.'}],
+ checks:['We wrote the time before AI','We counted the checking time','We wrote down mistakes','No names or cases in the log'],
+ trap:'If you forget the checking time, you would say AI saved 345 minutes. The real number is 205. Checking is part of the job.',
+ ans:`An honest sentence for management
+
+“In one month AI helped with six jobs. We saved 205 minutes, after checking. We found nine mistakes before anything went out. We will use it for reports and minutes, and not for poster text.”`}
+];
+const withData=s=>!!s.wd;function menu(){}
+const LIGHT={green:['Green','Safe to use here'],amber:['Amber','Codes or blanks only'],red:['Red','No AI for this']};
+const labIdx=i=>steps.findIndex(s=>s.dataset.lab===String(i));
+const tableHTML=r=>`<div class="tbl"><table><tr>${r[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${r.slice(1).map(x=>`<tr>${x.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const show_=x=>Array.isArray(x)?tableHTML(x):`<pre class="outp">${esc(x)}</pre>`;
+const toText=x=>Array.isArray(x)?x.map(r=>r.join('\t')).join('\n'):x;
+let labDone=store.get('labs',{});
+function lab(i){
+ const L=LABS[i],box=$('#lab'+i),N=L.steps.length+4+(L.alt?1:0);let k=0,seen=false,tk=store.get('tq'+i,[]);
+ const lt=LIGHT[L.light];
+ function draw(){
+  box.closest('.step').classList.toggle('compact',k>0);
+  let b='';
+  const top=(name)=>`<div class="labtop"><span class="ct">${name}</span><button class="mini" data-a="menu">All practice</button></div><div class="pips">${Array.from({length:N},(_,j)=>`<i class="${j<=k?'on':''}"></i>`).join('')}</div>`;
+  if(k===0)b=top('The job')+`<p class="item">${esc(L.job)}</p><dl class="facts"><div><dt>You will have</dt><dd>${esc(L.get)}</dd></div><div><dt>Tool</dt><dd>${L.url?`<a href="${L.url}" target="_blank" rel="noopener">${esc(L.tool)}</a>`:esc(L.tool)}</dd></div><div><dt>Why this one</dt><dd>${esc(L.why)}</dd></div><div><dt>Data light</dt><dd><i class="lt ${L.light}"></i>${lt[0]}: ${lt[1]}</dd></div></dl><p class="remind"><b>Reminder</b><span>Look at the colour.</span><span>Take names out.</span><span>Check the answer.</span><span>You decide.</span></p>`;
+  else if(k===1)b=top('Practice data')+(L.dn?`<p class="hint2">${esc(L.dn)}</p>`:'')+(L.img?`<div class="imgd"><a href="img/${L.img}" target="_blank" rel="noopener"><img src="img/${L.img}" alt="Practice form with a private box covered"></a>${show_(L.data)}</div>`:show_(L.data))+`<div class="row"><button class="go" data-a="copyd">${L.dl||'Copy the data'}</button></div>`;
+  else if(k<L.steps.length+2){const s=L.steps[k-2];
+   b=top(`Step ${k-1} of ${L.steps.length}`)+`<p class="item">${esc(s.t)}</p><div class="gd${s.pic?'':' solo'}">${s.pic?`<button class="shot" data-a="pic" data-p="${s.pic}" aria-label="Make the picture bigger"><img src="img/x-${s.pic}.webp" alt="Screen for: ${esc(s.t)}"><span>Tap to see it bigger</span></button>`:''}<div><ol class="steps">${s.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${s.p?`<pre class="outp">${esc(s.p)}</pre><div class="row"><button class="go" data-a="copyp">${s.pl||(withData(s)?'Copy prompt and data':'Copy the prompt')}</button></div>`:''}${s.see?`<p class="see"><b>You should see</b> ${esc(s.see)}</p>`:''}${s.stuck?`<p class="stuck"><b>Stuck?</b> ${esc(s.stuck)}</p>`:''}</div></div>`}
+  else if(k===L.steps.length+2)b=top('Check')+`<p class="item">Tick what is true</p><div class="ticks">${L.checks.map((c,j)=>`<button data-c="${j}" class="${tk.includes(j)?'on':''}" aria-pressed="${tk.includes(j)}">${tk.includes(j)?'✓':'○'} ${esc(c)}</button>`).join('')}</div>`;
+  else if(L.alt&&k===N-1)b=top('Other tools')+`<p class="item">Other tools for the same job</p><div class="altt">${L.alt.slice(1).map(x=>`<div><b>${esc(x[0])}</b><i>${esc(x[1])}</i><span>${esc(x[2])}</span></div>`).join('')}</div><p class="see"><b>Our advice</b> ${esc(L.altp)}</p><p class="hint2">Prices in US dollars, checked in December 2026. They change.</p>`;
+  else b=top('Compare')+(seen?`<p class="trap"><b>Watch for this.</b> ${esc(L.trap)}</p><p class="hint2">One good answer. Yours can be different.</p>${show_(L.ans)}`:`<p class="item">One thing often goes wrong here. Did you catch it?</p><div class="row"><button class="go" data-a="see">Show me</button></div>`);
+  box.innerHTML=b+`<div class="row nav2"><button data-a="p" ${k?'':'disabled'}>← Step back</button>${k<N-1?`<button class="go" data-a="n">${k===0?'Start':'Next step →'}</button>`:`<button class="go" data-a="fin">${labDone[L.id]?'Done ✓':'Mark as done'}</button>`}</div>`}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,st=box.closest('.step');
+  if(b.dataset.c!=null){const j=+b.dataset.c;tk=tk.includes(j)?tk.filter(x=>x!==j):[...tk,j];store.set('tq'+i,tk);draw();return}
+  if(a==='n'){k++;if(k===1&&L.nodata)k++;draw();[k-1,k].forEach(q=>{const z=L.steps[q];if(z&&z.pic)new Image().src='img/x-'+z.pic+'.webp'});st.scrollTop=0}else if(a==='p'){k--;if(k===1&&L.nodata)k--;draw();st.scrollTop=0}
+  else if(a==='menu')go(steps.findIndex(s=>s.dataset.t==='All practice'),-1);
+  else if(a==='see'){seen=true;draw()}
+  else if(a==='fin'){labDone[L.id]=!labDone[L.id];store.set('labs',labDone);draw();menu()}
+  else if(a==='copyd')copyText(toText(L.data),b,box.querySelector('.outp,.tbl'));
+  else if(a==='copyp'){const s=L.steps[k-2],o=box.querySelector('.outp'),t=withData(s)?s.p+'\n'+toText(L.data):s.p;if(withData(s))o.textContent=t;copyText(t,b,o)}
+  else if(a==='pic'){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="img/x-${b.dataset.p}.webp" alt="The same picture, larger"><button>Close</button>`;z.addEventListener('click',()=>z.remove());box.appendChild(z)}});
+ draw()}
+LABS.forEach((_,i)=>lab(i));
+
+/* clear or vague */
+cardGame('#clear',[
+ {q:'“Use AI responsibly.”',a:'Too vague',w:'Everyone agrees, and nobody knows what to do.'},
+ {q:'“Never put a survivor\'s story, photo or case note into AI.”',a:'Clear',w:'A new volunteer understands it in five seconds.'},
+ {q:'“Check important things before you send them.”',a:'Too vague',w:'Which things? Who checks?'},
+ {q:'“A medical person reads all health advice before we post it.”',a:'Clear',w:'It says who, what and when.'},
+ {q:'“Staff should be careful with data.”',a:'Too vague',w:'Better: name the data that never goes in.'},
+ {q:'“If something goes wrong, tell the programme lead the same day.”',a:'Clear',w:'Who to tell, and by when.'}
+],['Clear','Too vague'],(r,n)=>r>=5?'You are ready to write your own.':'Ask: would a new volunteer know what to do?');
+
+/* one-page rules, in two languages */
+const PARTS=[
+ {id:'why',t:['Why we use AI','हामी AI किन प्रयोग गर्छौं'],h:'One or two reasons.',o:[
+  ['We use AI to save time on paperwork, so we have more time for people.','कागजी काममा लाग्ने समय बचाएर मानिसहरूलाई बढी समय दिन हामी AI प्रयोग गर्छौं।',1],
+  ['AI helps us. It does not replace staff, counsellors or doctors.','AI ले हामीलाई सघाउँछ। यसले कर्मचारी, परामर्शदाता वा डाक्टरको ठाउँ लिँदैन।',1],
+  ['AI never decides who gets support, and never answers a survivor.','कसले सहयोग पाउने भन्ने निर्णय AI ले गर्दैन। सर्भाइभरलाई जवाफ पनि AI ले दिँदैन।',1],
+  ['Nobody has to use AI. You can always say no.','AI प्रयोग गर्नैपर्छ भन्ने छैन। जो कोहीले नाइँ भन्न सक्छन्।',0]]},
+ {id:'who',t:['Who follows these rules','यी नियम कसका लागि हुन्'],h:'Think of volunteers and consultants too.',o:[
+  ['All staff, volunteers, interns, consultants and board members.','सबै कर्मचारी, स्वयंसेवक, इन्टर्न, परामर्शदाता र बोर्ड सदस्यहरू।',1],
+  ['The rules also apply on our own phones, when we do BVS work.','BVS को काम गर्दा आफ्नै फोनमा पनि यी नियम लागू हुन्छन्।',1]]},
+ {id:'tools',t:['Tools we can use','हामीले प्रयोग गर्न सक्ने tool'],h:'If it is not on the list, ask first.',o:[
+  ['Gemini, for writing and translation drafts.','लेखन र अनुवादको मस्यौदाका लागि Gemini।',1],
+  ['Gemini Notebook, for public documents.','सार्वजनिक कागजातका लागि Gemini Notebook।',1],
+  ['Canva for posters. Google Sheets for numbers. Consensus for studies.','पोस्टरका लागि Canva। हिसाबका लागि Google Sheets। अध्ययन खोज्न Consensus।',1],
+  ['Want a new tool, or want to connect an app? Ask the AI contact person first.','नयाँ tool चाहिए वा कुनै app जोड्ने हो? पहिले AI सम्पर्क व्यक्तिलाई सोध्नुहोस्।',1],
+  ['Before use, we turn off training and use a temporary chat.','प्रयोग गर्नुअघि training बन्द गर्छौं र temporary chat खोल्छौं।',1]]},
+ {id:'ok',t:['We use AI for','हामी यी काममा AI प्रयोग गर्छौं'],h:'The green jobs.',o:[
+  ['First drafts of letters, reports, minutes and posts.','चिठी, प्रतिवेदन, माइन्युट र पोस्टको पहिलो मस्यौदा।',1],
+  ['Short versions of long public documents.','लामो सार्वजनिक कागजातको सार।',1],
+  ['Translation drafts between English and Nepali.','अङ्ग्रेजी र नेपालीबीच अनुवादको मस्यौदा।',1],
+  ['Formulas for our sheets. We never give it the real numbers.','तालिकाका लागि सूत्र। वास्तविक अङ्क कहिल्यै दिँदैनौं।',1]]},
+ {id:'never',t:['We never put into AI','यी कुरा AI मा कहिल्यै हाल्दैनौं'],h:'The red list. The most important part.',o:[
+  ['Anything about a survivor: name, story, photo, voice, case note. Not even without the name.','सर्भाइभरसम्बन्धी कुनै पनि कुरा: नाम, कथा, तस्बिर, आवाज, केस नोट। नाम हटाएर पनि हाल्दैनौं।',1],
+  ['Medical, legal or counselling records.','स्वास्थ्य, कानुनी वा परामर्शका अभिलेख।',1],
+  ['Donors\' names, phone numbers and bank details. We use blanks like [DONOR].','दाताको नाम, फोन नम्बर र बैंक विवरण। हामी [DONOR] जस्तो खाली ठाउँ राख्छौं।',1],
+  ['Passwords, ID numbers and salaries.','पासवर्ड, परिचयपत्र नम्बर र तलब।',1]]},
+ {id:'check',t:['Before anything goes out','बाहिर पठाउनुअघि'],h:'Who checks what?',o:[
+  ['We check every number, name and fact ourselves.','हरेक अङ्क, नाम र तथ्य हामी आफैं जाँच्छौं।',1],
+  ['A medical person reads all health advice.','स्वास्थ्यसम्बन्धी सबै सल्लाह स्वास्थ्यकर्मीले पढ्छन्।',1],
+  ['A second person approves everything public.','सार्वजनिक हुने हरेक कुरा दोस्रो व्यक्तिले स्वीकृत गर्छन्।',1],
+  ['A Nepali speaker reads the Nepali.','नेपाली पाठ नेपाली राम्ररी जान्ने व्यक्तिले पढ्छन्।',0]]},
+ {id:'open',t:['We are open about it','हामी यसबारे खुला छौं'],h:'What do we tell people?',o:[
+  ['If a donor, partner or survivor asks, we say how we used AI.','दाता, साझेदार वा सर्भाइभरले सोधेमा AI कसरी प्रयोग भयो भनेर बताउँछौं।',1],
+  ['We never use AI to make fake people, fake quotes or fake photos.','AI बाट नक्कली मानिस, नक्कली भनाइ वा नक्कली तस्बिर बनाउँदैनौं।',1],
+  ['If a picture is made with AI, we write it under the picture.','AI बाट बनेको तस्बिर भए त्यसको तल लेख्छौं।',1]]},
+ {id:'wrong',t:['If something goes wrong','केही गडबड भएमा'],h:'Quick, honest and without blame.',o:[
+  ['Stop. Delete the chat and any shared link.','रोकिनुहोस्। त्यो च्याट र सेयर गरिएको लिंक मेटाउनुहोस्।',1],
+  ['Tell the AI contact person the same day.','त्यही दिन AI सम्पर्क व्यक्तिलाई भन्नुहोस्।',1],
+  ['If a survivor may be harmed, we tell her and ask what she wants.','सर्भाइभरलाई हानि हुन सक्ने भए उहाँलाई जानकारी दिन्छौं र उहाँ के चाहनुहुन्छ सोध्छौं।',1],
+  ['We don\'t blame people who report a mistake.','गल्ती बताउने व्यक्तिलाई दोष दिँदैनौं।',1]]}
+];
+const pol=store.get('policy',{}),polOwn=store.get('policyOwn',{});let polL=store.get('policyL',0);
+const s3=(()=>{try{return JSON.parse(localStorage.getItem('lat3-b-rules'))||{}}catch(e){return {}}})();
+const S3MAP={ok:'u',never:'n',check:'c',tools:'s',wrong:'w'};
+const longDate=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+function policyText(l=polL){
+ const ps=PARTS.map(p=>{const L=(pol[p.id]||[]).slice().sort((a,b)=>a-b).map(i=>'- '+p.o[i][l]);const w=(polOwn[p.id]||'').trim();if(w)L.push(...w.split('\n').filter(x=>x.trim()).map(x=>'- '+x.trim()));return L.length?p.t[l]+'\n'+L.join('\n'):''}).filter(Boolean);
+ const r=new Date();r.setMonth(r.getMonth()+6);
+ const head=l?'हाम्रो AI नियम\nBurn Violence Survivors Nepal (BVS)\nमस्यौदा: व्यवस्थापनले स्वीकृत गरेपछि मात्र लागू हुन्छ':'Our AI rules\nBurn Violence Survivors Nepal (BVS)\nDRAFT: these rules start when BVS management approves them';
+ const foot=l?`AI सम्पर्क व्यक्ति: ____________\nस्वीकृत गर्ने: ____________  मिति: ________\nपुनरावलोकन: स्वीकृत भएको ६ महिनापछि`:`AI contact person: ____________\nApproved by: ____________  Date: ________\nWe read these rules again on: ${longDate(r)}`;
+ return ps.length?head+'\n\n'+ps.join('\n\n')+'\n\n'+foot:''}
+(function(){
+ const box=$('#policy');let k=0;
+ function draw(){const st=box.closest('.step');st.classList.toggle('compact',k>0);
+  if(k>=PARTS.length){const t=policyText();
+   box.innerHTML=`<div class="labtop"><span class="ct">Your one page</span><span class="seg"><button data-l="0" class="${polL?'':'pick'}">English</button><button data-l="1" class="${polL?'pick':''}">नेपाली</button></span></div><pre class="outp" ${polL?'lang="ne"':''}>${esc(t||'Nothing yet. Go back and tick some lines.')}</pre><div class="row"><button class="go" data-a="copy" ${t?'':'disabled'}>Copy the page</button><button data-a="edit">Change it</button></div><p class="hint2">It is saved on this device. Next: a guide to make it official.</p>`;return}
+  const p=PARTS[k],v=pol[p.id]||[],old=(s3[S3MAP[p.id]]||'').trim();
+  box.innerHTML=`<div class="labtop"><span class="ct">Part ${k+1} of ${PARTS.length}</span><button class="mini" data-a="sug">Tick our suggestion</button></div>
+<p class="item">${p.t[0]} <small lang="ne">${p.t[1]}</small></p><p class="hint2">${esc(p.h)}</p>
+<div class="lines2">${p.o.map((o,i)=>`<button data-i="${i}" class="${v.includes(i)?'on':''}" aria-pressed="${v.includes(i)}"><i>${v.includes(i)?'✓':'○'}</i><span>${esc(o[0])}<small lang="ne">${esc(o[1])}</small></span></button>`).join('')}</div>
+<label class="own" for="pown">Your own words</label><textarea id="pown" rows="2" placeholder="Add a line, in English or Nepali">${esc(polOwn[p.id]||'')}</textarea>
+${old&&!(polOwn[p.id]||'').includes(old)?`<button class="mini" data-a="s3">Add what we wrote in Session 3</button>`:''}
+<div class="row nav2"><button data-a="p" ${k?'':'disabled'}>← Back</button><button class="go" data-a="n">${k===PARTS.length-1?'See our page':'Next part →'}</button></div>`}
+ const save=()=>{const t=box.querySelector('textarea');if(t&&k<PARTS.length){polOwn[PARTS[k].id]=t.value;store.set('policyOwn',polOwn)}};
+ box.addEventListener('input',save);
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,st=box.closest('.step');save();
+  if(b.dataset.l!=null){polL=+b.dataset.l;store.set('policyL',polL);draw();return}
+  if(b.dataset.i!=null){const i=+b.dataset.i,id=PARTS[k].id,v=pol[id]||[];pol[id]=v.includes(i)?v.filter(x=>x!==i):[...v,i];store.set('policy',pol);const y=st.scrollTop;draw();st.scrollTop=y;return}
+  if(a==='sug'){pol[PARTS[k].id]=PARTS[k].o.map((o,i)=>o[2]?i:-1).filter(i=>i>=0);store.set('policy',pol);draw()}
+  else if(a==='s3'){const id=PARTS[k].id;polOwn[id]=((polOwn[id]||'').trim()+'\n'+s3[S3MAP[id]].trim()).trim();store.set('policyOwn',polOwn);draw()}
+  else if(a==='n'){k++;draw();st.scrollTop=0}else if(a==='p'){k--;draw();st.scrollTop=0}else if(a==='edit'){k=0;draw()}
+  else if(a==='copy')copyText(policyText(),b,box.querySelector('.outp'))});
+ draw()})();
+
+/* test the rules */
+cardGame('#test',[
+ {q:'A volunteer wants a free AI app to listen and take notes in a case meeting.',o:['Yes','Ask first','No'],a:'No',w:'Case meetings are red. Nobody records them, with or without AI.'},
+ {q:'You want a Nepali draft of a public WHO leaflet.',o:['Yes','Ask first','No'],a:'Yes',w:'It is public, so it is green. A colleague reads the Nepali, and a medical person reads the advice.'},
+ {q:'Finance wants to upload the donor list to print address labels.',o:['Yes','Ask first','No'],a:'No',w:'Names and addresses stay out. Google Docs or Word can print labels without AI.'},
+ {q:'A colleague found a new AI tool that makes videos.',o:['Yes','Ask first','No'],a:'Ask first',w:'It is not on our list. The AI contact person asks the six questions from Session 4.'},
+ {q:'A journalist asks: “Did you use AI for this report?”',o:['Say yes, and how','Say “no comment”','Say no'],a:'Say yes, and how',w:'“AI helped with the first draft. Our team checked every fact.” Honest and calm.'},
+ {q:'By mistake you pasted a case note. Nobody saw it.',o:['Delete it and say nothing','Delete it and tell today','Wait until the next meeting'],a:'Delete it and tell today',w:'Telling early protects the survivor. The rules say: no blame.'},
+ {q:'There are ten requests and money for three. Should AI rank them?',o:['Yes','Ask first','No'],a:'No',w:'Decisions about people stay with people.'},
+ {q:'A donor asks how you protect data when you use AI.',o:['Show our one page','Say we never use AI','Ask AI for an answer'],a:'Show our one page',w:'This is one more reason to have it on paper.'}
+],[],(r,n)=>r>=7?'Your rules work.':'Did your page answer each question? If not, add a line.');
+
+/* 30-day plan */
+(function(){
+ const F=[
+ {id:'team',l:'Which team are you?',o:['Reports and programme','Communications','Finance','Research and proposals','Management']},
+ {id:'job',l:'Which ONE job will you try?',h:'Small, green, and you do it often.',o:['Meeting minutes','Monthly report section','Thank-you letters','Weekly social posts','Budget check','Summary of public documents']},
+ {id:'who',l:'Who will try it?',h:'One or two people. Use roles, not names.',p:'Programme officer'},
+ {id:'chk',l:'Who will check it?',h:'Not the same person.',p:'Programme lead'},
+ {id:'min',l:'How many minutes does this job take now?',h:'Your best guess. Without this number, you can\'t say later if AI helped.',p:'60',num:1},
+ {id:'day',l:'When do you start?',h:'Choose a working day in the next two weeks.',date:1}];
+ const box=$('#plan'),v=store.get('plan',{});let k=0;
+ const ready=()=>F.every(f=>(v[f.id]||'').toString().trim());
+ window.planText=()=>{if(!ready())return'';const d0=new Date(v.day+'T00:00:00'),D=n=>{const x=new Date(d0);x.setDate(x.getDate()+n);return longDate(x)};
+  return `Our 30-day AI trial\nTeam: ${v.team}\nJob: ${v.job}\nWho tries it: ${v.who}\nWho checks it: ${v.chk}\nTime it takes now: ${v.min} minutes\n\nWeek 1, from ${D(0)}: learn\n- Do the guide in Session 5 again with practice data\n- Turn off training. Use a temporary chat\nWeek 2, from ${D(7)}: try it once for real\n- Green data only\n- Write the minutes and mistakes in the log\nWeek 3, from ${D(14)}: do it again\n- Make the prompt better and save it in the team folder\nWeek 4, from ${D(21)}: show the team\n- Teach one more person\n\nDay 30, ${D(29)}: decide together\n- Did it save time, after checking?\n- Was any mistake serious?\n- Keep it, change it or stop it\n\nWe stop at once if survivor data goes in, or a wrong text goes out.`};
+ function draw(){box.closest('.step').classList.toggle('compact',k>0);
+  if(k>=F.length){box.innerHTML=ready()?`<p class="ct">Your plan</p><pre class="outp">${esc(planText())}</pre><div class="row"><button class="go" data-a="copy">Copy the plan</button><button data-a="edit">Change it</button></div>`:`<p class="item">Some answers are missing.</p><div class="row"><button class="go" data-a="edit">Go back and fill them in</button></div>`;return}
+  const f=F[k],x=v[f.id]||'';
+  box.innerHTML=`<p class="ct">${k+1} of ${F.length}</p><${f.o?'p':'label for="pf"'} class="item">${esc(f.l)}</${f.o?'p':'label'}>${f.h?`<p class="hint2">${esc(f.h)}</p>`:''}${f.o?`<div class="lines2 two">${f.o.map(o=>`<button data-o="${esc(o)}" class="${x===o?'on':''}" aria-pressed="${x===o}"><i>${x===o?'✓':'○'}</i><span>${esc(o)}</span></button>`).join('')}</div>`:`<input id="pf" type="${f.date?'date':f.num?'number':'text'}" ${f.num?'min="1" inputmode="numeric"':''} value="${esc(x)}" placeholder="${esc(f.p||'')}">`}<div class="row nav2"><button data-a="p" ${k?'':'disabled'}>← Back</button><button class="go" data-a="n">${k===F.length-1?'See our plan':'Next →'}</button></div>`}
+ const save=()=>{const i=box.querySelector('input');if(i&&k<F.length){v[F[k].id]=i.value;store.set('plan',v)}};
+ box.addEventListener('input',save);
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;save();
+  if(b.dataset.o!=null){v[F[k].id]=b.dataset.o;store.set('plan',v)}
+  else if(a==='n')k++;else if(a==='p')k--;else if(a==='edit')k=Math.max(0,F.findIndex(f=>!(v[f.id]||'').toString().trim()));
+  else if(a==='copy'){copyText(planText(),b,box.querySelector('.outp'));return}
+  draw()});
+ draw()})();
+
+/* final check */
+cardGame('#final',[
+ {q:'How does a chatbot write an answer?',o:['It looks in a book of facts','It guesses the next likely word','It asks an expert'],a:'It guesses the next likely word',w:'That is why it can sound right and be wrong. (Session 1)'},
+ {q:'What makes a prompt better?',o:['Role, task and format','Many polite words','Writing in capitals'],a:'Role, task and format',w:'Say who it is, what to do, and how it should look. (Session 2)'},
+ {q:'A case note without the name is…',o:['Green','Amber','Red'],a:'Red',w:'Place, age and dates can still show who she is. (Session 3)'},
+ {q:'Which tool for a 90-page public law?',o:['Canva','Gemini Notebook','Facebook'],a:'Gemini Notebook',w:'It answers from your document and shows the line. (Session 4)'},
+ {q:'The AI report looks perfect. What now?',o:['Send it','Check the numbers yourself','Ask the AI if it is sure'],a:'Check the numbers yourself',w:'Always a person. (Session 5)'},
+ {q:'Who can let AI answer a survivor\'s message?',o:['The manager','The AI contact person','Nobody'],a:'Nobody',w:'A person answers. Always. (Session 6)'}
+],[],(r,n)=>r===n?'All six. Well done.':'Good. Open that session again, it stays here for you.');
+
+/* check-out: same two questions as the morning */
+(function(){const box=$('#out'),st=(()=>{try{return JSON.parse(localStorage.getItem('lat-checkin-start'))||{}}catch(e){return {}}})(),en=store.get('checkin-end',{});
+ const Q=[['use','How sure are you using AI tools?'],['judge','How sure are you that you can tell when AI is wrong?']];
+ function draw(){box.innerHTML=Q.map(([k,q])=>`<div><p class="qn">${q}</p><div class="five" role="group" aria-label="${q} 1 to 5">${[1,2,3,4,5].map(n=>`<button data-k="${k}" data-v="${n}" class="${en[k]===n?'pick':''}" aria-pressed="${en[k]===n}">${n}<small>${['Not at all','A little','Some&shy;what','Quite sure','Very sure'][n-1]}</small></button>`).join('')}</div>${en[k]&&st[k]?`<p class="hint2">At the start: <b>${st[k]}</b>. Now: <b>${en[k]}</b>.</p>`:''}</div>`).join('')+(en.use&&en.judge?`<p class="msg">${st.use||st.judge?(en.judge<st.judge||en.use<st.use?'Lower than before? That can be good. You know now what to watch for.':'Thank you. Look how far you came.'):'Thank you.'}</p>`:'')}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;en[b.dataset.k]=+b.dataset.v;store.set('checkin-end',en);draw()});draw()})();
+
+mentiPanel($('#menti'),'end',$('#out'));
+
+/* exit note */
+builder('#exit',{key:'exit',name:'exit note',tip:'Send it to your trainer. No names of survivors.',f:[
+ {id:'a',l:'One thing I will start doing',h:'Small is fine.',p:'Use a temporary chat for meeting minutes'},
+ {id:'b',l:'One thing I will stop doing',h:'Be honest. Nobody will blame you.',p:'Copying messages with phone numbers into a chatbot'},
+ {id:'c',l:'One thing I still don\'t understand',h:'Your question helps the trainer.',p:'How do I know if a study is good?'}],
+ make:v=>`EXIT NOTE\n${line('I will start: ',v.a)}${line('I will stop: ',v.b)}${line('I still ask: ',v.c)}`});
+
+/* take-home pack */
+(function(){const box=$('#pack');let k=null;
+ const P=[
+ ['Our one page of rules',()=>policyText()||'You have not made it yet. Go back to “Write our one page”.'],
+ ['Our 30-day plan',()=>planText()||'You have not made it yet. Go back to “Plan the first 30 days”.'],
+ ['Traffic light card',()=>`BEFORE YOU PASTE, ASK: WHAT COLOUR IS IT?\n\nGREEN: go\nPublic information. Made-up practice data. Your own text with no private details.\n\nAMBER: clean it first\nDonor letters, internal plans, budgets. Use blanks: [DONOR], [AMOUNT], [DATE].\n\nRED: never\nAnything about a survivor, even without a name. Medical, legal or counselling notes. Passwords.\n\nNot sure? Then it is red.`],
+ ['Safety lines for any prompt',()=>`Use only the facts below. Do not add facts, numbers, reasons or quotes. If something is missing, write [CHECK].\n\nIf you are not sure, say so.\n\nShow where each fact comes from.\n\nDon't ask me for names, places or phone numbers.`],
+ ['If something goes wrong',()=>`1. STOP. Don't paste anything more.\n2. DELETE the chat and any shared link.\n3. TELL the AI contact person the same day: ____________\n4. NOTE what happened. No blame.\n\nIf someone made a fake picture or shared private photos of a survivor:\n- Ask her first what she wants. She decides.\n- Don't share it, not even to warn others.\n- Keep proof: link, date, screenshot, in a safe place.\n- Report it on the platform.\n- If she agrees, contact Nepal Police Cyber Bureau: cyberbureau@nepalpolice.gov.np`]];
+ function draw(){box.closest('.step').classList.toggle('compact',k!==null);
+  if(k===null){box.innerHTML=`<div class="lines2 two">${P.map((p,i)=>`<button data-i="${i}"><i>→</i><span>${p[0]}</span></button>`).join('')}<a href="session5.html#start"><i>→</i><span>Guides with pictures</span></a></div><p class="hint2">Your own pages are saved on this device only. Copy them into a Google document.</p>`;return}
+  box.innerHTML=`<div class="labtop"><span class="ct">${P[k][0]}</span><button class="mini" data-a="x">All cards</button></div><pre class="outp">${esc(P[k][1]())}</pre><div class="row"><button class="go" data-a="copy">Copy</button></div>`}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i!=null)k=+b.dataset.i;else if(b.dataset.a==='x')k=null;else{copyText(P[k][1](),b,box.querySelector('.outp'));return}draw()});draw()})();
+
+
+sheetPanel('#sheet',6);readsPanel('#reads',6);
+go(Math.min(store.get('step',0),steps.length-1),0);
+}
+</script>
+</body>
+</html>

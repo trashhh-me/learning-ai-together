@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning AI together · Session 2</title>
+<meta name="claude:search" content="A bright, accessible learning platform for a workshop on using AI safely at a Nepali NGO. Session two, Talking to AI, covers prompting, techniques and chatbot features one by one, each with a hands-on activity: big one-idea slides and phone-friendly activities come one after another, one per screen, with Next. Guess the next word, an AI-or-not game, rating a Nepali answer, a confidence check-in and a short quiz. Warm cream background with soft lavender and peach glows, plum and coral accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffbf7;--ink:#2c1210;--mute:#5b4a4e;--acc:#cc3326;--coral:#ef473a;--plum:#5c0a26;--lav:#5e46b0;--soft:#f4ece8;--field:#ffffff;--edge:#9e8c90;--line:#e6dcdd;--tint:rgba(44,18,16,.06);--sun:#faf6c4;--ok:#3f7d2c;--no:#cc3326;--fs:18px;
+--page:radial-gradient(45% 50% at 30% 32%,rgba(175,158,215,.3),transparent 72%) fixed,radial-gradient(45% 50% at 72% 68%,rgba(253,201,180,.45),transparent 72%) fixed,radial-gradient(70% 70% at 50% 50%,rgba(253,230,136,.2),transparent 80%) fixed,#fffbf7}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.6 Mukta,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0 0 .4em}
+p{max-width:62ch}a{color:var(--acc)}
+button{font:inherit;color:var(--ink);cursor:pointer;min-height:48px;border-radius:999px;border:0;background:var(--tint);padding:8px 20px;font-weight:600}
+button:hover{background:rgba(44,18,16,.11)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* frame */
+.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(16px,4vw,40px);border-bottom:1px solid var(--line);background:rgba(255,251,247,.85);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--coral);box-shadow:10px 0 0 var(--lav);margin-right:10px;flex:none}
+.tools{display:flex;gap:8px;align-items:center}
+.tools button{min-height:44px;padding:4px 14px;font-size:.95rem}
+.tools .pres{background:var(--plum);color:#fff}.tools .pres:hover{background:#470719}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:560px){.brand span.t{display:none}}
+
+/* steps */
+#main{position:relative;overflow:hidden;container-type:size}
+.step{position:absolute;inset:0;display:none;overflow-y:auto;padding:clamp(18px,4vh,48px) clamp(18px,5vw,64px)}
+.step.on{display:flex;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateX(18px)}}
+.step.back{animation-name:inb}@keyframes inb{from{opacity:0;transform:translateX(-18px)}}
+.in{margin:auto;width:100%;max-width:880px}
+.step h2{font-size:clamp(30px,5.4vw,52px);color:var(--plum)}
+.lead{font-size:1.15rem;color:var(--mute);margin:0 0 1rem}
+.small{font-size:.95rem;color:var(--mute)}
+.num{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 14px;border-radius:999px;background:var(--plum);color:#fff;font-weight:800;font-size:1rem;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{font-size:1.05rem;margin:12px 0 0}
+
+/* slide steps: one big idea, full screen */
+#deck{position:fixed;inset:0;background:#2c1210;z-index:50;display:none;place-items:center}
+#deck.on{display:grid}
+.stage{width:min(100vw,177.78vh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:size}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3cqh;padding:6cqh 8cqw;background:#ffffff}
+.slide.on{display:flex;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(1.5cqh)}}
+.dots{position:absolute;bottom:2.5cqh;left:0;right:0;display:flex;justify-content:center;gap:1cqh;z-index:3}
+.dots i{width:1.1cqh;height:1.1cqh;border-radius:50%;background:#9e8c90;opacity:.55}.dots i.on{opacity:1;background:var(--coral)}
+.dk{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:60;flex-wrap:wrap;justify-content:flex-end}
+.dk button{background:rgba(44,18,16,.78);color:#fffbf7;min-height:44px;font-size:15px}.dk button:hover{background:rgba(44,18,16,.95)}
+.dk #dback{background:var(--coral)}
+.navz{position:absolute;top:0;bottom:0;width:30%;background:transparent;border:0;border-radius:0;z-index:2;min-height:0}.navz:hover{background:transparent}
+.navz.l{left:0}.navz.r{right:0}
+
+.slide .tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqh 2cqw;width:88cqw;text-align:left}
+.slide .tl div{background:#fff;border-radius:2cqh;padding:1.6cqh 1.6cqw;font-size:3cqh;line-height:1.25;color:var(--mute);border-left:.8cqh solid var(--lav)}
+.slide .tl b{display:block;font-size:4.2cqh;color:var(--ink);line-height:1.1}
+.slide .tl.nepal div{border-left-color:var(--acc);font-size:3.4cqh}.slide .tl.nepal{width:84cqw;gap:2.4cqh 2cqw}
+.slide .tl div.hot{border-left-color:var(--coral)}.slide .tl div.hot b{color:var(--acc)}
+.slide .chips{display:flex;flex-wrap:wrap;gap:1.4cqh;justify-content:center;max-width:80cqw}
+.slide .chips span{background:#fff;border:.3cqh solid var(--line);border-radius:999px;padding:1.2cqh 2.4cqw;font-size:3.6cqh;font-weight:600;color:var(--ink)}
+.slide .cols{display:grid;gap:2cqw;width:86cqw}
+.slide .cols.c2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:70cqw}.slide .cols.c2 p{font-size:4.4cqh;font-weight:800;color:var(--ink);margin:.6cqh 0}.slide .cols.c2 h3{font-size:6cqh}
+.slide .cols.c1{grid-template-columns:1fr;width:38cqw;gap:1.6cqh}.slide .cols.c1 div{padding:1.8cqh 2cqw}.slide .cols.c1 h3{font-size:4.4cqh;margin:0}.slide .cols.c1 p{font-size:3.2cqh}
+.slide .cols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.slide .cols.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.slide .cols div{background:#fff;border-radius:2.6cqh;padding:3cqh 2cqw;text-align:left;border:.3cqh solid var(--line)}
+.slide .cols h3{font-size:5cqh;margin:0 0 1cqh;color:var(--plum);line-height:1.05}
+.slide .cols p{font-size:3.3cqh;max-width:none;margin:0}
+.slide .cols .st{margin-top:1.6cqh;font-weight:800;color:var(--ink)}
+.slide .cols div.now{border-color:var(--coral);box-shadow:0 0 0 .5cqh rgba(239,71,58,.25)}.slide .cols div.now .st{color:var(--acc)}
+.slide .flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1.2cqh 1.2cqw;max-width:90cqw}
+.slide .flow span{background:#fff;border:.3cqh solid var(--line);border-radius:2cqh;padding:1.6cqh 1.6cqw;font-size:3.4cqh;font-weight:800;color:var(--ink);line-height:1.2}
+.slide .flow span.you{background:var(--plum);color:#fff;border-color:var(--plum)}
+.slide .flow.ag span{font-size:3cqh;padding:1.4cqh 1.2cqw}.slide .flow.ag{flex-wrap:nowrap;gap:.8cqw}
+.slide .flow i{font-style:normal;font-size:4.4cqh;color:var(--acc);font-weight:800}
+.slide .flow.big{flex-wrap:nowrap}.slide .flow.big span{display:grid;gap:.6cqh;max-width:26cqw;font-size:4cqh;padding:2.4cqh 2cqw}
+.slide .flow small{font-size:2.8cqh;font-weight:600;color:var(--mute)}.slide .flow span.you small{color:#fdc9b4}
+
+.slide .pic{display:block;width:auto;max-width:60cqw;object-fit:contain}
+.slide .side{display:flex;align-items:center;gap:5cqw;max-width:88cqw}
+.slide .side h2{max-width:52cqw}
+.slide .shots{display:flex;align-items:center;gap:4cqw}
+.slide .shots img{width:auto;border-radius:1.6cqh;box-shadow:0 1cqh 4cqh rgba(44,18,16,.15)}
+.slide .loop4{display:flex;align-items:center;gap:1.4cqw}
+.slide .loop4 .box{border:.35cqh solid var(--ink);border-radius:2.4cqh;padding:2cqh 1.4cqw;display:grid;justify-items:center;gap:1.4cqh;width:19cqw;height:34cqh;align-content:center}
+.slide .loop4 .box>img{height:20cqh;max-width:17cqw;object-fit:contain}
+.slide .loop4 .senses{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqh;justify-items:center;align-items:center}
+.slide .loop4 .senses img{height:8.5cqh;max-width:5.5cqw;object-fit:contain}
+.slide .loop4 b,.slide .loop6 b{font-size:4cqh;font-weight:800;color:var(--ink)}
+.slide .loop4 i,.slide .loop6 i{font-style:normal;font-size:5cqh;font-weight:800;color:var(--acc)}
+.slide .loop6{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:4cqh 2cqw;align-items:center;justify-items:center;width:78cqw}
+.slide .loop6>div{display:grid;justify-items:center;gap:1cqh}
+.slide .loop6 img{height:20cqh;width:auto}
+.slide .loop6>div:nth-of-type(4){grid-column:1}
+.slide .flow span.pics{display:grid;justify-items:center;background:#fff}
+.slide .flow span.pics img{width:auto}
+
+.slide .rv{visibility:hidden;opacity:0}
+.slide .rv.shown{visibility:visible;opacity:1;transition:opacity .35s ease}
+.slide .ans{font-size:max(17px,min(4.6cqh,4.4cqw));font-weight:800;color:var(--acc)}
+.slide .stack{position:relative;height:48cqh;aspect-ratio:260/320}
+.slide .stack svg{position:absolute;inset:0;height:100%;width:100%;max-width:none}
+/* talk cards in the activity flow */
+.talk{background:var(--plum);color:#fff;border-radius:26px;padding:clamp(24px,6vh,56px) clamp(22px,5vw,56px);background-image:radial-gradient(60% 70% at 85% 15%,rgba(239,71,58,.4),transparent 70%),radial-gradient(50% 60% at 10% 90%,rgba(94,70,176,.5),transparent 70%)}
+.talk .tag{font-weight:600;color:#fdc9b4;font-size:1.05rem}
+.talk h2{color:#fffbf7;margin:.15em 0 .3em}.talk h2.big{font-size:clamp(46px,9vw,96px)}
+.talk .pk{color:#fdc9b4}
+.talk p{color:#f4ece8;font-size:1.15rem;margin:0}
+.talk .open{margin-top:22px;background:var(--coral);color:#fff;font-size:1.15rem;min-height:56px;padding:8px 28px}.talk .open:hover{background:var(--acc)}
+.talk .look{font-size:.95rem;margin-top:14px;color:#fdc9b4}
+.slide h2{font-size:max(28px,min(11cqh,8.6cqw));line-height:1.04;letter-spacing:-.02em;margin:0;max-width:88cqw;color:var(--ink)}
+.slide h2.xl{font-size:min(17cqh,13cqw)}
+.slide h2.md{font-size:max(24px,min(8cqh,7cqw))}
+.slide p{font-size:max(17px,min(4.6cqh,4.4cqw));line-height:1.3;color:var(--mute);margin:0;max-width:72cqw}
+.slide .pk{color:var(--acc)}
+.slide svg{height:min(44cqh,60cqw);width:auto;max-width:84cqw}
+.slide .tag{font-size:max(15px,min(3.4cqh,4cqw));font-weight:600;color:var(--plum)}
+.slide ul{list-style:none;margin:0;padding:0;font-size:min(6.6cqh,6.4cqw);font-weight:800;line-height:1.3;color:var(--ink)}
+
+/* check-in */
+.ci{display:grid;gap:18px;margin-top:6px}
+.ci .qn{font-size:clamp(20px,3.2vw,26px);font-weight:800;margin:0 0 8px;line-height:1.2}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.five button{padding:0;font-size:1.15rem}
+.five button.pick{background:var(--lav);color:#fff}
+.ends{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute);margin-top:4px}
+
+/* beat the machine */
+.sent{font-size:clamp(26px,5vw,44px);font-weight:800;line-height:1.15;margin:10px 0 16px}
+.sent span{color:var(--acc);border-bottom:4px solid var(--coral)}
+input[type=text]{font:inherit;font-size:1.1rem;padding:12px 18px;border-radius:999px;border:1.5px solid var(--edge);background:var(--field);color:var(--ink);flex:1 1 200px}
+.go{background:var(--coral);color:#fff}.go:hover{background:var(--acc)}
+.bars{margin-top:18px;display:grid;gap:8px}
+.bars div{display:grid;grid-template-columns:80px minmax(0,1fr) 48px;gap:12px;align-items:center;font-weight:600}
+.bars i{height:26px;border-radius:999px;background:var(--coral);transform-origin:left;animation:grow .6s ease-out both}
+.bars .you i{background:var(--lav)}
+@keyframes grow{from{transform:scaleX(0)}}
+.bm{display:grid;gap:8px 40px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:860px){.bm{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.bm .bars{margin-top:0}}
+
+/* AI or not */
+.flash{background:var(--field);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vh,36px) clamp(20px,4vw,36px);box-shadow:0 14px 40px rgba(44,18,16,.08)}
+.flash .ct{font-size:.95rem;color:var(--mute);margin:0 0 10px}
+.flash .item{font-size:clamp(24px,4.4vw,36px);font-weight:800;line-height:1.2;margin:0 0 20px}
+.flash .row button{flex:1 1 140px;font-size:1.1rem;min-height:56px}
+.flash button.pick{background:var(--plum);color:#fff}
+.flash .why{font-size:1.05rem;margin:16px 0 0;min-height:1.6em}
+.flash.right{border-color:var(--ok);box-shadow:0 0 0 3px rgba(63,125,44,.25)}.flash.wrong{border-color:var(--no);box-shadow:0 0 0 3px rgba(204,51,38,.2)}
+.nextcard{margin-top:14px;background:var(--lav);color:#fff}.nextcard:hover{background:#4b3790}
+
+/* would you print */
+.demo{background:var(--sun);border-radius:22px;padding:18px 22px}
+.demo p{margin:.2em 0}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:12px}
+.scale button{padding:0}
+.scale button.pick{background:var(--coral);color:#fff}
+@media(max-width:480px){.scale{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* quiz */
+.q p.qq{font-size:clamp(24px,4.2vw,34px);font-weight:800;line-height:1.2;margin:6px 0 18px}
+.q .opts{display:grid;gap:10px}
+.q .opts button{text-align:start;border-radius:18px;padding:14px 18px;background:var(--field);border:1.5px solid var(--line);font-size:1.1rem}
+.q .opts button.pick{background:var(--plum);color:#fff;border-color:var(--plum)}
+.fb{font-size:1.05rem;margin-top:14px}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+
+/* recap */
+.truths{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.truths div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--field);border:1px solid var(--line);border-radius:18px;padding:16px}
+.truths b{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--lav);color:#fff;font-size:1.3rem}
+.truths h3{font-size:1.2rem;margin:4px 0 2px}.truths p{margin:0;color:var(--mute);font-size:1rem}
+
+/* footer */
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px clamp(16px,4vw,40px) max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(255,251,247,.9);backdrop-filter:blur(8px)}
+.foot button{min-width:110px}
+.foot #nx{background:var(--coral);color:#fff}.foot #nx:hover{background:var(--acc)}
+.foot button:disabled{opacity:.35;cursor:default}
+.prog{display:grid;gap:6px;justify-items:center;text-align:center}
+.prog .track{width:100%;max-width:420px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .track i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--lav));border-radius:99px;transition:width .3s}
+.prog span{font-size:.9rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:480px){.foot button{min-width:0;padding:8px 16px}}
+
+/* small screens */
+@media (max-width:600px){
+ .bar{padding:8px 14px}.tools button{min-height:40px;padding:2px 12px}
+ .step{padding:14px 16px}
+ .step h2{font-size:27px;margin-bottom:.25em}
+ .lead{font-size:1rem;margin-bottom:.6rem;line-height:1.4}
+ .num{height:30px;min-width:30px;font-size:.85rem;margin-bottom:8px;padding:0 10px}
+ .ci{gap:12px}.ci .qn{font-size:19px}
+ .sent{font-size:23px;margin:4px 0 10px}
+ input[type=text]{padding:10px 14px;font-size:1rem}
+ .bars{gap:5px;margin-top:12px}.bars div{grid-template-columns:56px minmax(0,1fr) 40px;font-size:.95rem}.bars i{height:18px}
+ .msg{font-size:.95rem;line-height:1.4;margin-top:8px}
+ .flash{padding:16px}.flash .item{font-size:22px;margin-bottom:12px}.flash .row button{min-height:48px}.flash .why{font-size:.95rem;margin-top:10px;line-height:1.4}.nextcard{margin-top:10px}
+ .demo{padding:12px 14px;font-size:.95rem;line-height:1.4}
+ .scale{gap:5px;margin-top:8px}.scale button{min-height:44px}
+ .truths{gap:8px}.truths div{padding:10px 12px;grid-template-columns:36px minmax(0,1fr);gap:10px;border-radius:14px}.truths b{width:36px;height:36px;font-size:1rem;border-radius:10px}.truths h3{font-size:1.02rem;margin:2px 0 0}.truths p{font-size:.9rem;line-height:1.35}
+ .q p.qq{font-size:22px;margin-bottom:12px}.q .opts button{padding:10px 14px;font-size:1rem;min-height:48px}
+ .foot{padding:8px 12px max(8px,env(safe-area-inset-bottom));gap:10px}
+}
+@media (max-width:600px) and (max-height:700px){
+ .lead{display:none}.truths p{display:none}
+ label[for=g1]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .bars i{height:15px}.bars{gap:3px}.msg .small{display:none}
+}
+@media (max-height:640px){#rl{display:none}}
+.sess{font-size:.9rem;font-weight:600;color:var(--plum);text-decoration:none;padding:6px 10px;border-radius:999px;background:var(--tint)}@media(max-width:560px){.sess{display:none}}
+.talk a.open{display:inline-block;text-decoration:none;line-height:40px}
+
+.flash .item .pp{display:block;background:var(--soft);border-radius:14px;padding:10px 14px;margin:0 0 8px;font-size:clamp(16px,2.5vw,21px);font-weight:600;line-height:1.35}
+.flash .row.ch button{flex:1 1 44%}
+.builder textarea{width:100%;font:inherit;font-size:1.05rem;padding:10px 14px;border-radius:14px;border:1.5px solid var(--edge);background:var(--field);color:var(--ink);resize:vertical;margin:4px 0 10px}
+.builder .item{display:block;font-size:clamp(20px,3.4vw,27px);margin-bottom:2px}
+.builder .hint,.lab .hint{margin:0 0 8px;color:var(--mute);font-size:.95rem}
+.builder .row,.lab .row{flex-wrap:nowrap}.builder .row button,.lab .row button{flex:1 1 auto;padding:8px 12px}
+.builder button:disabled,.lab button:disabled{opacity:.35}
+.builder .task{font-size:1.1rem;font-weight:600;background:var(--sun);border-radius:14px;padding:12px 16px;margin:0 0 10px}
+.builder .fl{display:block;font-weight:800;color:var(--plum);margin-top:2px}
+.outp{white-space:pre-wrap;font:inherit;font-size:.98rem;line-height:1.45;background:var(--soft);border-radius:14px;padding:12px 16px;margin:0 0 10px;max-height:min(26vh,200px);overflow:auto}
+.lab .labtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.lab .labtop .ct{margin:0}.lab .mini{min-height:36px;padding:2px 14px;font-size:.9rem}
+.lab .item{font-size:clamp(21px,3.4vw,28px);margin:0 0 4px}
+.lab .steps{margin:0 0 10px;padding-left:1.3em;line-height:1.45}.lab .steps li{margin:2px 0}
+.lab button.pick{background:var(--ok);color:#fff}
+.slide .box{background:#f4ece8;border-left:1cqh solid var(--acc);border-radius:1.6cqh;padding:2.4cqh 2.6cqw;font-size:3.6cqh;line-height:1.4;text-align:left;max-width:74cqw;color:var(--ink);font-weight:600}
+.slide .box.big{font-size:6cqh;font-weight:800}
+.slide .box.np{font-size:3.6cqh;line-height:1.55}
+.slide .box b.k{color:var(--acc)}
+.slide p.src{font-size:max(14px,2.6cqh);color:var(--mute)}
+.slide p.warn{font-size:max(16px,3.6cqh);font-weight:800;color:var(--acc)}
+.slide p.legend{font-size:max(14px,2.8cqh)}
+.slide .qs{display:flex;flex-wrap:wrap;gap:1.4cqh;justify-content:center;max-width:84cqw}
+.slide .qs span{background:#fff;border:.35cqh solid var(--acc);border-radius:999px;padding:1.2cqh 2.2cqw;font-size:3.6cqh;font-weight:800;color:var(--acc)}
+.slide .vs{display:grid;grid-template-columns:1fr 1.6fr;gap:2.4cqw;width:86cqw;text-align:left}
+.slide .vs>div{border-radius:2.4cqh;padding:3cqh 2.4cqw;border:.35cqh solid var(--line);background:#fff}
+.slide .vs b{display:block;font-size:4cqh;margin-bottom:1cqh;color:var(--plum)}
+.slide .vs p{font-size:3.4cqh;max-width:none;color:var(--ink);line-height:1.45}
+.slide .vs .weak p{color:var(--mute)}
+.slide .vs .strong{border-color:var(--acc)}
+.slide .recipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqh 2cqw;width:82cqw}
+.slide .recipe div{background:#fff;border:.35cqh solid var(--line);border-radius:2.4cqh;padding:2.6cqh 2cqw;display:grid;gap:.6cqh;text-align:left}
+.slide .recipe b{font-size:4.6cqh;color:var(--acc);line-height:1.05}
+.slide .recipe span{font-size:3cqh;color:var(--mute)}
+.slide .ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4cqw;width:86cqw;align-items:end}
+.slide .ladder div{background:#fff;border:.35cqh solid var(--line);border-radius:2.4cqh;padding:2.4cqh 1.4cqw;display:grid;gap:.6cqh;text-align:left}
+.slide .ladder div:nth-child(1){min-height:24cqh}.slide .ladder div:nth-child(2){min-height:30cqh}.slide .ladder div:nth-child(3){min-height:36cqh;border-color:var(--acc)}.slide .ladder div:nth-child(4){min-height:42cqh;border-color:var(--acc)}.slide .ladder div:nth-child(5){min-height:48cqh;border-style:dashed}
+.slide .ladder b{font-size:6cqh;color:var(--acc);line-height:1}.slide .ladder span{font-size:4.2cqh;font-weight:800;color:var(--ink)}.slide .ladder small{font-size:2.8cqh;color:var(--mute)}
+.slide .gkn p{font-size:3.2cqh;color:var(--ink);margin:.5cqh 0}
+.slide ul.habits{font-size:6cqh;text-align:left}
+@media (max-width:600px){.flash .row.ch button{min-height:44px;font-size:.95rem;padding:4px 8px}.builder textarea{font-size:1rem;padding:8px 10px;margin:2px 0 6px}.builder .item,.lab .item{font-size:19px}.outp{font-size:.9rem;padding:10px 12px}.lab .steps{font-size:.92rem;line-height:1.35}.builder .task{font-size:1rem;padding:10px 12px}}
+@media (max-width:600px) and (max-height:700px){.talk{padding:20px 18px}.talk p{font-size:1rem}.talk .open{margin-top:14px}.flash .why{min-height:0}.flash .item{font-size:20px}.builder textarea{height:64px}.builder .hint{display:none}.outp{max-height:150px}}
+@media (min-width:601px) and (max-height:860px){.step{padding-top:2.5vh;padding-bottom:2vh}.step h2{font-size:clamp(28px,4.6vw,44px)}.lead{margin-bottom:.6rem}.flash{padding:16px 26px}.flash .item{font-size:clamp(21px,3.4vw,30px);margin-bottom:10px}.outp{max-height:140px}.num{margin-bottom:8px}}
+.step.compact .lead,.step.compact .num{display:none}.step.compact h2{font-size:clamp(22px,3.4vw,32px);margin-bottom:.25em}
+.lab .outp{max-height:110px}.builder textarea.sm{height:62px;min-height:0}
+.lab .hint{font-size:.92rem;line-height:1.35}
+@media (max-width:600px){.lab .outp{max-height:84px;font-size:.85rem}.lab .steps li{margin:1px 0}.builder textarea.sm{height:54px}.step.compact h2{font-size:21px}.lab .item{font-size:18px}}
+@media (max-width:600px) and (max-height:700px){.lab .hint{display:none}.lab .outp{max-height:66px}.lab .steps{font-size:.86rem}}
+.slide .vs.eq{grid-template-columns:1fr 1fr}.slide .vs.eq p{margin:.6cqh 0}
+.slide .side svg{width:auto;max-width:48cqw}
+.tools a.help{display:inline-grid;place-items:center;min-height:44px;padding:4px 14px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none;font-size:.95rem}@media (max-width:560px){.tools{gap:6px}.tools button,.tools a.help{padding:4px 11px}}.slide .gloss.g3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:560px){.brand span{white-space:nowrap}.bar{padding-left:12px;padding-right:10px}.bar .tools a.help,.bar .tools button{padding:4px 9px;font-size:.88rem}}.five button{line-height:1.1}.five button small{display:block;font-size:.78rem;font-weight:600}.five{grid-auto-rows:1fr}.bar .tools a.help{white-space:nowrap}@media(max-width:420px){.five{gap:5px}.five button small{font-size:.68rem}.five button{padding:4px 0;border-radius:16px}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="app">
+<header class="bar">
+<div class="brand"><span class="dot"></span><span class="t">Learning AI together</span><span style="font-weight:600">· Session 2</span></div>
+<div class="tools">
+<a class="sess" href="index.html">← Session 1</a><a class="sess" href="session3.html">Session 3 →</a><a class="help" href="session5.html#start">Help</a><button id="txt" aria-label="Make text bigger">A+</button>
+<a class="help" href="resources.html">Resources</a>
+</div>
+</header>
+
+<main id="main">
+
+<section class="step" data-t="Welcome">
+<div class="in"><div class="talk hero">
+<span class="tag">Session 2 of 6</span>
+<h2 class="big">Talking to <span class="pk">AI</span></h2>
+<p>How to ask well, and how to use your chatbot's features, one by one. Press <b>Next</b> to begin.</p>
+</div></div>
+</section>
+
+<section class="step" data-t="Talk: Asking well">
+<div class="in"><div class="talk">
+<span class="tag">Talk 1</span>
+<h2>Asking well</h2>
+<p>Why a prompt goes wrong, the ground rules of a good one, the RTF format, a fun live test, and a good prompt in Nepali.</p>
+<button class="open" data-p="a">▶ Present slides</button>
+<p class="look">On your phone? Look up at the big screen. Press Next when we're done.</p>
+</div></div>
+</section>
+
+<section class="step" data-t="Your way, then the RTF way">
+<div class="in">
+<span class="num">Hands-on</span>
+<h2>Your way, then the RTF way</h2>
+<p class="lead">Open any chatbot. Same task, two prompts. Which answer is better?</p>
+<div class="flash builder" id="rtf"></div>
+</div>
+</section>
+
+<section class="step" data-t="Talk: Ways to ask better">
+<div class="in"><div class="talk">
+<span class="tag">Talk 2</span>
+<h2>Ways to ask better</h2>
+<p>Six named techniques with the people who invented them, each with a BVS example. And: there is no single right way.</p>
+<button class="open" data-p="b">▶ Present slides</button>
+<p class="look">On your phone? Look up at the big screen. Press Next when we're done.</p>
+</div></div>
+</section>
+
+<section class="step" data-t="Which trick?">
+<div class="in">
+<span class="num">Activity</span>
+<h2>Which trick?</h2>
+<p class="lead">Pick the technique that fits each task best.</p>
+<div class="flash" id="trick" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="step" data-t="Talk: Know your chatbot">
+<div class="in"><div class="talk">
+<span class="tag">Talk 3</span>
+<h2>Know your chatbot</h2>
+<p>A tour of the screen, the five features we will learn, and the other buttons worth knowing.</p>
+<button class="open" data-p="c">▶ Present slides</button>
+<p class="look">On your phone? Look up at the big screen. Press Next when we're done.</p>
+</div></div>
+</section>
+
+<section class="step" data-t="Find your way around">
+<div class="in">
+<span class="num">Hands-on</span>
+<h2>Find your way around</h2>
+<p class="lead">Pick your chatbot and find each part on your screen.</p>
+<div class="flash lab" id="fa-nav"></div>
+</div>
+</section>
+
+<section class="step" data-t="Feature 1: Custom instructions">
+<div class="in"><div class="talk">
+<span class="tag">Feature 1</span>
+<h2>Custom instructions</h2>
+<p>Your own system prompt: what it is, why it beats repeating yourself, what to write, and a before-and-after demo.</p>
+<button class="open" data-p="e">▶ Present slides</button>
+<p class="look">On your phone? Look up at the big screen. Press Next when we're done.</p>
+</div></div>
+</section>
+
+<section class="step" data-t="Activity: save your instructions">
+<div class="in">
+<span class="num">Feature 1 · hands-on</span>
+<h2>Save your instructions</h2>
+<p class="lead">Ask the demo question, save your instructions, then ask it again.</p>
+<div class="flash lab" id="fa-instr"></div>
+</div>
+</section>
+
+<section class="step" data-t="Feature 2: Memory and temporary chat">
+<div class="in"><div class="talk">
+<span class="tag">Feature 2</span>
+<h2>Memory and temporary chat</h2>
+<p>What the app remembers about you, why to manage it, and a chat it won't remember.</p>
+<button class="open" data-p="f">▶ Present slides</button>
+<p class="look">On your phone? Look up at the big screen. Press Next when we're done.</p>
+</div></div>
+</section>
+
+<section class="step" data-t="Activity: check your memory">
+<div class="in">
+<span class="num">Feature 2 · hands-on</span>
+<h2>Check your memory</h2>
+<p class="lead">See what it remembers, delete what doesn't belong, try a temporary chat.</p>
+<div class="flash lab" id="fa-mem"></div>
+</div>
+</section>
+
+<section class="step" data-t="Feature 3: Projects">
+<div class="in"><div class="talk">
+<span class="tag">Feature 3</span>
+<h2>Projects</h2>
+<p>Answers from your own files: how it works, why it beats a normal chat, ideas for BVS, and a test with a trick question.</p>
+<button class="open" data-p="g">▶ Present slides</button>
+<p class="look">On your phone? Look up at the big screen. Press Next when we're done.</p>
+</div></div>
+</section>
+
+<section class="step" data-t="Activity: build a project">
+<div class="in">
+<span class="num">Feature 3 · hands-on</span>
+<h2>Build and test a project</h2>
+<p class="lead">Make a project from one public document, then test it.</p>
+<div class="flash lab" id="fa-proj"></div>
+</div>
+</section>
+
+<section class="step" data-t="Feature 4: Skills">
+<div class="in"><div class="talk">
+<span class="tag">Feature 4</span>
+<h2>Skills</h2>
+<p>Saved how-tos for tasks you repeat: how they differ from instructions and projects, why use them, and a demo.</p>
+<button class="open" data-p="h">▶ Present slides</button>
+<p class="look">On your phone? Look up at the big screen. Press Next when we're done.</p>
+</div></div>
+</section>
+
+<section class="step" data-t="Activity: write a skill">
+<div class="in">
+<span class="num">Feature 4 · hands-on · part 1</span>
+<h2>Write your skill</h2>
+<p class="lead">Write the how-to once, one part at a time.</p>
+<div class="flash builder" id="b-skill"></div>
+</div>
+</section>
+
+<section class="step" data-t="Activity: save your skill">
+<div class="in">
+<span class="num">Feature 4 · hands-on · part 2</span>
+<h2>Save and test your skill</h2>
+<p class="lead">Save it in your app, then try it on the made-up notes.</p>
+<div class="flash lab" id="fa-skill"></div>
+</div>
+</section>
+
+<section class="step" data-t="Feature 5: Connectors">
+<div class="in"><div class="talk">
+<span class="tag">Feature 5</span>
+<h2>Connectors</h2>
+<p>Linking the chatbot to Drive, Gmail and Calendar: what it can do, the risks, and the BVS rule.</p>
+<button class="open" data-p="i">▶ Present slides</button>
+<p class="look">On your phone? Look up at the big screen. Press Next when we're done.</p>
+</div></div>
+</section>
+
+<section class="step" data-t="Activity: connect or not?">
+<div class="in">
+<span class="num">Feature 5 · activity</span>
+<h2>Connect or not?</h2>
+<p class="lead">Would you connect this account?</p>
+<div class="flash " id="conn"></div>
+</div>
+</section>
+
+<section class="step" data-t="Start the prompt library">
+<div class="in">
+<span class="num">Wrap-up · hands-on</span>
+<h2>Start the team prompt library</h2>
+<p class="lead">Save what worked today, so the whole team can reuse it.</p>
+<div class="flash lab" id="fa-lib"></div>
+</div>
+</section>
+
+<section class="step q" data-t="Check yourself 1" id="q0"></section>
+<section class="step q" data-t="Check yourself 2" id="q1"></section>
+
+<section class="step" data-t="What you can do now">
+<div class="in">
+<span class="num">Recap</span>
+<h2>What you can do now</h2>
+<div class="truths">
+<div><b>1</b><span><h3>Ask well.</h3><p>Ground rules, RTF, and techniques you can mix.</p></span></div>
+<div><b>2</b><span><h3>Save your rules.</h3><p>Custom instructions in every chat.</p></span></div>
+<div><b>3</b><span><h3>Manage memory.</h3><p>Check it, and use temporary chat.</p></span></div>
+<div><b>4</b><span><h3>Work from your files.</h3><p>Projects that answer from your documents.</p></span></div>
+<div><b>5</b><span><h3>Reuse what works.</h3><p>Skills and a team prompt library.</p></span></div>
+</div>
+</div>
+</section>
+
+<section class="step tall" data-t="Cheat sheet">
+<div class="in"><span class="num">Session 2 on one page</span><h2>Cheat sheet</h2><div id="sheet"></div></div>
+</section>
+
+<section class="step tall" data-t="Read and watch">
+<div class="in"><span class="num">For home</span><h2>Read and watch more</h2><div id="reads"></div></div>
+</section>
+
+<section class="step" data-t="Up next">
+<div class="in"><div class="talk">
+<span class="tag">Up next · Session 3</span>
+<h2>Safety, privacy <span class="pk">and ethics</span></h2>
+<p>The rules (who does what, the five habits), the settings that protect you, what never goes into AI, consent, scams and deepfakes.</p>
+<a class="open" href="session3.html">Go to Session 3 →</a>
+</div></div>
+</section>
+
+</main>
+
+
+
+<nav class="foot" aria-label="Steps">
+<button id="bk" aria-label="Previous">← Back</button>
+<div class="prog"><div class="track"><i id="pbar"></i></div><span id="plabel" aria-live="polite"></span></div>
+<button id="nx" aria-label="Next">Next →</button>
+</nav>
+</div>
+
+<div id="deck" role="dialog" aria-modal="true" aria-label="Slides">
+<div class="stage" id="stage">
+<button class="navz l" id="zl" aria-label="Previous slide"></button><button class="navz r" id="zr" aria-label="Next slide"></button>
+<!-- ===== TALK 1 · Asking well (a) ===== -->
+<div class="slide" data-p="a">
+<img class="pic" src="img/robot.webp" alt="" style="height:36cqh">
+<span class="tag">Talk 1 · Session 2</span>
+<h2 class="xl">Talking to <span class="pk">AI</span>.</h2>
+</div>
+
+<div class="slide" data-p="a">
+<div class="side"><img class="pic" src="img/think.webp" alt="" style="height:52cqh">
+<div style="text-align:left"><span class="tag">A prompt</span>
+<h2 class="md" style="text-align:left">A prompt is what you type. <span class="pk">It's all the AI sees.</span></h2>
+<p style="margin-top:2cqh" lang="ne">प्रम्प्ट भनेको तपाईंले सोध्ने कुरा हो।</p></div></div>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Hands up</span>
+<h2 class="md">Is this a good prompt, <span class="pk">or not?</span></h2>
+<div class="box big">“write about burns”</div>
+<div class="chips"><span>Good prompt</span><span>Not a good prompt</span></div>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Why is this a bad prompt?</span>
+<div class="box big">“write about burns”</div>
+<div class="rv ans qs"><span>Who is it for?</span><span>How long?</span><span>A post, a report or a poster?</span><span>What tone? Which language?</span><span>Prevention, first aid or care?</span></div>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Ground rules of a good prompt</span>
+<div class="recipe">
+<div><b>Be clear</b><span>Say exactly what you want. Skip vague words like “good”.</span></div>
+<div><b>Be exact</b><span>Numbers and names. “3 points” beats “a few”.</span></div>
+<div><b>Give background</b><span>Who it is for, and why.</span></div>
+<div><b>Set limits</b><span>How long, what tone, what to avoid.</span></div>
+<div><b>Ask for a shape</b><span>A list, a table, an email.</span></div>
+<div><b>Show an example</b><span>One line done right. It copies the pattern.</span></div>
+</div>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Technique · RTF format</span>
+<h2 class="md">Role. Task. <span class="pk">Format.</span></h2>
+<div class="box"><b class="k">Role:</b> You are a kind health teacher.<br><b class="k">Task:</b> Explain how to cool a burn to a 10-year-old.<br><b class="k">Format:</b> 3 short bullet points.</div>
+<p class="src">A simple recipe from everyday users, easy to remember</p>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Try it live · the Role</span>
+<h2 class="md">“Answer like …”</h2>
+<div class="chips"><span>a cricket commentator</span><span>your favourite film star</span><span>a strict school teacher</span><span>a grandmother telling a story</span></div>
+<div class="box">Why should we cool a burn under cool running water for 20 minutes?</div>
+<p class="rv ans">Same facts, different voice. That's the Role at work.</p>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">A good prompt in Nepali</span>
+<div class="box np" lang="ne"><b class="k">भूमिका:</b> तपाईं नेपालको एउटा सामाजिक संस्थाको सञ्चार अधिकृत हुनुहुन्छ।<br><b class="k">काम:</b> साना बालबालिकालाई तातो पानीबाट कसरी जोगाउने भन्नेबारे अभिभावकका लागि फेसबुक पोस्ट लेख्नुहोस्।<br><b class="k">ढाँचा:</b> सरल नेपालीमा ३ छोटा वाक्य।<br><b class="k">सीमा:</b> डर देखाउने भाषा प्रयोग नगर्नुहोस्।</div>
+<p>Same recipe: role, task, format, limits. Check Nepali answers twice.</p>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Your turn</span>
+<h2>Your way. <span class="pk">Then the RTF way.</span></h2>
+<p>Open any chatbot, in pairs.</p>
+</div>
+
+<!-- ===== TALK 2 · Ways to ask better (b) ===== -->
+<div class="slide" data-p="b">
+<span class="tag">Talk 2</span>
+<h2>Ways <span class="pk">to ask better</span>.</h2>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Technique · Few-shot prompting</span>
+<h2 class="md">Show 2 or 3 done right. <span class="pk">It copies the pattern.</span></h2>
+<div class="box np" lang="ne">Make it polite Nepali.<br>hello → नमस्ते<br>thank you → धन्यवाद<br>sorry → माफ गर्नुहोस्<br>good morning → ?</div>
+<p class="src">Brown et al., 2020, OpenAI</p>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Technique · Prompt chaining (least-to-most)</span>
+<h2 class="md">Big job? <span class="pk">Break it into small steps.</span></h2>
+<div class="box">Step 1: Give me an outline for our annual report. Wait for my OK.<br>Step 2: Now write section 1 only, in 200 words.</div>
+<p class="src">Zhou et al., 2022, Google</p>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Technique · Flipped interaction</span>
+<h2 class="md">Let it <span class="pk">ask you</span> first.</h2>
+<div class="box">I need a proposal summary for a funder. Before you write anything, ask me questions one at a time until you have what you need.</div>
+<div class="box">Or: “Improve my prompt, then tell me what you changed.”</div>
+<p class="src">White et al., 2023, Vanderbilt University</p>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Technique · Self-Refine</span>
+<h2 class="md">Draft. Critique. <span class="pk">Improve.</span></h2>
+<div class="box">Write the donor email. Then list 3 ways it could be warmer and clearer. Then rewrite it using your own feedback.</div>
+<p class="src">Madaan et al., 2023, Carnegie Mellon University and partners</p>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Technique · Chain-of-Verification</span>
+<h2 class="md">Make it <span class="pk">check its own facts</span>.</h2>
+<div class="box">Answer the question. Then list every fact and number you used, check each one, and give me a corrected answer that flags anything uncertain.</div>
+<p class="warn">It reduces mistakes. You still check.</p>
+<p class="src">Dhuliawala et al., 2023, Meta AI</p>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Technique · Grounding (the idea behind RAG)</span>
+<h2 class="md">“Answer <span class="pk">only from this document</span>.”</h2>
+<div class="box">Using only the attached report, list our 3 main results for 2025. If something is not in the report, say “not in the report”.</div>
+<p class="src">Lewis et al., 2020, Facebook AI</p>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Remember</span>
+<h2>There's no single <span class="pk">right way</span>.</h2>
+<p>Mix the techniques. Make up your own. If it works, it works.</p>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Your turn</span>
+<h2>Which <span class="pk">trick</span>?</h2>
+<p>On your phone.</p>
+</div>
+
+<!-- ===== TALK 3 · Know your chatbot (c) ===== -->
+<div class="slide" data-p="c">
+<img class="pic" src="img/robot.webp" alt="" style="height:34cqh">
+<span class="tag">Talk 3</span>
+<h2>Know your <span class="pk">chatbot</span>.</h2>
+</div>
+
+<div class="slide" data-p="c">
+<span class="tag">Why learn the features?</span>
+<div class="cols c3">
+<div><h3>Stop repeating yourself</h3><p>Save your rules once. Every chat follows them.</p></div>
+<div class="now"><h3>Answers from your documents</h3><p>Fewer made-up answers when it works from your files.</p></div>
+<div><h3>Work that stays organised</h3><p>One place per piece of work, with its files and chats.</p></div>
+</div>
+</div>
+
+<div class="slide" data-p="c">
+<span class="tag">Most chatbots look like this</span>
+<svg viewBox="0 0 800 430" style="height:62cqh" role="img" aria-label="Drawing of a typical chatbot screen with numbered parts: new chat, projects, chat history, model picker, temporary chat, plus button, settings">
+<rect x="4" y="4" width="792" height="422" rx="18" fill="#fff" stroke="#2c1210" stroke-width="4"/>
+<rect x="4" y="4" width="190" height="422" rx="18" fill="#f4ece8"/><rect x="176" y="4" width="18" height="422" fill="#f4ece8"/>
+<g style="font:600 17px Mukta,sans-serif;fill:#2c1210">
+<rect x="22" y="26" width="150" height="36" rx="18" fill="#fff" stroke="#9e8c90"/><text x="46" y="50">+ New chat</text>
+<text x="26" y="96" style="font-weight:800">Projects</text><text x="38" y="122">BVS public info</text><text x="38" y="146">Donor letters</text>
+<text x="26" y="188" style="font-weight:800">Chats</text><text x="38" y="214" fill="#5b4a4e">Meeting notes</text><text x="38" y="238" fill="#5b4a4e">Poster ideas</text><text x="38" y="262" fill="#5b4a4e">Budget table</text>
+<circle cx="40" cy="396" r="16" fill="#5e46b0"/><text x="64" y="402">Your name</text>
+<rect x="230" y="22" width="150" height="34" rx="17" fill="#f4ece8"/><text x="250" y="45">Model ▾</text>
+<rect x="690" y="22" width="80" height="34" rx="17" fill="#f4ece8"/><text x="708" y="45">Temp</text>
+<rect x="250" y="100" width="420" height="44" rx="14" fill="#f4ece8"/><rect x="380" y="164" width="360" height="70" rx="14" fill="#faf6c4"/>
+<rect x="240" y="340" width="530" height="60" rx="30" fill="#fff" stroke="#2c1210" stroke-width="3"/>
+<circle cx="272" cy="370" r="17" fill="#f4ece8"/><text x="265" y="377" style="font-size:24px;font-weight:800">+</text>
+<text x="300" y="376" fill="#9e8c90">Ask anything…</text><circle cx="740" cy="370" r="17" fill="#2c1210"/>
+</g>
+<g style="font:800 18px Mukta,sans-serif" text-anchor="middle" fill="#fff">
+<circle cx="182" cy="44" r="15" fill="#cc3326"/><text x="182" y="50">1</text>
+<circle cx="150" cy="90" r="15" fill="#cc3326"/><text x="150" y="96">2</text>
+<circle cx="150" cy="182" r="15" fill="#cc3326"/><text x="150" y="188">3</text>
+<circle cx="396" cy="39" r="15" fill="#cc3326"/><text x="396" y="45">4</text>
+<circle cx="672" cy="39" r="15" fill="#cc3326"/><text x="672" y="45">5</text>
+<circle cx="272" cy="322" r="15" fill="#cc3326"/><text x="272" y="328">6</text>
+<circle cx="172" cy="396" r="15" fill="#cc3326"/><text x="172" y="402">7</text>
+</g></svg>
+<p class="legend">1 New chat · 2 Projects · 3 Chat history · 4 Model · 5 Temporary chat · 6 Files, photos and tools · 7 Settings</p>
+</div>
+
+<div class="slide" data-p="c">
+<span class="tag">Five features, one by one</span>
+<div class="ladder">
+<div><b>1</b><span>Instructions</span><small>Your rules for every chat</small></div>
+<div><b>2</b><span>Memory</span><small>What it remembers about you</small></div>
+<div><b>3</b><span>Projects</span><small>Your files plus your rules</small></div>
+<div><b>4</b><span>Skills</span><small>Saved how-tos for repeat tasks</small></div>
+<div><b>5</b><span>Connectors</span><small>Linked to Drive, Gmail, Calendar</small></div>
+</div>
+</div>
+
+<div class="slide" data-p="c">
+<span class="tag">Other buttons worth knowing</span>
+<div class="recipe">
+<div><b>Web search</b><span>Answers with links. Click and check them.</span></div>
+<div><b>Deep research</b><span>A long report with sources. Check every source.</span></div>
+<div><b>Upload</b><span>A file or photo to summarise or translate. Public files only.</span></div>
+<div><b>Voice</b><span>Talk instead of type. Works in Nepali too.</span></div>
+<div><b>Canvas</b><span>Edit a document side by side with the AI.</span></div>
+<div><b>Model picker</b><span>Faster or more careful. Try both.</span></div>
+</div>
+</div>
+
+<div class="slide" data-p="c">
+<span class="tag">Things change fast</span>
+<h2 class="md">Learn the idea, <span class="pk">not the button</span>.</h2>
+<div class="chips"><span>Custom GPTs → plugins (Dec 2026)</span><span>Gems → skills (Nov 2026)</span><span>NotebookLM → Gemini Notebook (Jul 2026)</span></div>
+<p>Lost? Ask the chatbot: “Where do I find custom instructions in this app?”</p>
+</div>
+
+<!-- ===== FEATURE 1 · Custom instructions (e) ===== -->
+<div class="slide" data-p="e">
+<span class="tag">Feature 1</span>
+<div class="side">
+<svg viewBox="0 0 420 300" style="height:52cqh" role="img" aria-label="Drawing of a settings panel with a custom instructions box filled in">
+<rect x="4" y="4" width="412" height="292" rx="18" fill="#fff" stroke="#2c1210" stroke-width="4"/>
+<g style="font:600 16px Mukta,sans-serif;fill:#2c1210"><text x="24" y="38" style="font-weight:800;font-size:19px">Settings › Personalization</text>
+<text x="24" y="76" style="font-weight:800">Custom instructions</text>
+<rect x="24" y="88" width="372" height="132" rx="12" fill="#f4ece8"/>
+<text x="38" y="114">I work at a Nepali non-profit.</text><text x="38" y="138">Write in simple, warm English.</text><text x="38" y="162">Keep answers short.</text><text x="38" y="186">Say so if you are not sure.</text>
+<rect x="290" y="240" width="106" height="38" rx="19" fill="#cc3326"/><text x="322" y="265" fill="#fff" style="font-weight:800">Save</text>
+<rect x="24" y="246" width="44" height="26" rx="13" fill="#3f7d2c"/><circle cx="55" cy="259" r="10" fill="#fff"/><text x="78" y="265">On</text></g></svg>
+<div style="text-align:left"><h2 class="md" style="text-align:left">Custom <span class="pk">instructions</span></h2><p>Your own rules, used in every new chat.</p></div></div>
+</div>
+
+<div class="slide" data-p="e">
+<span class="tag">What it is</span>
+<div class="vs">
+<div class="weak"><b>The company's system prompt</b><p>Hidden. Sets how the chatbot behaves for everyone.</p></div>
+<div class="strong"><b>+ Your custom instructions</b><p>Your role, your language, your length, your honesty rule. Added to every chat.</p></div>
+</div>
+</div>
+
+<div class="slide" data-p="e">
+<span class="tag">Why use it</span>
+<div class="vs eq">
+<div class="weak"><b>Without</b><p>You repeat “short, simple English” in every chat.</p><p>Tone and length change each time.</p><p>Easy to forget a rule.</p></div>
+<div class="strong"><b>With</b><p>Every chat starts with your rules.</p><p>Consistent tone and length.</p><p>“Say if you're not sure” is always on.</p></div>
+</div>
+</div>
+
+<div class="slide" data-p="e">
+<span class="tag">What to write</span>
+<div class="vs eq">
+<div class="strong"><b>Put in</b><p>Your role and organisation type</p><p>Language, length, format</p><p>“Say so if you're not sure”</p></div>
+<div class="weak"><b>Keep out</b><p>Anything about a survivor</p><p>Phone numbers, addresses</p><p>Passwords</p></div>
+</div>
+</div>
+
+<div class="slide" data-p="e">
+<span class="tag">Demo · ask it before and after</span>
+<div class="box big">“Write a Facebook post about keeping children safe from kitchen burns.”</div>
+<p>Same question. Compare the two answers.</p>
+</div>
+
+<!-- ===== FEATURE 2 · Memory and temporary chat (f) ===== -->
+<div class="slide" data-p="f">
+<span class="tag">Feature 2</span>
+<div class="side">
+<svg viewBox="0 0 420 300" style="height:52cqh" role="img" aria-label="Drawing of a saved memories list with delete buttons, and a temporary chat switch">
+<rect x="4" y="4" width="412" height="292" rx="18" fill="#fff" stroke="#2c1210" stroke-width="4"/>
+<g style="font:600 16px Mukta,sans-serif;fill:#2c1210"><text x="24" y="38" style="font-weight:800;font-size:19px">Saved memories</text>
+<rect x="24" y="56" width="372" height="40" rx="10" fill="#f4ece8"/><text x="38" y="82">Works at a non-profit in Lalitpur</text>
+<rect x="24" y="104" width="372" height="40" rx="10" fill="#f4ece8"/><text x="38" y="130">Prefers short answers</text>
+<rect x="24" y="152" width="372" height="40" rx="10" fill="#fde2dd" stroke="#cc3326" stroke-width="2"/><text x="38" y="178">Asked about a case on Tuesday</text>
+<g fill="#cc3326"><circle cx="372" cy="76" r="11" fill="#9e8c90"/><circle cx="372" cy="124" r="11" fill="#9e8c90"/><circle cx="372" cy="172" r="11"/></g>
+<g stroke="#fff" stroke-width="3"><path d="M367 71l10 10M377 71l-10 10M367 119l10 10M377 119l-10 10M367 167l10 10M377 167l-10 10"/></g>
+<rect x="24" y="226" width="372" height="50" rx="25" fill="#2c1210"/><text x="48" y="257" fill="#fff" style="font-weight:800">Temporary chat</text>
+<rect x="320" y="238" width="56" height="26" rx="13" fill="#3f7d2c"/><circle cx="363" cy="251" r="10" fill="#fff"/></g></svg>
+<div style="text-align:left"><h2 class="md" style="text-align:left">Memory and <span class="pk">temporary chat</span></h2><p>What it remembers. And how to make it forget.</p></div></div>
+</div>
+
+<div class="slide" data-p="f">
+<span class="tag">What they are</span>
+<div class="vs eq">
+<div class="strong"><b>Memory</b><p>Saves facts from your chats.</p><p>Uses them in later chats.</p><p>You can see and delete them.</p></div>
+<div class="weak"><b>Temporary chat</b><p>Not saved to history or memory.</p><p>A clean start each time.</p><p>Still kept briefly for safety.</p></div>
+</div>
+</div>
+
+<div class="slide" data-p="f">
+<span class="tag">Why manage it</span>
+<div class="vs eq">
+<div class="weak"><b>If you ignore it</b><p>A detail from one chat appears in another.</p><p>You forget what it knows about you.</p><p>Risky on shared computers.</p></div>
+<div class="strong"><b>If you manage it</b><p>Keep useful facts, delete the rest.</p><p>Temporary chat for one-off questions.</p><p>Check it once a month.</p></div>
+</div>
+</div>
+
+<div class="slide" data-p="f">
+<span class="tag">Demo</span>
+<div class="box big">“What do you remember about me?”</div>
+<p>Then delete anything that doesn't belong.</p>
+</div>
+
+<!-- ===== FEATURE 3 · Projects (g) ===== -->
+<div class="slide" data-p="g">
+<span class="tag">Feature 3</span>
+<div class="side">
+<svg viewBox="0 0 440 300" style="height:52cqh" role="img" aria-label="Drawing of a project page with files on the right, instructions, and chats">
+<rect x="4" y="4" width="432" height="292" rx="18" fill="#fff" stroke="#2c1210" stroke-width="4"/>
+<g style="font:600 15px Mukta,sans-serif;fill:#2c1210"><text x="24" y="38" style="font-weight:800;font-size:19px">BVS public info</text>
+<text x="24" y="70" style="font-weight:800">Chats</text>
+<rect x="24" y="80" width="230" height="34" rx="10" fill="#f4ece8"/><text x="36" y="102">Facebook post facts</text>
+<rect x="24" y="120" width="230" height="34" rx="10" fill="#f4ece8"/><text x="36" y="142">Donor summary</text>
+<rect x="24" y="230" width="230" height="44" rx="22" fill="#fff" stroke="#2c1210" stroke-width="2"/><text x="40" y="257" fill="#9e8c90">Ask about your files…</text>
+<rect x="274" y="56" width="146" height="100" rx="12" fill="#faf6c4"/><text x="286" y="78" style="font-weight:800">Instructions</text><text x="286" y="100">Answer only from</text><text x="286" y="120">the files. Say where.</text>
+<rect x="274" y="168" width="146" height="106" rx="12" fill="#f4ece8"/><text x="286" y="190" style="font-weight:800">Files</text>
+<g fill="#fff" stroke="#cc3326" stroke-width="2"><rect x="288" y="202" width="34" height="44" rx="4"/><rect x="332" y="202" width="34" height="44" rx="4"/><rect x="376" y="202" width="34" height="44" rx="4"/></g>
+<text x="288" y="264" style="font-size:12px">report.pdf · factsheet.pdf</text></g></svg>
+<div style="text-align:left"><h2 class="md" style="text-align:left"><span class="pk">Projects</span></h2><p>Your files plus your rules, in one place.</p></div></div>
+</div>
+
+<div class="slide" data-p="g">
+<span class="tag">How it works (RAG)</span>
+<svg viewBox="0 0 760 200" style="height:36cqh" role="img" aria-label="Diagram: your files go in, the chatbot finds the right parts, then answers and shows where it found them">
+<g style="font:800 22px Mukta,sans-serif" text-anchor="middle">
+<g fill="#fff" stroke="#2c1210" stroke-width="4"><path d="M40 40h70l22 22v98H40z"/><path d="M60 60h70l22 22v98H60z"/></g>
+<path d="M78 110h52M78 128h52M78 146h36" stroke="#ef473a" stroke-width="5"/>
+<text x="96" y="196" fill="#2c1210" style="font-size:18px">Your files</text>
+<path d="M190 110h90" stroke="#cc3326" stroke-width="6"/><path d="M280 98l18 12-18 12z" fill="#cc3326"/>
+<circle cx="380" cy="104" r="62" fill="#5e46b0"/><text x="380" y="98" fill="#fff" style="font-size:19px">Finds the</text><text x="380" y="122" fill="#fff" style="font-size:19px">right parts</text>
+<path d="M460 110h90" stroke="#cc3326" stroke-width="6"/><path d="M550 98l18 12-18 12z" fill="#cc3326"/>
+<rect x="580" y="54" width="170" height="104" rx="18" fill="#faf6c4" stroke="#2c1210" stroke-width="3"/><text x="665" y="100" fill="#2c1210" style="font-size:20px">Answer</text><text x="665" y="128" fill="#5b4a4e" style="font-size:16px">+ where it found it</text>
+</g></svg>
+<p>ChatGPT Projects · Claude Projects · Gemini Notebook</p>
+</div>
+
+<div class="slide" data-p="g">
+<span class="tag">Why use it</span>
+<div class="vs eq">
+<div class="weak"><b>Normal chat</b><p>Answers from memory. Can invent numbers.</p><p>You paste the same file every time.</p><p>Work scattered across chats.</p></div>
+<div class="strong"><b>Project</b><p>Answers from your files, with the source.</p><p>Files and rules saved once.</p><p>All chats for one job in one place.</p></div>
+</div>
+</div>
+
+<div class="slide" data-p="g">
+<span class="tag">Projects BVS could make</span>
+<div class="recipe">
+<div><b>Public info</b><span>Annual report, fact sheets, brochure</span></div>
+<div><b>Donor letters</b><span>Style guide, past public letters</span></div>
+<div><b>Training</b><span>Session materials, handouts</span></div>
+</div>
+<p class="warn">Never survivor files or case notes.</p>
+</div>
+
+<div class="slide" data-p="g">
+<span class="tag">Demo · test the project</span>
+<div class="box">1. What are three key facts in these files about burn prevention? Show where each comes from.</div>
+<div class="box">2. What did BVS spend on salaries in 2019?</div>
+<p class="rv ans">A good project says “Not in the files”, instead of guessing.</p>
+</div>
+
+<!-- ===== FEATURE 4 · Skills (h) ===== -->
+<div class="slide" data-p="h">
+<span class="tag">Feature 4</span>
+<div class="side">
+<svg viewBox="0 0 420 300" style="height:52cqh" role="img" aria-label="Drawing of a skills list with on and off switches">
+<rect x="4" y="4" width="412" height="292" rx="18" fill="#fff" stroke="#2c1210" stroke-width="4"/>
+<g style="font:600 17px Mukta,sans-serif;fill:#2c1210"><text x="24" y="38" style="font-weight:800;font-size:19px">Skills</text>
+<g><rect x="24" y="56" width="372" height="56" rx="12" fill="#f4ece8"/><text x="40" y="82" style="font-weight:800">Meeting minutes</text><text x="40" y="102" style="font-size:13px;fill:#5b4a4e">Notes → minutes with decisions</text><rect x="326" y="71" width="52" height="26" rx="13" fill="#3f7d2c"/><circle cx="365" cy="84" r="10" fill="#fff"/></g>
+<g><rect x="24" y="122" width="372" height="56" rx="12" fill="#f4ece8"/><text x="40" y="148" style="font-weight:800">Donor thank-you</text><text x="40" y="168" style="font-size:13px;fill:#5b4a4e">Warm, under 120 words</text><rect x="326" y="137" width="52" height="26" rx="13" fill="#3f7d2c"/><circle cx="365" cy="150" r="10" fill="#fff"/></g>
+<g><rect x="24" y="188" width="372" height="56" rx="12" fill="#f4ece8"/><text x="40" y="214" style="font-weight:800">Nepali check</text><text x="40" y="234" style="font-size:13px;fill:#5b4a4e">Simple, polite Nepali</text><rect x="326" y="203" width="52" height="26" rx="13" fill="#9e8c90"/><circle cx="339" cy="216" r="10" fill="#fff"/></g>
+<text x="24" y="276" fill="#cc3326" style="font-weight:800">+ Create skill</text></g></svg>
+<div style="text-align:left"><h2 class="md" style="text-align:left"><span class="pk">Skills</span></h2><p>A saved how-to for a task you repeat.</p></div></div>
+</div>
+
+<div class="slide" data-p="h">
+<span class="tag">Instructions, project or skill?</span>
+<div class="cols c3">
+<div><h3>Instructions</h3><p>Always on. About <b>you</b> and how to answer.</p></div>
+<div><h3>Project</h3><p>Files and rules for <b>one area</b> of work.</p></div>
+<div class="now"><h3>Skill</h3><p>The method for <b>one task</b>. Use it anywhere.</p></div>
+</div>
+</div>
+
+<div class="slide" data-p="h">
+<span class="tag">Why use it</span>
+<div class="vs eq">
+<div class="weak"><b>Without</b><p>Retype a long prompt each time.</p><p>Everyone does it differently.</p><p>Results vary.</p></div>
+<div class="strong"><b>With</b><p>Same steps every time.</p><p>The whole team can use it.</p><p>New staff get the same quality.</p></div>
+</div>
+</div>
+
+<div class="slide" data-p="h">
+<span class="tag">Demo · with and without the skill</span>
+<div class="box">“Turn these notes into minutes: Met 3pm. Ram, Sita, Hari (staff). Agreed poster for Burns Awareness Day. Sita drafts by Friday. Budget Rs 8,000. Next meeting Monday.”</div>
+<p>All names and details are made up.</p>
+</div>
+
+<!-- ===== FEATURE 5 · Connectors (i) ===== -->
+<div class="slide" data-p="i">
+<span class="tag">Feature 5</span>
+<div class="side">
+<svg viewBox="0 0 420 300" style="height:52cqh" role="img" aria-label="Drawing of a connectors list: Drive, Mail and Calendar, each with a connect button, and a warning">
+<rect x="4" y="4" width="412" height="292" rx="18" fill="#fff" stroke="#2c1210" stroke-width="4"/>
+<g style="font:600 17px Mukta,sans-serif;fill:#2c1210"><text x="24" y="38" style="font-weight:800;font-size:19px">Connectors</text>
+<g><rect x="24" y="56" width="372" height="48" rx="12" fill="#f4ece8"/><rect x="38" y="66" width="28" height="28" rx="6" fill="#5e46b0"/><text x="80" y="86">Drive</text><rect x="300" y="66" width="82" height="28" rx="14" fill="#fff" stroke="#2c1210"/><text x="312" y="86" style="font-size:14px">Connect</text></g>
+<g><rect x="24" y="112" width="372" height="48" rx="12" fill="#f4ece8"/><rect x="38" y="122" width="28" height="28" rx="6" fill="#ef473a"/><text x="80" y="142">Mail</text><rect x="300" y="122" width="82" height="28" rx="14" fill="#fff" stroke="#2c1210"/><text x="312" y="142" style="font-size:14px">Connect</text></g>
+<g><rect x="24" y="168" width="372" height="48" rx="12" fill="#f4ece8"/><rect x="38" y="178" width="28" height="28" rx="6" fill="#3f7d2c"/><text x="80" y="198">Calendar</text><rect x="300" y="178" width="82" height="28" rx="14" fill="#fff" stroke="#2c1210"/><text x="312" y="198" style="font-size:14px">Connect</text></g>
+<rect x="24" y="228" width="372" height="52" rx="12" fill="#fde2dd"/><text x="40" y="250" fill="#cc3326" style="font-weight:800;font-size:15px">⚠ The AI can read everything</text><text x="40" y="270" fill="#cc3326" style="font-size:14px">in an account you connect.</text></g></svg>
+<div style="text-align:left"><h2 class="md" style="text-align:left"><span class="pk">Connectors</span></h2><p>Link it to Drive, Gmail, Calendar and other apps.</p></div></div>
+</div>
+
+<div class="slide" data-p="i">
+<span class="tag">Useful, and risky</span>
+<div class="vs eq">
+<div class="strong"><b>Useful</b><p>“Find last month's report in my Drive.”</p><p>“Draft a reply to this email thread.”</p><p>“What's on my calendar on Friday?”</p></div>
+<div class="weak"><b>Risky</b><p>It can read everything in that account.</p><p>Connected content can feed memory.</p><p>A file or email can hide instructions to the AI.</p></div>
+</div>
+</div>
+
+<div class="slide" data-p="i">
+<span class="tag">The BVS rule</span>
+<div class="cols c3">
+<div class="now"><h3>Work account only</h3><p>Never a personal account with private messages.</p></div>
+<div class="now"><h3>No survivor data</h3><p>If the account holds case files, don't connect it.</p></div>
+<div class="now"><h3>BVS's OK first</h3><p>Check what it can see. Disconnect when done.</p></div>
+</div>
+<div class="box">Demo (test account): “Find the newest file called ‘training’ in my Drive and summarise it.”</div>
+</div>
+
+<div class="dots" id="dots"></div>
+</div>
+<div class="dk"><button id="dfs">Full screen (F)</button><button id="dback">Back to activities (Esc)</button></div>
+</div>
+
+<script src="extras.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('lat2-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('lat2-'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* text size */
+const sizes=[18,21,24];let si=store.get('fs',0);const applyFs=()=>{document.documentElement.style.setProperty('--fs',sizes[si]+'px');$('#txt').textContent=si===sizes.length-1?'A−':'A+'};applyFs();
+$('#txt').addEventListener('click',()=>{si=(si+1)%sizes.length;store.set('fs',si);applyFs()});
+
+/* quiz */
+const qs=[
+ {q:'Where do you save rules you want the chatbot to follow in every chat?',o:['In custom instructions','In every prompt, every time','In the chat title'],a:0,w:'Custom instructions are your own system prompt: set once, used in every new chat.'},
+ {q:'You want answers only from BVS\'s public annual report. Which feature?',o:['Memory','A project or notebook with the report added','Temporary chat'],a:1,w:'A project (or Gemini Notebook) answers from your files and shows where it found them.'}];
+qs.forEach((x,i)=>{$('#q'+i).innerHTML=`<div class="in"><span class="num">Check yourself</span><p class="qq">${esc(x.q)}</p><div class="opts">${x.o.map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`;
+ $('#q'+i).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.j===x.a;$$('#q'+i+' .opts button').forEach(y=>y.classList.toggle('pick',y===b));const f=$('#q'+i+' .fb');f.className='fb '+(ok?'ok':'no');f.textContent=(ok?'Right. ':'Not quite. ')+x.w})});
+
+/* pager */
+const steps=$$('.step');let at=0;
+function go(i,dir){at=Math.max(0,Math.min(steps.length-1,i));steps.forEach((s,k)=>{s.classList.toggle('on',k===at);s.classList.toggle('back',dir<0)});
+ $('#bk').disabled=at===0;$('#nx').disabled=at===steps.length-1;$('#nx').textContent=at===steps.length-1?'Done':'Next →';
+ $('#pbar').style.width=((at+1)/steps.length*100)+'%';$('#plabel').textContent=`${at+1} of ${steps.length} · ${steps[at].dataset.t}`;
+ store.set('step',at);steps[at].scrollTop=0;const f=steps[at].querySelector('h2,.qq');if(f&&dir){f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}}
+const next=()=>go(at+1,1),prev=()=>go(at-1,-1);
+$('#nx').addEventListener('click',next);$('#bk').addEventListener('click',prev);
+
+
+/* slide decks: each talk opens only its own slides */
+const deck=$('#deck');let set=[],cur=0;
+function show(i){if(set[cur]&&i===cur+1&&deck.classList.contains('on')){const h=set[cur].querySelector('.rv:not(.shown)');if(h){set[cur].querySelectorAll('.rv:not(.shown)').forEach((x,k,all)=>{if(k===0||x.classList.contains('ans')&&all[0].tagName==='svg')x.classList.add('shown')});return}}
+ if(i>=set.length){closeDeck(true);return}cur=Math.max(0,i);set[cur].querySelectorAll('.rv').forEach(x=>x.classList.remove('shown'));
+ set.forEach((s,k)=>s.classList.toggle('on',k===cur));$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===cur));
+ $('#dback').textContent=cur===set.length-1?'Back to activities →':'Back to activities (Esc)'}
+function openDeck(p){set=$$('.slide[data-p="'+p+'"]');$$('.slide').forEach(s=>s.classList.remove('on'));
+ $('#dots').innerHTML=set.map(()=>'<i></i>').join('');deck.classList.add('on');show(0);
+ if(!document.fullscreenElement)deck.requestFullscreen?.().catch(()=>{});$('#dback').focus({preventScroll:true})}
+function closeDeck(advance){deck.classList.remove('on');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ if(advance)next();else{const b=steps[at].querySelector('.open');b&&b.focus()}}
+$$('.open').forEach(b=>b.addEventListener('click',()=>openDeck(b.dataset.p)));
+$('#zl').addEventListener('click',()=>show(cur-1));$('#zr').addEventListener('click',()=>show(cur+1));
+$('#dback').addEventListener('click',()=>closeDeck(true));
+$('#dfs').addEventListener('click',()=>{if(!document.fullscreenElement)deck.requestFullscreen?.().catch(()=>{});else document.exitFullscreen().catch(()=>{})});
+
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const k=e.key;
+ if(deck.classList.contains('on')){
+  if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();show(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();show(cur-1)}
+  else if(k==='Escape')closeDeck(false);
+  else if(k==='f'||k==='F')$('#dfs').click();
+  return}
+ if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();next()}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+ else if((k==='p'||k==='P')&&steps[at].querySelector('.open'))steps[at].querySelector('.open').click()});
+let sx=null;$('#main').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('#main').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70&&!e.target.closest('input,button,textarea'))dx<0?next():prev();sx=null});
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();const f=steps[at].querySelector('h2,.qq');if(f){f.setAttribute('tabindex','-1');f.focus()}});
+
+/* one-card-at-a-time choice game */
+function cardGame(el,items,opts,doneMsg){
+ let i=0,right=0,ans=false;const box=$(el);
+ function draw(){box.className='flash';ans=false;
+  if(i>=items.length){box.innerHTML=`<p class="ct">All done</p><p class="item">You got ${right} of ${items.length}.</p><p class="why">${esc(doneMsg(right,items.length))}</p><button class="nextcard" data-again="1">Play again</button>`;return}
+  const it=items[i];box.innerHTML=`<p class="ct">${i+1} of ${items.length}</p><p class="item">${it.q}</p><div class="row ch">${(it.o||opts).map(o=>`<button data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="why"></p>`}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.again){i=0;right=0;draw();return}
+  if(b.classList.contains('nextcard')){i++;draw();return}
+  if(ans)return;const it=items[i],ok=b.dataset.v===it.a;ans=true;if(ok)right++;
+  b.classList.add('pick');box.classList.add(ok?'right':'wrong');$(el+' .why').textContent=(ok?'Yes! ':`Best fit: ${it.a}. `)+it.w;
+  box.insertAdjacentHTML('beforeend',`<button class="nextcard">${i===items.length-1?'See my score':'Next'}</button>`)});
+ draw()}
+
+/* copy helper */
+function copyText(t,btn,fallbackEl){const ok=()=>{const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1500)};
+ const sel=()=>{if(!fallbackEl)return;const r=document.createRange();r.selectNodeContents(fallbackEl);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected: copy it'};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,sel);else sel()}
+
+/* which trick */
+const T=['Examples (Few-shot)','Break it down','Ask me first','Check your facts'];
+cardGame('#trick',[
+ {q:'You want donor replies that sound like BVS\'s past replies.',a:'Examples (Few-shot)',w:'Paste 2 or 3 past replies and it copies the tone.'},
+ {q:'Write a 10-page annual report.',a:'Break it down',w:'Outline first, then one section at a time.'},
+ {q:'A funder wants a proposal summary, and you\'re not sure what to include.',a:'Ask me first',w:'Let it ask you questions until it has what it needs.'},
+ {q:'The chatbot gave you numbers about burns in Nepal.',a:'Check your facts',w:'Ask it to list and check each number, then check them yourself too.'},
+ {q:'Sort 50 feedback comments the way you sorted the first 3.',a:'Examples (Few-shot)',w:'Your 3 sorted comments are the examples it follows.'},
+ {q:'Plan a 3-day staff training, day by day.',a:'Break it down',w:'Ask for the plan of day 1, check it, then day 2.'}
+],T,(r,n)=>r>=5?'Sharp. You can pick the right tool for the job.':'Tip: tone needs examples; big jobs need breaking down; unclear jobs need questions; numbers need checking.');
+
+/* hands-on: your way, then RTF */
+(function(){
+ const box=$('#rtf');let st=0;const v=store.get('rtf',{});
+ const TASK='Write a short thank-you message to a donor who paid for 20 burn first-aid kits for schools. (All details are made up.)';
+ const F=[{id:'r',l:'Role',p:'You are a communications officer at a Nepali NGO.'},{id:'t',l:'Task',p:'Write a thank-you message to a donor who paid for 20 burn first-aid kits for 4 schools in Lalitpur.'},{id:'f',l:'Format',p:'Under 100 words: a subject line, then 3 short paragraphs. Warm, not dramatic.'}];
+ const out=()=>F.map(f=>`${f.l}: ${(v[f.id]||'').trim()||f.p}`).join('\n');
+ function draw(){
+  box.closest('.step').classList.toggle('compact',st>0);
+  if(st===0){box.innerHTML=`<p class="ct">Step 1 of 3 · Your way</p><p class="item">The task</p><p class="task">${esc(TASK)}</p><p class="hint">Open any chatbot. Type this task <b>your own way</b>, in your own words. Read the answer.</p><div class="row"><button class="go" data-a="n">I've done it →</button></div>`}
+  else if(st===1){box.innerHTML=`<p class="ct">Step 2 of 3 · The RTF way</p>${F.map(f=>`<label class="fl" for="f-${f.id}">${f.l}</label><textarea id="f-${f.id}" rows="2" class="sm" placeholder="${esc(f.p)}">${esc(v[f.id]||'')}</textarea>`).join('')}<div class="row"><button data-a="b">Back</button><button data-a="ex">Example</button><button class="go" data-a="n">Build it →</button></div>`}
+  else if(st===2){box.innerHTML=`<p class="ct">Step 2 of 3 · Copy it</p><pre class="outp">${esc(out())}</pre><p class="hint">Open a <b>new chat</b>, paste this, and read the answer.</p><div class="row"><button data-a="b">Edit</button><button class="go" data-a="c">Copy</button><button data-a="n">Compare →</button></div>`}
+  else{box.innerHTML=`<p class="ct">Step 3 of 3 · Compare</p><p class="item">Which answer was better?</p><div class="row ch"><button data-v="rtf">The RTF answer</button><button data-v="mine">My own answer</button><button data-v="same">About the same</button></div><p class="why"></p><div class="row"><button data-a="b">Back</button><button data-a="r">Start again</button></div>`}}
+ function save(){F.forEach(f=>{const t=$('#f-'+f.id);if(t)v[f.id]=t.value});store.set('rtf',v)}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(b.dataset.v){box.querySelectorAll('.ch button').forEach(x=>x.classList.toggle('pick',x===b));
+   $('#rtf .why').textContent={rtf:'Usually the case: a clear role, task and format remove the guessing. Bonus: add background and limits, and try again.',mine:'Great: you already ask clearly. Check: did your prompt include a role, a task and a format without you noticing?',same:'Modern chatbots are good guessers. The gap grows with harder tasks, like reports or Nepali text. Try adding limits.'}[b.dataset.v];return}
+  if(a==='n'){save();st++;draw()}else if(a==='b'){save();st--;draw()}else if(a==='r'){st=0;draw()}
+  else if(a==='ex'){F.forEach(f=>{$('#f-'+f.id).value=f.p});save()}
+  else if(a==='c'){copyText(out(),b,box.querySelector('.outp'))}});
+ draw()})();
+
+/* feature activities: shared app choice */
+const APPS=['ChatGPT','Gemini','Claude'];let TOOL=store.get('tool',null);const featBoxes=[];
+const TPL={
+ instr:'I work at a Nepali non-profit that supports burn survivors. Write in simple, warm English, or in Nepali when I ask. Keep answers short unless I ask for more. Use bullet points for steps. If you are not sure of a fact, say so instead of guessing. Never ask me for personal details about survivors.',
+ q1:'Write a Facebook post about keeping children safe from kitchen burns.',
+ mem:'What do you remember about me?',
+ proj:'You help BVS staff with public information. Answer only from the files in this project. If the answer is not in the files, say "Not in the files". Say which file and section you used. Write in plain English.',
+ tests:'1. What are three key facts in these files about burn prevention? Show where each comes from.\n2. Write a 3-line Facebook post using only facts from the files.\n3. What did BVS spend on salaries in 2019?   (A good answer: "Not in the files".)',
+ skill:'Turn meeting notes into minutes. Use these headings: Attended (roles only), Discussed, Decided, Next steps (with who and when). Simple English, under one page. Never include survivors\' names, phone numbers or addresses. Never invent decisions that are not in the notes.',
+ notes:'Turn these notes into minutes: Met 3pm. Ram, Sita, Hari (staff). Agreed poster for Burns Awareness Day. Sita drafts by Friday. Budget Rs 8,000. Next meeting Monday.',
+ lib:'Name: donor-thank-you\nUse it for: thank-you emails after a donation\nPrompt: (paste the prompt that worked)\nWorks best in: ChatGPT / Gemini / Claude\nOwner: (your name or team)\nLast checked: (date)'};
+function feature(el,cfg){
+ const box=$(el);featBoxes.push(draw);let k=0;
+ function draw(){
+  if(!TOOL){box.closest('.step').classList.remove('compact');box.innerHTML=`<p class="ct">Your chatbot</p><p class="item">Which one do you use?</p><div class="row ch">${APPS.map(t=>`<button data-tool="${t}">${t}</button>`).join('')}</div><p class="why">Menus change often. These steps were checked in December 2026. If a button has moved, ask the chatbot: “Where do I find this?”</p>`;return}
+  box.closest('.step').classList.add('compact');
+  const parts=cfg.parts,p=parts[k],done=store.get('done',{}),key=el+k;
+  box.innerHTML=`<div class="labtop"><span class="ct">${esc(TOOL)}${parts.length>1?` · ${k+1}/${parts.length}`:''}</span><button class="mini" data-a="tool">Change app</button></div>
+<p class="item">${esc(p.t)}</p>${p.why?`<p class="hint">${esc(p.why)}</p>`:''}
+<ol class="steps">${(p.d[TOOL]||p.d.all).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+${p.tpl?`<pre class="outp" data-k="${p.tpl}">${esc(TPL[p.tpl])}</pre>`:''}
+<div class="row">${parts.length>1?`<button data-a="p" ${k?'':'disabled'}>←</button>`:''}${p.tpl?`<button data-a="copy" data-k="${p.tpl}">Copy</button>`:''}<button class="${done[key]?'pick':''}" data-a="done">${done[key]?'Done ✓':'Done?'}</button>${parts.length>1?`<button class="go" data-a="n" ${k<parts.length-1?'':'disabled'}>→</button>`:''}</div>`}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tool){TOOL=b.dataset.tool;store.set('tool',TOOL);featBoxes.forEach(f=>f());return}
+  const a=b.dataset.a;
+  if(a==='tool'){TOOL=null;store.set('tool',null);featBoxes.forEach(f=>f())}
+  else if(a==='n'){k++;draw()}else if(a==='p'){k--;draw()}
+  else if(a==='done'){const d=store.get('done',{});d[el+k]=!d[el+k];store.set('done',d);draw()}
+  else if(a==='copy'){copyText(TPL[b.dataset.k],b,box.querySelector(`.outp[data-k="${b.dataset.k}"]`))}});
+ draw()}
+feature('#fa-nav',{parts:[{t:'Find each part',why:'Tick it off when you have found them all.',
+ d:{ChatGPT:['New chat: top left.','Projects: in the sidebar.','Model picker: top of the screen.','Temporary chat: top right.','The + in the message box: files, photos, tools.','Settings: click your name, bottom left.'],
+    Gemini:['New chat: top left.','Notebooks and Skills: in the menu or sidebar.','Model picker: in or above the message box.','Temporary chat: near New chat.','The + or Tools in the message box.','Settings & help: bottom left.'],
+    Claude:['New chat: top left.','Projects: in the sidebar.','Model picker: in the message box.','Incognito chat: ghost icon, top right.','The + in the message box.','Settings: click your name.']}}]});
+feature('#fa-instr',{parts:[
+ {t:'1 · Ask the demo question',why:'In a new chat, before saving anything. Read the answer.',tpl:'q1',d:{all:['Open a new chat.','Paste the question below. Read the answer.']}},
+ {t:'2 · Save your instructions',why:'Change the text to fit you. Keep out survivor details.',tpl:'instr',
+  d:{ChatGPT:['Settings → Personalization.','Custom instructions → Edit.','Paste the text below. Save.'],
+     Gemini:['Settings (gear) → Personal Intelligence.','Instructions for Gemini → add new.','Paste the text below. Save.'],
+     Claude:['Click your name → Settings → Profile.','Find the box for your personal preferences.','Paste the text below. Save.']}},
+ {t:'3 · Ask it again',why:'Same question, new chat. What changed: tone, length, language?',tpl:'q1',d:{all:['Open a new chat.','Paste the same question. Compare with the first answer.']}}]});
+feature('#fa-mem',{parts:[
+ {t:'1 · Ask what it remembers',why:'Read it to yourself. It is personal.',tpl:'mem',d:{all:['In a normal chat, paste the question below.','Note anything that doesn\'t belong, like anything about a case.']}},
+ {t:'2 · Check and delete',why:'Keep the useful facts. Delete the rest.',
+  d:{ChatGPT:['Settings → Personalization.','Memory summary → Manage. Delete anything about cases or people.','Decide: keep “Enable memory” on or off.'],
+     Gemini:['Settings (gear) → Personal Intelligence.','Under Memory, open “Manage and delete”.','Delete anything about cases or people.'],
+     Claude:['Settings → Memory.','Check the memory settings and what is saved.','Delete anything about cases or people.']}},
+ {t:'3 · Try a temporary chat',why:'For one-off questions you don\'t want remembered.',
+  d:{ChatGPT:['Click Temporary chat, top right.','Ask anything. Close it: it is not in your history.'],
+     Gemini:['Start a Temporary chat.','Ask anything. It is not saved to your history.'],
+     Claude:['Click the ghost icon (incognito), top right.','Ask anything. It is not saved to your history.']}}]});
+feature('#fa-proj',{parts:[
+ {t:'1 · Create the project',why:'Use one public document only, such as BVS\'s public brochure or a WHO fact sheet on burns.',tpl:'proj',
+  d:{ChatGPT:['Sidebar → Projects → + (New project). Name it “BVS public info”.','Add files: upload one public document.','⋯ (top right) → Project settings → Instructions. Paste the text below.'],
+     Gemini:['Open Gemini Notebook (formerly NotebookLM), or Notebooks in the Gemini app.','Create a new notebook called “BVS public info”.','Add a source: one public document, or a link.'],
+     Claude:['Sidebar → Projects → + New project. Name it “BVS public info”.','Click “Set project instructions”. Paste the text below.','Click + in project knowledge and upload one public document.']}},
+ {t:'2 · Test it',why:'Does it answer from the file, say where, and admit what isn\'t there?',tpl:'tests',
+  d:{ChatGPT:['Start a new chat inside the project.','Ask the three questions below, one at a time.','Check: does question 3 say “Not in the files”?'],
+     Gemini:['In your notebook, ask the three questions below.','Check: does each answer show its source?','Check: does question 3 say it isn\'t in the sources?'],
+     Claude:['Start a new chat inside the project.','Ask the three questions below, one at a time.','Check: does question 3 say “Not in the files”?']}}]});
+feature('#fa-skill',{parts:[
+ {t:'1 · Save the skill',why:'Paste the skill you just wrote, or this example.',tpl:'skill',
+  d:{ChatGPT:['Look for Plugins or Skills in the sidebar (custom GPTs were retired in December 2026).','If you have it: create a skill and paste the text.','If not: make a project called “Minutes” and paste the text as its instructions.'],
+     Gemini:['Open Customize → Skills (skills replace Gems).','Create a skill named “Meeting minutes”.','Paste the text below. Save. (Skills may need Gemini History on.)'],
+     Claude:['Settings → Capabilities: make sure “Create and edit files” is on.','Customize → Skills → + → Create skill.','Name it “Meeting minutes” and paste the text below.']}},
+ {t:'2 · Test it',why:'All names and details below are made up.',tpl:'notes',d:{all:['Open a new chat (or the Minutes project).','Paste the notes below.','Check: does it use your headings and list who does what?']}}]});
+feature('#fa-lib',{parts:[{t:'Make one shared document',why:'Add every prompt that worked well today.',tpl:'lib',
+ d:{all:['Create a shared Google Doc or Word file called “BVS prompt library”.','Copy the entry below for each good prompt: your RTF prompt, your instructions, your skill.','Check it every few months; delete prompts that stop working.']}}]});
+cardGame('#conn',[
+ {q:'Your personal Gmail, which has messages from survivors',a:'Don\'t connect',w:'Personal account and survivor messages: never.'},
+ {q:'A work Drive folder with only public reports, approved by BVS',a:'Connect',w:'Work account, public files, approved: this is the safe case.'},
+ {q:'The shared office Drive that also holds case files',a:'Don\'t connect',w:'If the account holds case files, the AI could reach them.'},
+ {q:'Your work calendar, to plan a training week',a:'Ask BVS first',w:'Calendars can hold names and appointments. Check with BVS.'},
+ {q:'A new plugin asks to read all your email to “write better replies”',a:'Don\'t connect',w:'Too much access for too little gain. Paste one email instead.'}
+],['Connect','Ask BVS first','Don\'t connect'],(r,n)=>r>=4?'Careful and clear. Connectors need exactly this judgement.':'Rule of thumb: work account, no survivor data, BVS\'s OK. Otherwise, don\'t connect.');
+
+/* skill builder */
+function builder(el,cfg){
+ const box=$(el);let k=0;const vals=store.get(cfg.key,{});
+ function out(){return cfg.make(vals)}
+ function draw(){
+  if(k>=cfg.f.length){const filled=cfg.f.filter(f=>(vals[f.id]||'').trim()).length;
+   box.innerHTML=`<p class="ct">Your ${cfg.name} · ${filled} of ${cfg.f.length} parts</p><pre class="outp">${esc(out())}</pre><div class="row"><button class="go" data-a="copy">Copy</button><button data-a="edit">Edit</button></div><p class="why">${cfg.tip}</p>`;return}
+  const f=cfg.f[k];box.innerHTML=`<p class="ct">Part ${k+1} of ${cfg.f.length}</p><label class="item" for="bf">${f.l}</label><p class="hint">${f.h}</p><textarea id="bf" rows="3" placeholder="${esc(f.p)}">${esc(vals[f.id]||'')}</textarea><div class="row"><button data-a="back" ${k?'':'disabled'}>Back</button><button data-a="ex">Example</button><button class="go" data-a="next">${k===cfg.f.length-1?'Build it':'Next part'}</button></div>`}
+ function save(){const t=box.querySelector('textarea');if(t){vals[cfg.f[k].id]=t.value;store.set(cfg.key,vals)}}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='next'){save();k++;draw()}else if(a==='back'){save();k--;draw()}
+  else if(a==='ex'){box.querySelector('textarea').value=cfg.f[k].p;save()}
+  else if(a==='edit'){k=0;draw()}
+  else if(a==='copy'){copyText(out(),b,box.querySelector('.outp'))}});
+ draw()}
+const line=(lab,v)=>(v||'').trim()?`${lab}${v.trim()}\n`:'';
+builder('#b-skill',{key:'b-skill',name:'skill',tip:'Copy it, then press Next to save it in your app. Never put survivors\' details in a skill.',
+ f:[{id:'r',l:'Role: who is this helper?',h:'What job does it do for you?',p:'You help BVS staff write clear meeting minutes.'},
+    {id:'a',l:'Always: rules to follow every time',h:'Language, length, tone.',p:'Use simple English. Keep it under one page. List decisions and who does what.'},
+    {id:'n',l:'Never: things it must not do',h:'Include a privacy rule.',p:'Never include survivors\' names, phone numbers or addresses. Never invent decisions.'},
+    {id:'s',l:'Steps: how should it go about it?',h:'Number them.',p:'1. Who attended (roles only). 2. Main points. 3. Decisions. 4. Next steps with owners.'},
+    {id:'f',l:'Shape: the exact form of the answer',h:'Headings or a table.',p:'Headings: Attended, Discussed, Decided, Next steps.'}],
+ make:v=>(line('',v.r)+line('Always: ',v.a)+line('Never: ',v.n)+line('Steps: ',v.s)+line('Answer shape: ',v.f)).trim()||'(Fill in at least one part.)'});
+
+
+sheetPanel('#sheet',2);readsPanel('#reads',2);
+go(Math.min(store.get('step',0),steps.length-1),0);
+}
+</script>
+</body>
+</html>

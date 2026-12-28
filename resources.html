@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learning AI together: resources</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffbf7;--ink:#2c1210;--mute:#5b4a4e;--acc:#cc3326;--coral:#ef473a;--plum:#5c0a26;--lav:#5e46b0;--soft:#f4ece8;--field:#fff;--line:#e6dcdd;--tint:rgba(44,18,16,.06);--sun:#faf6c4;--no:#cc3326}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:18px/1.55 Mukta,system-ui,sans-serif;background:radial-gradient(45% 50% at 20% 10%,rgba(175,158,215,.25),transparent 72%) fixed,radial-gradient(45% 50% at 85% 60%,rgba(253,201,180,.35),transparent 72%) fixed,var(--bg)}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0 0 .35em}h1{font-size:clamp(38px,7vw,64px);color:var(--plum)}h2{font-size:1.7rem;margin-top:1.2em}
+a{color:var(--acc)}
+button{font:inherit;color:var(--ink);cursor:pointer;min-height:48px;border-radius:999px;border:0;background:var(--tint);padding:8px 20px;font-weight:600}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,40px)}
+header a{font-weight:700;text-decoration:none;color:var(--ink);display:inline-grid;place-items:center;min-height:44px}
+nav.ss{display:flex;gap:6px;flex-wrap:wrap}nav.ss a{background:var(--sun);border-radius:999px;padding:2px 14px;min-width:44px}
+main{max-width:1000px;margin:0 auto;padding:10px clamp(16px,4vw,40px) 80px}
+.lead{max-width:60ch;margin:0 0 18px;font-size:1.1rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.tabs button.on{background:var(--plum);color:#fff}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.sheets figure{margin:0}.sheets img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}.sheets figcaption{margin-top:8px;display:flex;justify-content:space-between;gap:8px;font-weight:700}
+.cr{padding-left:1.2em}.cr li{margin:.3em 0}
+</style>
+</head>
+<body>
+<header><a href="index.html">Learning AI together</a><nav class="ss" aria-label="Sessions"><a href="index.html">1</a><a href="session2.html">2</a><a href="session3.html">3</a><a href="session4.html">4</a><a href="session5.html">5</a><a href="session6.html">6</a><a href="session5.html#start">Help</a></nav></header>
+<main>
+<h1>Resources</h1>
+<p class="lead">Things to read, watch and learn from, most of them free. The links open in a new tab.</p>
+<div class="tabs" id="tabs"></div>
+<div id="out" aria-live="polite"></div>
+</main>
+<script src="extras.js"></script>
+<script>
+(function(){
+const {S,R,li,E}=X,$=s=>document.querySelector(s);
+const K=[['sheets','Cheat sheets'],['tools','Tools for each job'],['course','Free courses'],['read','Articles and guides'],['watch','Videos'],['book','Books'],['news','News'],['help','Get help'],['credits','Picture credits']];
+const N={course:'Learn at your own speed',read:'Read',watch:'Watch',book:'Books',news:'News we trust',help:'If someone needs help'};
+const intro={news:'Read more than one. For any viral post about Nepal, look at a fact checker first.',help:'If someone is in danger now, call the police on 100. For BVS survivors, follow the BVS safeguarding steps first.'};
+const CR=['Cheat sheets: made with ChatGPT, words checked by us','Burn case drawings in Session 3: our own','Bombe machine: Ian Petticrew, CC BY-SA 2.0','Dartmouth Hall: Kenneth C. Zirkel, CC BY 4.0','ELIZA screen: public domain','Snow: John Sutton, CC BY-SA 2.0','Deep Blue: Anton Chiang, CC BY 2.0','Phone: Dennis Cortés, CC0','Go board: Dietmar Rabich, CC BY-SA 4.0','ChatGPT on a phone: Jernej Furman, CC BY 2.0','Keyboard: Suresh Kumar Shukla, CC BY-SA 3.0','Nepal Bhasa letters: Nemo.shrestha, CC BY-SA 4.0','Singha Durbar: public domain','Blue dragon: Sylke Rohrlach, CC BY-SA 2.0','Fly Geyser: Jeremy C. Munns, public domain','Air Canada plane: Chris Olszewski, CC BY-SA 4.0','Data centre: Carl Lender, CC BY 2.0','Spot the AI pictures 1 to 7: “Generative AI Workshop” by Joseph Quinn, Bella Foresto, Shruthi Mohanraja and Addison Hodge, with Body & Data','Dal bhat picture: made by us in Gemini','Pictures of news pages and apps belong to the companies named under each one'];
+let cur='sheets',ses=0;
+function list(a){return `<ul class="xrd">${a.map(li).join('')}</ul>`}
+function draw(){
+ $('#tabs').innerHTML=(ses?`<button class="on" data-k="ses">Session ${ses}</button>`:'')+K.map(([k,t])=>`<button data-k="${k}" class="${!ses&&cur===k?'on':''}" aria-pressed="${!ses&&cur===k}">${t}</button>`).join('');
+ const o=$('#out');
+ if(ses){const a=R.filter(r=>r[6].includes(ses)).sort((x,y)=>y[7].includes(ses)-x[7].includes(ses));o.innerHTML=`<h2>For Session ${ses}: ${E(S[ses][0])}</h2>${list(a)}<p><a class="xbtn" href="${ses===1?'index':'session'+ses}.html">Back to Session ${ses}</a></p>`;return}
+ if(cur==='sheets')o.innerHTML=`<h2>One page for each session</h2><div class="sheets">${[1,2,3,4,5,6].map(n=>`<figure><a href="img/sheet${n}.webp" target="_blank" rel="noopener"><img loading="lazy" src="img/sheet${n}.webp" width="1000" height="1500" alt="${E('Session '+n+' cheat sheet: '+S[n][0]+' '+S[n][1].join(' ')+' '+S[n][2])}"></a><figcaption><span>Session ${n}</span><a href="img/sheet${n}.webp" download="Session ${n} cheat sheet.webp">Save</a></figcaption></figure>`).join('')}</div>`;
+ else if(cur==='tools'){o.innerHTML='<h2>What do you want to do?</h2><div id="tools"></div>';toolsPanel('#tools')}
+ else if(cur==='credits')o.innerHTML=`<h2>Picture credits</h2><ul class="cr">${CR.map(c=>`<li>${E(c)}</li>`).join('')}</ul>`;
+ else o.innerHTML=`<h2>${N[cur]}</h2>${intro[cur]?`<p>${intro[cur]}</p>`:''}${list(R.filter(r=>r[0]===cur))}`}
+function hash(){const h=location.hash.slice(1),m=h.match(/^s([1-6])$/);ses=m?+m[1]:0;if(!m&&K.some(k=>k[0]===h))cur=h;draw()}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.k==='ses')return;ses=0;cur=b.dataset.k;try{history.replaceState(null,'','#'+cur)}catch(x){}draw()});
+addEventListener('hashchange',hash);hash();
+})();
+</script>
+</body>
+</html>

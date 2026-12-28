@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning AI together · Session 5</title>
+<meta name="claude:search" content="Session five of a workshop on using AI safely at a Nepali NGO: step-by-step guides with practice data: handwritten notes to reports, skills, budgets, Canva and Consensus connectors, social posts and scheduled messages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fffbf7;--ink:#2c1210;--mute:#5b4a4e;--acc:#cc3326;--coral:#ef473a;--plum:#5c0a26;--lav:#5e46b0;--soft:#f4ece8;--field:#ffffff;--edge:#9e8c90;--line:#e6dcdd;--tint:rgba(44,18,16,.06);--sun:#faf6c4;--ok:#3f7d2c;--no:#cc3326;--fs:18px;
+--page:radial-gradient(45% 50% at 30% 32%,rgba(175,158,215,.3),transparent 72%) fixed,radial-gradient(45% 50% at 72% 68%,rgba(253,201,180,.45),transparent 72%) fixed,radial-gradient(70% 70% at 50% 50%,rgba(253,230,136,.2),transparent 80%) fixed,#fffbf7}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--page);color:var(--ink);font:1rem/1.6 Mukta,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0 0 .4em}
+p{max-width:62ch}a{color:var(--acc)}
+button{font:inherit;color:var(--ink);cursor:pointer;min-height:48px;border-radius:999px;border:0;background:var(--tint);padding:8px 20px;font-weight:600}
+button:hover{background:rgba(44,18,16,.11)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:20}.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* frame */
+.app{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(16px,4vw,40px);border-bottom:1px solid var(--line);background:rgba(255,251,247,.85);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--coral);box-shadow:10px 0 0 var(--lav);margin-right:10px;flex:none}
+.tools{display:flex;gap:8px;align-items:center}
+.tools button{min-height:44px;padding:4px 14px;font-size:.95rem}
+.tools .pres{background:var(--plum);color:#fff}.tools .pres:hover{background:#470719}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:560px){.brand span.t{display:none}}
+
+/* steps */
+#main{position:relative;overflow:hidden;container-type:size}
+.step{position:absolute;inset:0;display:none;overflow-y:auto;padding:clamp(18px,4vh,48px) clamp(18px,5vw,64px)}
+.step.on{display:flex;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateX(18px)}}
+.step.back{animation-name:inb}@keyframes inb{from{opacity:0;transform:translateX(-18px)}}
+.in{margin:auto;width:100%;max-width:880px}
+.step h2{font-size:clamp(30px,5.4vw,52px);color:var(--plum)}
+.lead{font-size:1.15rem;color:var(--mute);margin:0 0 1rem}
+.small{font-size:.95rem;color:var(--mute)}
+.num{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 14px;border-radius:999px;background:var(--plum);color:#fff;font-weight:800;font-size:1rem;margin-bottom:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{font-size:1.05rem;margin:12px 0 0}
+
+/* slide steps: one big idea, full screen */
+#deck{position:fixed;inset:0;background:#2c1210;z-index:50;display:none;place-items:center}
+#deck.on{display:grid}
+.stage{width:min(100vw,177.78vh);aspect-ratio:16/9;position:relative;overflow:hidden;container-type:size}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3cqh;padding:6cqh 8cqw;background:#ffffff}
+.slide.on{display:flex;animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(1.5cqh)}}
+.dots{position:absolute;bottom:2.5cqh;left:0;right:0;display:flex;justify-content:center;gap:1cqh;z-index:3}
+.dots i{width:1.1cqh;height:1.1cqh;border-radius:50%;background:#9e8c90;opacity:.55}.dots i.on{opacity:1;background:var(--coral)}
+.dk{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:60;flex-wrap:wrap;justify-content:flex-end}
+.dk button{background:rgba(44,18,16,.78);color:#fffbf7;min-height:44px;font-size:15px}.dk button:hover{background:rgba(44,18,16,.95)}
+.dk #dback{background:var(--coral)}
+.navz{position:absolute;top:0;bottom:0;width:30%;background:transparent;border:0;border-radius:0;z-index:2;min-height:0}.navz:hover{background:transparent}
+.navz.l{left:0}.navz.r{right:0}
+
+.slide .tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqh 2cqw;width:88cqw;text-align:left}
+.slide .tl div{background:#fff;border-radius:2cqh;padding:1.6cqh 1.6cqw;font-size:3cqh;line-height:1.25;color:var(--mute);border-left:.8cqh solid var(--lav)}
+.slide .tl b{display:block;font-size:4.2cqh;color:var(--ink);line-height:1.1}
+.slide .tl.nepal div{border-left-color:var(--acc);font-size:3.4cqh}.slide .tl.nepal{width:84cqw;gap:2.4cqh 2cqw}
+.slide .tl div.hot{border-left-color:var(--coral)}.slide .tl div.hot b{color:var(--acc)}
+.slide .chips{display:flex;flex-wrap:wrap;gap:1.4cqh;justify-content:center;max-width:80cqw}
+.slide .chips span{background:#fff;border:.3cqh solid var(--line);border-radius:999px;padding:1.2cqh 2.4cqw;font-size:3.6cqh;font-weight:600;color:var(--ink)}
+.slide .cols{display:grid;gap:2cqw;width:86cqw}
+.slide .cols.c2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:70cqw}.slide .cols.c2 p{font-size:4.4cqh;font-weight:800;color:var(--ink);margin:.6cqh 0}.slide .cols.c2 h3{font-size:6cqh}
+.slide .cols.c1{grid-template-columns:1fr;width:38cqw;gap:1.6cqh}.slide .cols.c1 div{padding:1.8cqh 2cqw}.slide .cols.c1 h3{font-size:4.4cqh;margin:0}.slide .cols.c1 p{font-size:3.2cqh}
+.slide .cols.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.slide .cols.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.slide .cols div{background:#fff;border-radius:2.6cqh;padding:3cqh 2cqw;text-align:left;border:.3cqh solid var(--line)}
+.slide .cols h3{font-size:5cqh;margin:0 0 1cqh;color:var(--plum);line-height:1.05}
+.slide .cols p{font-size:3.3cqh;max-width:none;margin:0}
+.slide .cols .st{margin-top:1.6cqh;font-weight:800;color:var(--ink)}
+.slide .cols div.now{border-color:var(--coral);box-shadow:0 0 0 .5cqh rgba(239,71,58,.25)}.slide .cols div.now .st{color:var(--acc)}
+.slide .flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1.2cqh 1.2cqw;max-width:90cqw}
+.slide .flow span{background:#fff;border:.3cqh solid var(--line);border-radius:2cqh;padding:1.6cqh 1.6cqw;font-size:3.4cqh;font-weight:800;color:var(--ink);line-height:1.2}
+.slide .flow span.you{background:var(--plum);color:#fff;border-color:var(--plum)}
+.slide .flow.ag span{font-size:3cqh;padding:1.4cqh 1.2cqw}.slide .flow.ag{flex-wrap:nowrap;gap:.8cqw}
+.slide .flow i{font-style:normal;font-size:4.4cqh;color:var(--acc);font-weight:800}
+.slide .flow.big{flex-wrap:nowrap}.slide .flow.big span{display:grid;gap:.6cqh;max-width:26cqw;font-size:4cqh;padding:2.4cqh 2cqw}
+.slide .flow small{font-size:2.8cqh;font-weight:600;color:var(--mute)}.slide .flow span.you small{color:#fdc9b4}
+
+.slide .pic{display:block;width:auto;max-width:60cqw;object-fit:contain}
+.slide .side{display:flex;align-items:center;gap:5cqw;max-width:88cqw}
+.slide .side h2{max-width:52cqw}
+.slide .shots{display:flex;align-items:center;gap:4cqw}
+.slide .shots img{width:auto;border-radius:1.6cqh;box-shadow:0 1cqh 4cqh rgba(44,18,16,.15)}
+.slide .loop4{display:flex;align-items:center;gap:1.4cqw}
+.slide .loop4 .box{border:.35cqh solid var(--ink);border-radius:2.4cqh;padding:2cqh 1.4cqw;display:grid;justify-items:center;gap:1.4cqh;width:19cqw;height:34cqh;align-content:center}
+.slide .loop4 .box>img{height:20cqh;max-width:17cqw;object-fit:contain}
+.slide .loop4 .senses{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqh;justify-items:center;align-items:center}
+.slide .loop4 .senses img{height:8.5cqh;max-width:5.5cqw;object-fit:contain}
+.slide .loop4 b,.slide .loop6 b{font-size:4cqh;font-weight:800;color:var(--ink)}
+.slide .loop4 i,.slide .loop6 i{font-style:normal;font-size:5cqh;font-weight:800;color:var(--acc)}
+.slide .loop6{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:4cqh 2cqw;align-items:center;justify-items:center;width:78cqw}
+.slide .loop6>div{display:grid;justify-items:center;gap:1cqh}
+.slide .loop6 img{height:20cqh;width:auto}
+.slide .loop6>div:nth-of-type(4){grid-column:1}
+.slide .flow span.pics{display:grid;justify-items:center;background:#fff}
+.slide .flow span.pics img{width:auto}
+
+.slide .rv{visibility:hidden;opacity:0}
+.slide .rv.shown{visibility:visible;opacity:1;transition:opacity .35s ease}
+.slide .ans{font-size:max(17px,min(4.6cqh,4.4cqw));font-weight:800;color:var(--acc)}
+.slide .stack{position:relative;height:48cqh;aspect-ratio:260/320}
+.slide .stack svg{position:absolute;inset:0;height:100%;width:100%;max-width:none}
+/* talk cards in the activity flow */
+.talk{background:var(--plum);color:#fff;border-radius:26px;padding:clamp(24px,6vh,56px) clamp(22px,5vw,56px);background-image:radial-gradient(60% 70% at 85% 15%,rgba(239,71,58,.4),transparent 70%),radial-gradient(50% 60% at 10% 90%,rgba(94,70,176,.5),transparent 70%)}
+.talk .tag{font-weight:600;color:#fdc9b4;font-size:1.05rem}
+.talk h2{color:#fffbf7;margin:.15em 0 .3em}.talk h2.big{font-size:clamp(46px,9vw,96px)}
+.talk .pk{color:#fdc9b4}
+.talk p{color:#f4ece8;font-size:1.15rem;margin:0}
+.talk .open{margin-top:22px;background:var(--coral);color:#fff;font-size:1.15rem;min-height:56px;padding:8px 28px}.talk .open:hover{background:var(--acc)}
+.talk .look{font-size:.95rem;margin-top:14px;color:#fdc9b4}
+.slide h2{font-size:max(28px,min(11cqh,8.6cqw));line-height:1.04;letter-spacing:-.02em;margin:0;max-width:88cqw;color:var(--ink)}
+.slide h2.xl{font-size:min(17cqh,13cqw)}
+.slide h2.md{font-size:max(24px,min(8cqh,7cqw))}
+.slide p{font-size:max(17px,min(4.6cqh,4.4cqw));line-height:1.3;color:var(--mute);margin:0;max-width:72cqw}
+.slide .pk{color:var(--acc)}
+.slide svg{height:min(44cqh,60cqw);width:auto;max-width:84cqw}
+.slide .tag{font-size:max(15px,min(3.4cqh,4cqw));font-weight:600;color:var(--plum)}
+.slide ul{list-style:none;margin:0;padding:0;font-size:min(6.6cqh,6.4cqw);font-weight:800;line-height:1.3;color:var(--ink)}
+
+/* check-in */
+.ci{display:grid;gap:18px;margin-top:6px}
+.ci .qn{font-size:clamp(20px,3.2vw,26px);font-weight:800;margin:0 0 8px;line-height:1.2}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.five button{padding:0;font-size:1.15rem}
+.five button.pick{background:var(--lav);color:#fff}
+.ends{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute);margin-top:4px}
+
+/* beat the machine */
+.sent{font-size:clamp(26px,5vw,44px);font-weight:800;line-height:1.15;margin:10px 0 16px}
+.sent span{color:var(--acc);border-bottom:4px solid var(--coral)}
+input[type=text]{font:inherit;font-size:1.1rem;padding:12px 18px;border-radius:999px;border:1.5px solid var(--edge);background:var(--field);color:var(--ink);flex:1 1 200px}
+.go{background:var(--coral);color:#fff}.go:hover{background:var(--acc)}
+.bars{margin-top:18px;display:grid;gap:8px}
+.bars div{display:grid;grid-template-columns:80px minmax(0,1fr) 48px;gap:12px;align-items:center;font-weight:600}
+.bars i{height:26px;border-radius:999px;background:var(--coral);transform-origin:left;animation:grow .6s ease-out both}
+.bars .you i{background:var(--lav)}
+@keyframes grow{from{transform:scaleX(0)}}
+.bm{display:grid;gap:8px 40px;grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:860px){.bm{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.bm .bars{margin-top:0}}
+
+/* AI or not */
+.flash{background:var(--field);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vh,36px) clamp(20px,4vw,36px);box-shadow:0 14px 40px rgba(44,18,16,.08)}
+.flash .ct{font-size:.95rem;color:var(--mute);margin:0 0 10px}
+.flash .item{font-size:clamp(24px,4.4vw,36px);font-weight:800;line-height:1.2;margin:0 0 20px}
+.flash .row button{flex:1 1 140px;font-size:1.1rem;min-height:56px}
+.flash button.pick{background:var(--plum);color:#fff}
+.flash .why{font-size:1.05rem;margin:16px 0 0;min-height:1.6em}
+.flash.right{border-color:var(--ok);box-shadow:0 0 0 3px rgba(63,125,44,.25)}.flash.wrong{border-color:var(--no);box-shadow:0 0 0 3px rgba(204,51,38,.2)}
+.nextcard{margin-top:14px;background:var(--lav);color:#fff}.nextcard:hover{background:#4b3790}
+
+/* would you print */
+.demo{background:var(--sun);border-radius:22px;padding:18px 22px}
+.demo p{margin:.2em 0}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:12px}
+.scale button{padding:0}
+.scale button.pick{background:var(--coral);color:#fff}
+@media(max-width:480px){.scale{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* quiz */
+.q p.qq{font-size:clamp(24px,4.2vw,34px);font-weight:800;line-height:1.2;margin:6px 0 18px}
+.q .opts{display:grid;gap:10px}
+.q .opts button{text-align:start;border-radius:18px;padding:14px 18px;background:var(--field);border:1.5px solid var(--line);font-size:1.1rem}
+.q .opts button.pick{background:var(--plum);color:#fff;border-color:var(--plum)}
+.fb{font-size:1.05rem;margin-top:14px}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+
+/* recap */
+.truths{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.truths div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;background:var(--field);border:1px solid var(--line);border-radius:18px;padding:16px}
+.truths b{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--lav);color:#fff;font-size:1.3rem}
+.truths h3{font-size:1.2rem;margin:4px 0 2px}.truths p{margin:0;color:var(--mute);font-size:1rem}
+
+/* footer */
+.foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px clamp(16px,4vw,40px) max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(255,251,247,.9);backdrop-filter:blur(8px)}
+.foot button{min-width:110px}
+.foot #nx{background:var(--coral);color:#fff}.foot #nx:hover{background:var(--acc)}
+.foot button:disabled{opacity:.35;cursor:default}
+.prog{display:grid;gap:6px;justify-items:center;text-align:center}
+.prog .track{width:100%;max-width:420px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog .track i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--lav));border-radius:99px;transition:width .3s}
+.prog span{font-size:.9rem;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:480px){.foot button{min-width:0;padding:8px 16px}}
+
+/* small screens */
+@media (max-width:600px){
+ .bar{padding:8px 14px}.tools button{min-height:40px;padding:2px 12px}
+ .step{padding:14px 16px}
+ .step h2{font-size:27px;margin-bottom:.25em}
+ .lead{font-size:1rem;margin-bottom:.6rem;line-height:1.4}
+ .num{height:30px;min-width:30px;font-size:.85rem;margin-bottom:8px;padding:0 10px}
+ .ci{gap:12px}.ci .qn{font-size:19px}
+ .sent{font-size:23px;margin:4px 0 10px}
+ input[type=text]{padding:10px 14px;font-size:1rem}
+ .bars{gap:5px;margin-top:12px}.bars div{grid-template-columns:56px minmax(0,1fr) 40px;font-size:.95rem}.bars i{height:18px}
+ .msg{font-size:.95rem;line-height:1.4;margin-top:8px}
+ .flash{padding:16px}.flash .item{font-size:22px;margin-bottom:12px}.flash .row button{min-height:48px}.flash .why{font-size:.95rem;margin-top:10px;line-height:1.4}.nextcard{margin-top:10px}
+ .demo{padding:12px 14px;font-size:.95rem;line-height:1.4}
+ .scale{gap:5px;margin-top:8px}.scale button{min-height:44px}
+ .truths{gap:8px}.truths div{padding:10px 12px;grid-template-columns:36px minmax(0,1fr);gap:10px;border-radius:14px}.truths b{width:36px;height:36px;font-size:1rem;border-radius:10px}.truths h3{font-size:1.02rem;margin:2px 0 0}.truths p{font-size:.9rem;line-height:1.35}
+ .q p.qq{font-size:22px;margin-bottom:12px}.q .opts button{padding:10px 14px;font-size:1rem;min-height:48px}
+ .foot{padding:8px 12px max(8px,env(safe-area-inset-bottom));gap:10px}
+}
+@media (max-width:600px) and (max-height:700px){
+ .lead{display:none}.truths p{display:none}
+ label[for=g1]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .bars i{height:15px}.bars{gap:3px}.msg .small{display:none}
+}
+@media (max-height:640px){#rl{display:none}}
+.sess{font-size:.9rem;font-weight:600;color:var(--plum);text-decoration:none;padding:6px 10px;border-radius:999px;background:var(--tint)}@media(max-width:560px){.sess{display:none}}
+.talk a.open{display:inline-block;text-decoration:none;line-height:40px}
+
+.flash .item .pp{display:block;background:var(--soft);border-radius:14px;padding:10px 14px;margin:0 0 8px;font-size:clamp(16px,2.5vw,21px);font-weight:600;line-height:1.35}
+.flash .row.ch button{flex:1 1 44%}
+.builder textarea{width:100%;font:inherit;font-size:1.05rem;padding:10px 14px;border-radius:14px;border:1.5px solid var(--edge);background:var(--field);color:var(--ink);resize:vertical;margin:4px 0 10px}
+.builder .item{display:block;font-size:clamp(20px,3.4vw,27px);margin-bottom:2px}
+.builder .hint,.lab .hint{margin:0 0 8px;color:var(--mute);font-size:.95rem}
+.builder .row,.lab .row{flex-wrap:nowrap}.builder .row button,.lab .row button{flex:1 1 auto;padding:8px 12px}
+.builder button:disabled,.lab button:disabled{opacity:.35}
+.builder .task{font-size:1.1rem;font-weight:600;background:var(--sun);border-radius:14px;padding:12px 16px;margin:0 0 10px}
+.builder .fl{display:block;font-weight:800;color:var(--plum);margin-top:2px}
+.outp{white-space:pre-wrap;font:inherit;font-size:.98rem;line-height:1.45;background:var(--soft);border-radius:14px;padding:12px 16px;margin:0 0 10px;max-height:min(26vh,200px);overflow:auto}
+.lab .labtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.lab .labtop .ct{margin:0}.lab .mini{min-height:36px;padding:2px 14px;font-size:.9rem}
+.lab .item{font-size:clamp(21px,3.4vw,28px);margin:0 0 4px}
+.lab .steps{margin:0 0 10px;padding-left:1.3em;line-height:1.45}.lab .steps li{margin:2px 0}
+.lab button.pick{background:var(--ok);color:#fff}
+.slide .box{background:#f4ece8;border-left:1cqh solid var(--acc);border-radius:1.6cqh;padding:2.4cqh 2.6cqw;font-size:3.6cqh;line-height:1.4;text-align:left;max-width:74cqw;color:var(--ink);font-weight:600}
+.slide .box.big{font-size:6cqh;font-weight:800}
+.slide .box.np{font-size:3.6cqh;line-height:1.55}
+.slide .box b.k{color:var(--acc)}
+.slide p.src{font-size:max(14px,2.6cqh);color:var(--mute)}
+.slide p.warn{font-size:max(16px,3.6cqh);font-weight:800;color:var(--acc)}
+.slide p.legend{font-size:max(14px,2.8cqh)}
+.slide .qs{display:flex;flex-wrap:wrap;gap:1.4cqh;justify-content:center;max-width:84cqw}
+.slide .qs span{background:#fff;border:.35cqh solid var(--acc);border-radius:999px;padding:1.2cqh 2.2cqw;font-size:3.6cqh;font-weight:800;color:var(--acc)}
+.slide .vs{display:grid;grid-template-columns:1fr 1.6fr;gap:2.4cqw;width:86cqw;text-align:left}
+.slide .vs>div{border-radius:2.4cqh;padding:3cqh 2.4cqw;border:.35cqh solid var(--line);background:#fff}
+.slide .vs b{display:block;font-size:4cqh;margin-bottom:1cqh;color:var(--plum)}
+.slide .vs p{font-size:3.4cqh;max-width:none;color:var(--ink);line-height:1.45}
+.slide .vs .weak p{color:var(--mute)}
+.slide .vs .strong{border-color:var(--acc)}
+.slide .recipe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqh 2cqw;width:82cqw}
+.slide .recipe div{background:#fff;border:.35cqh solid var(--line);border-radius:2.4cqh;padding:2.6cqh 2cqw;display:grid;gap:.6cqh;text-align:left}
+.slide .recipe b{font-size:4.6cqh;color:var(--acc);line-height:1.05}
+.slide .recipe span{font-size:3cqh;color:var(--mute)}
+.slide .ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4cqw;width:86cqw;align-items:end}
+.slide .ladder div{background:#fff;border:.35cqh solid var(--line);border-radius:2.4cqh;padding:2.4cqh 1.4cqw;display:grid;gap:.6cqh;text-align:left}
+.slide .ladder div:nth-child(1){min-height:24cqh}.slide .ladder div:nth-child(2){min-height:30cqh}.slide .ladder div:nth-child(3){min-height:36cqh;border-color:var(--acc)}.slide .ladder div:nth-child(4){min-height:42cqh;border-color:var(--acc)}.slide .ladder div:nth-child(5){min-height:48cqh;border-style:dashed}
+.slide .ladder b{font-size:6cqh;color:var(--acc);line-height:1}.slide .ladder span{font-size:4.2cqh;font-weight:800;color:var(--ink)}.slide .ladder small{font-size:2.8cqh;color:var(--mute)}
+.slide .gkn p{font-size:3.2cqh;color:var(--ink);margin:.5cqh 0}
+.slide ul.habits{font-size:6cqh;text-align:left}
+@media (max-width:600px){.flash .row.ch button{min-height:44px;font-size:.95rem;padding:4px 8px}.builder textarea{font-size:1rem;padding:8px 10px;margin:2px 0 6px}.builder .item,.lab .item{font-size:19px}.outp{font-size:.9rem;padding:10px 12px}.lab .steps{font-size:.92rem;line-height:1.35}.builder .task{font-size:1rem;padding:10px 12px}}
+@media (max-width:600px) and (max-height:700px){.talk{padding:20px 18px}.talk p{font-size:1rem}.talk .open{margin-top:14px}.flash .why{min-height:0}.flash .item{font-size:20px}.builder textarea{height:64px}.builder .hint{display:none}.outp{max-height:150px}}
+@media (min-width:601px) and (max-height:860px){.step{padding-top:2.5vh;padding-bottom:2vh}.step h2{font-size:clamp(28px,4.6vw,44px)}.lead{margin-bottom:.6rem}.flash{padding:16px 26px}.flash .item{font-size:clamp(21px,3.4vw,30px);margin-bottom:10px}.outp{max-height:140px}.num{margin-bottom:8px}}
+.step.compact .lead,.step.compact .num{display:none}.step.compact h2{font-size:clamp(22px,3.4vw,32px);margin-bottom:.25em}
+.lab .outp{max-height:110px}.builder textarea.sm{height:62px;min-height:0}
+.lab .hint{font-size:.92rem;line-height:1.35}
+@media (max-width:600px){.lab .outp{max-height:84px;font-size:.85rem}.lab .steps li{margin:1px 0}.builder textarea.sm{height:54px}.step.compact h2{font-size:21px}.lab .item{font-size:18px}}
+@media (max-width:600px) and (max-height:700px){.lab .hint{display:none}.lab .outp{max-height:66px}.lab .steps{font-size:.86rem}}
+.slide .vs.eq{grid-template-columns:1fr 1fr}.slide .vs.eq p{margin:.6cqh 0}
+.slide .side svg{width:auto;max-width:48cqw}
+
+/* session 3 */
+.slide .case{display:grid;grid-template-columns:22cqw minmax(0,1fr);gap:4cqw;align-items:center;width:86cqw;text-align:left}
+.slide .case .yr{display:grid;justify-items:center;gap:1cqh;background:var(--soft);border-radius:3cqh;padding:4cqh 1cqw}
+.slide .case .yr svg{height:22cqh;width:auto;max-width:18cqw}
+.slide .case .yr b{font-size:5cqh;color:var(--ink);line-height:1}
+.slide .case .yr span{font-size:3cqh;font-weight:800;color:#fff;background:var(--acc);border-radius:999px;padding:.4cqh 2cqw}
+.slide .case .body{display:grid;gap:2.2cqh}
+.slide .case h2.md{text-align:left;max-width:none}
+.slide .case p{max-width:none}
+.slide .lesson{background:var(--sun);border-left:1cqh solid var(--acc);border-radius:1.6cqh;padding:1.8cqh 2cqw;font-size:max(16px,3.8cqh);font-weight:800;color:var(--ink);line-height:1.3}
+.slide .recipe.r4{grid-template-columns:repeat(4,minmax(0,1fr));width:88cqw}
+.slide .lights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.4cqw;width:86cqw}
+.slide .lights>div{background:#fff;border:.35cqh solid var(--line);border-radius:2.6cqh;padding:3cqh 2cqw;display:grid;gap:1.2cqh;justify-items:start;text-align:left}
+.slide .lights i{width:9cqh;height:9cqh;border-radius:50%}
+.slide .lights .g i{background:#3f7d2c}.slide .lights .a i{background:#e8a317}.slide .lights .r i{background:#cc3326}
+.slide .lights .r{border-color:var(--acc);box-shadow:0 0 0 .5cqh rgba(239,71,58,.25)}
+.slide .lights h3{font-size:5.4cqh;margin:0;color:var(--ink)}
+.slide .lights p{font-size:3.3cqh;max-width:none}
+.slide .lights b{font-size:3.8cqh;color:var(--plum)}
+.slide .chips.big span{font-size:4.2cqh;padding:1.6cqh 2.8cqw}
+.slide .grid2{display:grid;grid-template-columns:20cqw 1fr 1fr;gap:1.4cqh 1.4cqw;width:84cqw;text-align:left}
+.slide .grid2>div{border-radius:2cqh;padding:2cqh 1.6cqw;font-size:3.6cqh;font-weight:800;color:var(--ink)}
+.slide .grid2 .ax{font-size:3cqh;color:var(--mute);font-weight:600;align-self:end}
+.slide .grid2 .hd,.slide .grid2 .rl{font-size:3.4cqh;color:var(--plum)}
+.slide .grid2 .c small{display:block;font-size:2.8cqh;font-weight:600;color:var(--mute);margin-top:.6cqh}
+.slide .grid2 .ok{background:#e4f0de}.slide .grid2 .mid{background:#fbefd2}.slide .grid2 .no{background:#fde2dd;color:var(--acc)}
+.flash .note{font-size:clamp(19px,3vw,26px);line-height:1.7;margin:0 0 12px}
+.flash .tok{display:inline;min-height:0;padding:1px 3px;margin:0;border:0;border-radius:6px;background:none;font:inherit;color:var(--ink);cursor:pointer;line-height:inherit}
+.flash .tok:hover{background:var(--soft)}
+.flash .tok.hit{background:var(--coral);color:#fff;font-weight:600}
+.flash .tok.miss{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media (max-width:600px){.flash .note{font-size:17px;line-height:1.55}}@media (max-width:600px) and (max-height:700px){.flash .note{font-size:16px;line-height:1.45}}
+#set .row.ch{flex-wrap:wrap}#set .row.ch button{flex:1 1 44%}
+.slide[data-p=e] .box.np{font-size:5cqh}
+.slide .where{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;width:88cqw;text-align:left;align-items:start}
+.slide .where>div{display:grid;gap:1.4cqh;justify-items:start}
+.slide .where h3{font-size:4.2cqh;margin:0;color:var(--plum);line-height:1}
+.slide .where img{max-width:100%;max-height:33cqh;width:auto;height:auto;border-radius:1.6cqh;border:.3cqh solid var(--line)}
+.slide .where ol{margin:0;padding-left:1.3em;font-size:3.5cqh;line-height:1.35;color:var(--ink);font-weight:600}
+.slide .cl{width:88cqw;box-sizing:border-box;background:var(--soft);border-radius:1.6cqh;padding:1.6cqh 2cqw;font-size:3.4cqh;line-height:1.3;text-align:left;color:var(--ink)}
+.slide .cl b{color:var(--plum);margin-right:1cqw}
+.slide .ctrl{display:flex;flex-wrap:wrap;justify-content:center;gap:2.4cqh 2cqw;width:86cqw}
+.slide .ctrl div{width:19cqw;box-sizing:border-box;border:.35cqh solid var(--line);border-radius:2.4cqh;padding:3cqh 1cqw;font-size:4cqh;font-weight:800;color:var(--ink);line-height:1.15}
+.slide .ctrl b{display:block;font-size:6cqh;color:var(--acc);line-height:1;margin-bottom:1cqh}
+.slide .lines{display:grid;gap:1.6cqh;width:84cqw;text-align:left}
+.slide .lines div{display:grid;grid-template-columns:25cqw 1fr;gap:2cqw;align-items:center;border:.35cqh solid var(--line);border-radius:2cqh;padding:1.8cqh 2cqw}
+.slide .lines b{font-size:3.6cqh;color:var(--plum);line-height:1.2}.slide .lines span{font-size:3.8cqh;font-weight:600;color:var(--ink);line-height:1.3}
+.slide .flow.big span.many{max-width:34cqw}
+.seven{display:flex;gap:6px;margin:0 0 10px}
+.seven button{flex:1 1 0;min-width:0;min-height:44px;padding:0;border-radius:12px;font-weight:800;border:2px solid transparent}
+.seven button.on{background:var(--ok);color:#fff}.seven button.cur{border-color:var(--plum)}
+.allon{font-weight:800;color:var(--ok);margin:0 0 10px;line-height:1.35}
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(44,18,16,.92);display:grid;place-content:center;justify-items:center;gap:16px;padding:16px}
+.zoom img{max-width:min(94vw,1000px);max-height:76vh;border-radius:12px}
+.zoom button{background:var(--coral);color:#fff}
+.chk{list-style:none;margin:0;padding:0;line-height:1.5}.chk li::before{content:"✓ ";font-weight:800;color:var(--ok)}.chk li.n::before{content:"• ";color:var(--acc)}
+.slide .case{grid-template-columns:36cqw minmax(0,1fr);gap:3.4cqw;width:90cqw}
+.slide .case .body{gap:1.8cqh}
+.slide .pics{display:grid;gap:1.6cqh;justify-items:center}
+.slide .pics img{max-width:100%;max-height:52cqh;width:auto;height:auto;border-radius:1.4cqh;border:.35cqh solid var(--line);box-shadow:0 1cqh 3cqh rgba(44,18,16,.12)}
+.slide .pics img:first-child:nth-last-child(3),.slide .pics img:nth-child(2):nth-last-child(2){max-height:38cqh}
+.slide .pics small{font-size:max(12px,2.1cqh);color:var(--mute);line-height:1.25;text-align:center}
+.slide p.term{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6cqh 1.2cqw;font-size:3.2cqh;line-height:1.3;max-width:none}
+.slide .term b{background:var(--acc);color:#fff;border-radius:999px;padding:.4cqh 1.6cqw;font-size:3.6cqh}
+.slide .term span{color:var(--plum);font-weight:800}.slide .term i{font-style:normal;flex-basis:100%}
+.slide .case h2.md{font-size:max(22px,min(6.8cqh,6cqw))}
+.slide .case .body>p:not(.term):not(.src){font-size:max(16px,3.9cqh)}
+.slide b.when{color:var(--acc)}
+.slide .cost{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;width:84cqw;text-align:left}
+.slide .cost img{display:block;width:100%;height:32cqh;object-fit:cover;object-position:left center;border-radius:1.6cqh;border:.35cqh solid var(--line);margin-bottom:1.4cqh}
+.slide .cost img[src*=time]{object-fit:contain;background:#fffcf8}
+.slide .cost h3{font-size:4.6cqh;margin:0 0 .6cqh;color:var(--plum);line-height:1.1}.slide .cost p{font-size:3.6cqh;max-width:none}
+.slide .gloss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2cqh 1.6cqw;width:90cqw;text-align:left}
+.slide .gloss div{border:.35cqh solid var(--line);border-radius:2.2cqh;padding:2.2cqh 1.5cqw;display:grid;gap:.8cqh;align-content:start}
+.slide .gloss .k{border-color:var(--acc)}
+.slide .gloss b{font-size:4cqh;color:var(--ink);line-height:1.1}.slide .gloss i{font-style:normal;font-size:3cqh;font-weight:800;color:var(--acc);line-height:1.35}.slide .gloss span{font-size:3cqh;color:var(--mute);line-height:1.3}
+.slide .cols.amb h3{font-size:4.6cqh}.slide .cols.amb p{font-size:3.2cqh}.slide .cols.amb p.w{margin-top:1.4cqh;color:var(--acc);font-weight:800}
+.slide .ask3{display:grid;gap:2cqh;width:86cqw;text-align:left}
+.slide .ask3 div{display:grid;grid-template-columns:5cqw 1fr 30cqw;gap:2cqw;align-items:center;border:.35cqh solid var(--line);border-radius:2.2cqh;padding:2cqh 2cqw}
+.slide .ask3 b{font-size:6cqh;color:var(--plum);line-height:1}.slide .ask3 span{font-size:4.2cqh;font-weight:800;color:var(--ink);line-height:1.2}
+.slide .ask3 em{font-style:normal;font-weight:800;font-size:3.4cqh;border-radius:1.6cqh;padding:1.2cqh 1.4cqw;line-height:1.2}.slide .ask3 .r{background:#fde2dd;color:var(--acc)}.slide .ask3 .a{background:#fbefd2;color:#6b4700}
+.slide .five5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4cqw;width:90cqw;text-align:left}
+.slide .five5 div{border:.35cqh solid var(--line);border-radius:2.4cqh;padding:3cqh 1.4cqw}
+.slide .five5 b{font-size:7cqh;color:#a86a00;line-height:1}.slide .five5 h3{font-size:4.4cqh;margin:1cqh 0;line-height:1.05;color:var(--ink)}.slide .five5 p{font-size:3.2cqh;max-width:none}
+.slide table.cln{border-collapse:collapse;width:82cqw;text-align:left;font-size:3.7cqh;line-height:1.25;color:var(--ink)}
+.slide .cln th{font-size:3.2cqh;color:var(--plum);padding:.8cqh 1.6cqw}.slide .cln td{border-top:.3cqh solid var(--line);padding:1.3cqh 1.6cqw}.slide .cln td:last-child{font-weight:800}.slide .cln .del td{color:var(--acc)}
+.slide .cln.xl{width:70cqw;font-size:3.4cqh}.slide .cln.xl td,.slide .cln.xl th{border:.3cqh solid var(--line);text-align:center;font-weight:600;padding:1cqh 1cqw}.slide .cln.xl .hot{background:var(--sun);color:var(--acc);font-weight:800}
+.flash .safe{background:#e4f0de;color:#23520f;font-weight:600;border-radius:6px;padding:1px 5px}.flash .gone{color:var(--no,#cc3326);text-decoration:line-through;font-size:.85em}
+#amber .row.ch{flex-wrap:wrap}#amber .row.ch button{flex:1 1 44%}#amber .outp{max-height:min(34vh,240px)}#amber .hint.show{display:block}
+.slide img.hero{height:24cqh;width:auto}
+.slide .pics.ill img{max-height:44cqh;max-width:28cqw;border:0;box-shadow:none;border-radius:0}
+.slide .try{font-size:max(16px,3.7cqh);color:var(--ink)}
+.slide .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.8cqh 1.4cqw;width:92cqw;text-align:left}
+.slide .kinds div{border:.35cqh solid var(--line);border-radius:2.2cqh;padding:1.8cqh 1.3cqw;display:grid;grid-template-columns:1fr auto;gap:.5cqh .8cqw;align-content:start}
+.slide .kinds img{grid-column:2;grid-row:1/3;height:9.5cqh;width:auto;max-width:6cqw;object-fit:contain}
+.slide .kinds b{font-size:3.9cqh;color:var(--ink);line-height:1.1}.slide .kinds i{font-style:normal;font-size:2.8cqh;font-weight:800;color:var(--acc);line-height:1.35}
+.slide .kinds span,.slide .kinds em{grid-column:1/3;font-size:3cqh;line-height:1.3;font-style:normal;color:var(--mute)}.slide .kinds em{color:var(--plum);font-weight:800}
+.slide .cols.care{grid-template-columns:1fr 1fr;width:80cqw}.slide .care img{height:15cqh;width:auto;display:block;margin-bottom:1cqh}.slide .care p{font-size:3.6cqh!important;font-weight:600;color:var(--mute);max-width:none}.slide .care p.w{margin-top:1.2cqh;color:var(--acc);font-weight:800}
+.slide .six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqh 1.8cqw;width:86cqw;text-align:left}
+.slide .six div{border:.35cqh solid var(--line);border-radius:2.4cqh;padding:2.6cqh 1.8cqw;display:grid;gap:.8cqh;align-content:start}.slide .six .k{border-color:var(--acc);box-shadow:0 0 0 .4cqh rgba(239,71,58,.18)}
+.slide .six b{font-size:4.8cqh;color:var(--plum);line-height:1.1}.slide .six span{font-size:3.5cqh;color:var(--mute);line-height:1.3}
+.slide .cln.qg td:nth-child(2){font-weight:800;color:var(--plum)}.slide .cln.qg .del td{color:var(--acc)}
+#pick .row.ch,#three .row.ch{flex-wrap:wrap}#pick .row.ch button{flex:1 1 30%}#three .row.ch button{flex:1 1 40%}#three .outq{font-size:16px;line-height:1.35;margin:8px 0;user-select:all}
+.ticks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ticks button{text-align:left;line-height:1.25;min-height:48px;font-size:.9em}.ticks button.on{background:var(--ok);color:#fff}
+.flash .task{line-height:1.45}
+@media (max-width:600px){.ticks{grid-template-columns:1fr;gap:6px}.ticks button{min-height:44px;padding:6px 12px}#three .item{margin:6px 0 4px}#three .steps{margin:4px 0 8px}#three .task{font-size:17px;margin:4px 0 8px}#three .ticks button{min-height:42px}#three .row.ch{gap:6px}}
+.remind{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--sun);border-radius:12px;padding:8px 14px;margin:14px 0 0;font-size:1rem;line-height:1.35;max-width:none}.remind b{color:var(--acc)}.imgd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;margin-bottom:10px}.imgd img{display:block;height:min(36vh,400px);width:auto;border-radius:10px}.imgd .outp{white-space:pre-wrap}@media (max-width:700px){.imgd{grid-template-columns:1fr;gap:8px}.imgd img{height:24vh;margin:0 auto}.remind{font-size:.86rem;padding:6px 10px;margin-top:8px;gap:2px 10px}}
+.slide .gslide{display:grid;grid-template-columns:52cqw 1fr;gap:3.5cqw;align-items:center;width:90cqw;text-align:left}.slide .gslide img{max-width:100%;max-height:66cqh;border:.35cqh solid var(--line);border-radius:2cqh}.slide .gslide ol{margin:0;padding-left:1.2em;display:grid;gap:2.4cqh;font-size:max(17px,4.4cqh);line-height:1.25;color:var(--ink);font-weight:600}.slide .gslide ol b{color:var(--acc)}
+.lib .labtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.lib .labtop .ct{margin:0}
+.slide .gloss.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slide .flow.ag.s5 span{display:grid;gap:.6cqh;font-size:4cqh;padding:2.4cqh 1.3cqw}.slide .flow.ag.s5 small{font-size:2.7cqh}
+.slide .cln.qg td{padding-top:1.1cqh;padding-bottom:1.1cqh}
+.labx .pips{display:flex;gap:4px;margin:8px 0 12px}.labx .pips i{flex:1;height:5px;border-radius:9px;background:var(--line)}.labx .pips i.on{background:var(--coral)}
+.labx .outp{max-height:min(34vh,320px);user-select:text}
+.labx .steps{font-size:1.12rem;line-height:1.45}
+.labx .item{margin-bottom:10px}
+.labx .nav2{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;flex-wrap:nowrap}
+.labx .nav2 .go{background:var(--plum);color:#fff}
+.facts{margin:0;display:grid;gap:8px}.facts div{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:baseline}.facts dt{color:var(--mute);font-size:.95rem}.facts dd{margin:0;font-weight:600}
+.lt{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}.lt.green{background:var(--ok)}.lt.amber{background:#e0a100}.lt.red{background:var(--acc)}
+.hint2{color:var(--mute);font-size:1rem;margin:0 0 8px}.trap{background:var(--sun);border-radius:14px;padding:12px 16px;margin:0 0 10px;max-width:none;line-height:1.45}
+.tbl{overflow:auto;max-height:min(38vh,340px);margin:0 0 10px;border:1px solid var(--line);border-radius:12px}.tbl table{border-collapse:collapse;width:100%;font-size:.95rem}.tbl th,.tbl td{padding:5px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.tbl th{background:var(--soft);position:sticky;top:0}
+.shot{padding:0;background:none;border-radius:12px;min-height:0;display:block;margin:0 0 6px}.shot img{height:min(24vh,200px);width:auto;max-width:100%;border-radius:12px;display:block}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}.teams button,.lablist button{border-radius:16px;text-align:left;padding:12px 18px}.teams b,.teams span{display:block;line-height:1.25}.teams span,.lablist span{font-size:.9rem;color:var(--mute);font-weight:400}
+.altt{display:grid;gap:7px;margin:0 0 10px}.altt div{display:grid;grid-template-columns:170px 1fr 1.35fr;gap:14px;background:var(--soft);border-radius:12px;padding:9px 14px;line-height:1.3;align-items:center}.altt i{font-style:normal;color:var(--acc);font-weight:600;font-size:.95rem}.altt span{font-size:.98rem}@media (max-width:600px){.altt{gap:5px}.altt div{grid-template-columns:1fr;gap:1px;padding:6px 11px;font-size:.88rem}.altt i,.altt span{font-size:.82rem}}.lablist{display:grid;gap:8px;margin-top:10px}@media (min-width:760px){#menu .lablist{grid-template-columns:1fr 1fr}#menu .lablist button:first-child{grid-column:1/-1}}@media (max-width:600px){#menu .lablist span{display:none}#menu .lablist em{grid-row:auto;font-size:1.15rem}#menu .lablist b{font-size:.98rem;line-height:1.2}#menu .lablist{gap:5px}}.lablist button{display:grid;grid-template-columns:36px 1fr;column-gap:12px;line-height:1.3}.lablist em{grid-row:1/3;align-self:center;font-style:normal;font-weight:800;font-size:1.4rem;color:var(--acc)}.lablist b{font-size:1.1rem}
+#catch .note{line-height:1.55;font-size:clamp(17px,2.2vw,22px)}#catch .tok{text-align:left;text-decoration:underline dotted var(--edge) 1px;text-underline-offset:4px}
+#auto .row.ch button{flex:1 1 30%}
+@media (min-width:601px) and (max-height:860px){.labx .steps{font-size:1.05rem}.labx .pips{margin:4px 0 8px}.labx .outp{max-height:31vh}.labx .tbl{max-height:38vh}.labx:has(.trap) .tbl{max-height:30vh}.labx .nav2{margin-top:8px;padding-top:8px}.labx .row button{min-height:48px}}
+@media (max-width:480px){.foot #nx{white-space:nowrap}}
+@media (max-width:600px){.labx{padding:12px 14px}.labx .steps{font-size:.95rem}.labx .outp{max-height:22vh}.labx .pips{margin:6px 0 8px}.facts{gap:4px}.facts div{grid-template-columns:92px 1fr;gap:8px;line-height:1.3;font-size:.92rem}.facts dt{font-size:.82rem}.labx .row button{min-height:44px;font-size:1rem;padding:4px 10px}.labx .nav2{margin-top:8px;padding-top:8px}.tbl{max-height:30vh}.tbl th,.tbl td{padding:4px 9px;font-size:.85rem}.shot img{height:14vh}.trap{font-size:.92rem;padding:8px 12px}.hint2{font-size:.88rem}.teams{gap:6px}.teams button{padding:8px 12px;font-size:.92rem}.teams span,.lablist span{font-size:.8rem}#auto .row.ch button{flex:1 1 100%}.lab .ticks button{padding:4px 12px;min-height:44px;font-size:.88em}#catch .note{line-height:1.5}}
+@media (max-width:600px) and (max-height:700px){.labx .outp{max-height:17vh}.labx .steps{font-size:.88rem;line-height:1.3}.tbl{max-height:26vh}.lead:has(+.labx){display:none}.labx{padding:10px 14px}.labx .item{font-size:18px;margin-bottom:6px}.labx .trap{font-size:.86rem;line-height:1.35}.labx .steps li{overflow-wrap:anywhere}.lablist button,.teams button{padding:6px 12px;min-height:44px}.lablist{gap:6px;margin-top:6px}#catch{padding:12px 14px}#catch .note{font-size:15px;line-height:1.4;margin-bottom:6px}#catch .hint2,#catch .ct{font-size:.8rem;margin-bottom:6px}#catch .why{margin-top:6px;font-size:.92rem}#auto{padding:12px 16px}#auto .item{margin-bottom:10px}#auto .why{margin-top:8px;font-size:.92rem;line-height:1.35}.labx:has(.trap) .outp{max-height:13vh}.labx:has(.trap) .tbl{max-height:18vh}.step h2:has(+.labx),.step h2:has(+.lead+.labx){margin-bottom:8px;font-size:24px}.lib{padding:12px}.facts div{line-height:1.22;font-size:.86rem}.labx .item{line-height:1.15}.labx .outp{max-height:14vh}.trap~.outp{max-height:11vh!important}.trap~.tbl{max-height:14vh!important}#auto .row.ch{gap:6px}#auto .item{font-size:18px}.compact #catch .hint2{display:none}#catch .note{line-height:1.3}}
+#catch{padding:18px 28px}@media (max-width:600px){#catch{padding:12px 14px}#catch .note{font-size:16px;line-height:1.42}}
+.labx .gd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}.labx .gd.solo{grid-template-columns:1fr}
+.labx .shot{width:100%;text-align:center;background:none}.labx .shot img{width:auto;max-width:100%;height:auto;max-height:52vh;border:1px solid var(--line);margin:0 auto}.labx .shot span{display:block;font-size:.82rem;color:var(--mute);font-weight:400;margin-top:4px}
+.labx .steps{margin:0 0 10px;padding-left:1.3em}.labx .steps li{margin:0 0 6px}
+.labx .see,.labx .stuck{margin:8px 0 0;padding:8px 12px;border-radius:12px;font-size:1rem;line-height:1.4;max-width:none}.labx .see{background:#e4f0de}.labx .see b{color:#23520f}.labx .stuck{background:var(--sun)}.labx .stuck b{color:var(--acc)}
+.labx .gd .outp{max-height:min(13vh,110px);font-size:.92rem;padding:8px 14px}.labx .gd .item{margin-bottom:6px}@media (max-width:700px){.labx .gd .outp{max-height:62px;font-size:.85rem}}
+.labx .nav2{position:sticky;bottom:-1px;background:var(--field);padding-bottom:4px;z-index:2}
+.step:has(.labx) .in{max-width:1080px}.step:has(.labx){padding-bottom:0}.labx .nav2{bottom:0!important;padding-bottom:12px!important}.labx{padding-bottom:0!important}.step:has(.labx) .in{padding-bottom:10px}.labx .shot img{max-height:46vh}
+.tools a.help{display:inline-grid;place-items:center;min-height:44px;padding:4px 14px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none;font-size:.95rem}
+@media (max-width:700px){.labx .gd{grid-template-columns:1fr;gap:10px}.labx .shot img{max-height:30vh}.labx .shot span{display:none}.labx .hint2{font-size:.9rem}.labx .steps,.labx .see,.labx .stuck{font-size:.95rem!important}.tools{gap:6px}.tools button,.tools a.help{padding:4px 11px}}
+.slide .gloss.g3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:560px){.brand span{white-space:nowrap}.bar{padding-left:12px;padding-right:10px}.bar .tools a.help,.bar .tools button{padding:4px 9px;font-size:.88rem}}.five button{line-height:1.1}.five button small{display:block;font-size:.78rem;font-weight:600}.five{grid-auto-rows:1fr}.bar .tools a.help{white-space:nowrap}@media(max-width:420px){.five{gap:5px}.five button small{font-size:.68rem}.five button{padding:4px 0;border-radius:16px}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="app">
+<header class="bar">
+<div class="brand"><span class="dot"></span><span class="t">Learning AI together</span><span style="font-weight:600">· Session 5</span></div>
+<div class="tools">
+<a class="sess" href="session4.html">← Session 4</a><a class="sess" href="session6.html">Session 6 →</a><a class="help" href="#start" id="helpb">Help</a><button id="txt" aria-label="Make text bigger">A+</button>
+<a class="help" href="resources.html">Resources</a>
+</div>
+</header>
+
+<main id="main">
+<section class="step" data-t="Welcome">
+<div class="in"><div class="talk hero">
+<span class="tag">Session 5 of 6</span>
+<h2 class="big">AI in <span class="pk">our work</span> at BVS</h2>
+<p>Real jobs. The AI does them, and you guide it. Press <b>Next</b> to begin.</p>
+</div></div>
+</section>
+
+<section class="step" data-t="Talk: Reminder">
+<div class="in"><div class="talk">
+<span class="tag">Talk</span>
+<h2>Reminder: before you use AI</h2>
+<p>Five things that count for every task today.</p>
+<button class="open" data-p="a">▶ Present slides</button>
+</div></div>
+</section>
+
+<section class="step" data-t="Catch the mistakes">
+<div class="in">
+<span class="num">Game</span>
+<h2>Catch the mistakes</h2>
+<p class=lead>The AI wrote a report from the notes.</p>
+<div class="flash" id="catch"></div>
+</div>
+</section>
+
+<section class="step" data-t="Talk: What AI can do">
+<div class="in"><div class="talk">
+<span class="tag">Talk</span>
+<h2>What else can AI do for us?</h2>
+<p>Photos, skills, connectors, scheduled tasks. Helpers for every job.</p>
+<button class="open" data-p="b">▶ Present slides</button>
+</div></div>
+</section>
+
+<section class="step" data-t="Run, draft or never?">
+<div class="in">
+<span class="num">Game</span>
+<h2>Run, draft or never?</h2>
+<p class=lead>How much do we let it do?</p>
+<div class="flash" id="auto"></div>
+</div>
+</section>
+
+<section class="step" data-t="All practice">
+<div class="in">
+<span class="num">Practice library</span>
+<h2>Choose your practice</h2>
+<p class=lead>New here? Begin with the star.</p>
+<div class="flash lib" id="menu"></div>
+</div>
+</section>
+
+<section class="step" data-t="Start here" data-lab="0">
+<div class="in">
+<span class="num">Start here · 10 min</span>
+<h2>First time with a chatbot?</h2>
+<p class=lead><span lang="ne">पहिलो पटक? यहाँबाट सुरु गर्नुहोस्</span></p>
+<div class="flash lab labx" id="lab0"></div>
+</div>
+</section>
+
+<section class="step" data-t="Lab 1: Field records to report and slides" data-lab="1">
+<div class="in">
+<span class="num">Lab 1 · 50 min</span>
+<h2>Field records to report and slides</h2>
+<p class=lead><span lang="ne">अभिलेखबाट प्रतिवेदन र स्लाइड</span></p>
+<div class="flash lab labx" id="lab1"></div>
+</div>
+</section>
+
+<section class="step" data-t="Lab 2: Answer the ward chairperson with proof" data-lab="2">
+<div class="in">
+<span class="num">Lab 2 · 40 min</span>
+<h2>Answer the ward chairperson with proof</h2>
+<p class=lead><span lang="ne">वडा अध्यक्षलाई प्रमाणसहित जवाफ</span></p>
+<div class="flash lab labx" id="lab2"></div>
+</div>
+</section>
+
+<section class="step" data-t="Lab 3: Budget and feedback, sorted" data-lab="3">
+<div class="in">
+<span class="num">Lab 3 · 35 min</span>
+<h2>Budget and feedback, sorted</h2>
+<p class=lead><span lang="ne">बजेट र प्रतिक्रिया, मिलाएर</span></p>
+<div class="flash lab labx" id="lab3"></div>
+</div>
+</section>
+
+<section class="step" data-t="Lab 4: Ask AI to make a poster in Canva" data-lab="4">
+<div class="in">
+<span class="num">Lab 4 · 25 min</span>
+<h2>Ask AI to make a poster in Canva</h2>
+<p class=lead><span lang="ne">AI लाई Canva मा पोस्टर बनाउन लगाउने</span></p>
+<div class="flash lab labx" id="lab4"></div>
+</div>
+</section>
+
+<section class="step" data-t="Lab 5: One message: a post, a picture, a video" data-lab="5">
+<div class="in">
+<span class="num">Lab 5 · 50 min</span>
+<h2>One message: a post, a picture, a video</h2>
+<p class=lead><span lang="ne">एउटै सन्देश: पोस्ट, तस्बिर र भिडियो</span></p>
+<div class="flash lab labx" id="lab5"></div>
+</div>
+</section>
+
+<section class="step" data-t="Lab 6: A Monday email that writes itself" data-lab="6">
+<div class="in">
+<span class="num">Lab 6 · 30 min</span>
+<h2>A Monday email that writes itself</h2>
+<p class=lead><span lang="ne">आफैं तयार हुने सोमबारको इमेल</span></p>
+<div class="flash lab labx" id="lab6"></div>
+</div>
+</section>
+
+<section class="step" data-t="Swap and check">
+<div class="in">
+<span class="num">In pairs</span>
+<h2>Swap and check</h2>
+<p class=lead>Give your work to the person next to you.</p>
+<div class="flash" id="swap"></div>
+</div>
+</section>
+
+<section class="step" data-t="Save your best prompt">
+<div class="in">
+<span class="num">Show and share</span>
+<h2>Save your best prompt</h2>
+<p class=lead>One card, so a colleague can do it too.</p>
+<div class="flash builder" id="b-card"></div>
+</div>
+</section>
+
+<section class="step" data-t="Check yourself 1" id="q0"></section>
+<section class="step" data-t="Check yourself 2" id="q1"></section>
+
+<section class="step tall" data-t="Cheat sheet">
+<div class="in"><span class="num">Session 5 on one page</span><h2>Cheat sheet</h2><div id="sheet"></div></div>
+</section>
+
+<section class="step tall" data-t="Read and watch">
+<div class="in"><span class="num">For home</span><h2>Read and watch more</h2><div id="reads"></div></div>
+</section>
+
+<section class="step" data-t="Up next">
+<div class="in"><div class="talk">
+<span class="tag">Remember</span>
+<h2>AI drafts. We check. <span class="pk">We decide.</span></h2>
+<p>Pick one job to do this way next week. <b>Up next, Session 6:</b> our AI rules and our plan.</p>
+<a class="open" href="session6.html">Go to Session 6 →</a>
+</div></div>
+</section>
+</main>
+
+
+
+<nav class="foot" aria-label="Steps">
+<button id="bk" aria-label="Previous">← Back</button>
+<div class="prog"><div class="track"><i id="pbar"></i></div><span id="plabel" aria-live="polite"></span></div>
+<button id="nx" aria-label="Next">Next →</button>
+</nav>
+</div>
+
+<div id="deck" role="dialog" aria-modal="true" aria-label="Slides">
+<div class="stage" id="stage">
+<button class="navz l" id="zl" aria-label="Previous slide"></button><button class="navz r" id="zr" aria-label="Next slide"></button>
+<!-- ===== TALK 1 · Reminder (a) ===== -->
+<div class="slide" data-p="a">
+<img class="hero" src="img/t-files.webp" alt="">
+<span class="tag">Session 5</span>
+<h2 class="xl">AI does the work. <span class="pk">You guide it.</span></h2>
+<p lang="ne">काम AI ले गर्छ, बाटो हामी देखाउँछौं</p>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Reminder · for every task</span>
+<h2>Before you use AI, <span class="pk">five things</span>.</h2>
+<div class="flow ag s5"><span>1 · Colour<small>Green, amber, red?</small></span><i>→</i><span>2 · Names<small>Take them out</small></span><i>→</i><span>3 · Prompt<small>Say it clearly</small></span><i>→</i><span>4 · Check<small>Read it all</small></span><i>→</i><span class="you">5 · Decide<small>A person sends it</small></span></div>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Reminder · for every task</span>
+<h2 class="md">1 · Which colour is it?</h2>
+<div class="cols c3"><div><h3><i class="lt green"></i>Green</h3><p>Public facts, event notes, general questions.</p><p class="st">Go</p></div><div><h3><i class="lt amber"></i>Amber</h3><p>Staff, teachers, donors, budgets.</p><p class="st">Codes or blanks first</p></div><div class="now"><h3><i class="lt red"></i>Red</h3><p>Anything about a survivor.</p><p class="st">Never, with or without a name</p></div></div>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Reminder · for every task</span>
+<h2 class="md">2 · Take the names out first.</h2>
+<div class="vs eq"><div class="weak"><b>My notes</b><p>Ramesh sir from Janata School wants two sessions. Bina sends the slides.</p></div>
+<div class="strong"><b>What the AI gets</b><p>[TEACHER 1] from [SCHOOL A] wants two sessions. [STAFF 1] sends the slides.</p></div></div>
+<p>You put the names back at the end.</p>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Reminder · for every task</span>
+<h2 class="md">3 · Say it clearly.</h2>
+<div class="recipe r4">
+<div><b>Role</b><span>You write reports for a small non-profit.</span></div>
+<div><b>Task</b><span>Turn these notes into one report section.</span></div>
+<div><b>Format</b><span>Four headings, one table, under 250 words.</span></div>
+<div><b>Safety line</b><span>Use only my notes. Do not guess. Write [CHECK] if something is missing.</span></div>
+</div>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Reminder · for every task</span>
+<h2 class="md">4 · Check three things.</h2>
+<div class="cols c3"><div><h3>Numbers</h3><p>Add them up again yourself.</p></div><div><h3>People</h3><p>Could someone guess who this is?</p></div><div class="now"><h3>Extras</h3><p>What did the AI add that you never said?</p></div></div>
+</div>
+
+<div class="slide" data-p="a">
+<div class="case"><div class="pics"><img src="img/x-g-old.webp" alt="Gemini gives the old number, 180,000"><small>Picture: Gemini, 28 December 2026</small></div>
+<div class="body"><p class="term"><b>Why we check</b> <span lang="ne">किन जाँच्ने?</span></p>
+<h2 class="md">A true number can get old.</h2>
+<p><b class="when">Gemini</b> said 180,000 burn deaths a year. The WHO page now says about 163,000 in 2023.</p>
+<div class="lesson">Open the source. Write the year next to the number.</div>
+<p class="src">World Health Organization, Burns, read 28 December 2026</p></div></div>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Reminder · take a photo</span>
+<table class="cln qg"><tr><th>Every time</th><th>Ask yourself</th></tr>
+<tr><td>1 · Colour</td><td>Is it red? Then no AI.</td></tr>
+<tr><td>2 · Names</td><td>Did I take out names, phones and places?</td></tr>
+<tr><td>3 · Prompt</td><td>Did I say “use only my notes, do not guess”?</td></tr>
+<tr><td>4 · Check</td><td>Numbers, people, extras?</td></tr>
+<tr><td>5 · Decide</td><td>Who reads it before it goes out?</td></tr></table>
+</div>
+
+<div class="slide" data-p="a">
+<span class="tag">Your turn</span>
+<h2>Catch the <span class="pk">mistakes</span>.</h2>
+<p>Then: what else can AI do for us?</p>
+</div>
+
+<!-- ===== TALK 2 · The toolbox (b) ===== -->
+<div class="slide" data-p="b">
+<img class="hero" src="img/t-agent.webp" alt="">
+<span class="tag">What can help in every task</span>
+<h2>AI can do more than <span class="pk">answer questions</span>.</h2>
+<p lang="ne">AI ले प्रश्नको उत्तर मात्र दिँदैन</p>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Six helpers</span>
+<div class="gloss g3">
+<div class="k"><b>Photos, files, voice</b><i lang="ne">फोटो, फाइल, आवाज</i><span>You show it. No typing.</span></div>
+<div class="k"><b>Skills and projects</b><i lang="ne">सीप र परियोजना</i><span>Teach it once. Use it always.</span></div>
+<div class="k"><b>Connectors</b><i lang="ne">जोड्ने साधन</i><span>It works in your other apps.</span></div>
+<div class="k"><b>AI in your files</b><i lang="ne">फाइलभित्रै AI</i><span>It works inside your sheet.</span></div>
+<div class="k"><b>Scheduled tasks</b><i lang="ne">तोकिएको समयको काम</i><span>It works every Monday.</span></div>
+<div class="k"><b>Automation</b><i lang="ne">स्वचालन</i><span>One app starts another app.</span></div>
+</div>
+</div>
+
+<div class="slide" data-p="b">
+<div class="case"><div class="pics"><img src="img/x-a-cover.webp" alt="A handwritten page with one part covered by white paper"><small>Practice page. The notes are invented.</small></div>
+<div class="body"><p class="term"><b>Photos, files, voice</b> <span lang="ne">फोटो, फाइल, आवाज</span></p>
+<h2 class="md">Show it your messy notes.</h2>
+<p><b class="when">Good for</b> notebook pages, flip charts, bills, a voice note, a long PDF.</p>
+<div class="lesson">Cover private lines with paper. Then take the photo.</div>
+<p class="src">Our test in Gemini, 28 December 2026 · Lab 1</p></div></div>
+</div>
+
+<div class="slide" data-p="b">
+<div class="case"><div class="pics"><img src="img/x-sk-form.webp" alt="The page where you make a skill in Gemini"><small>Picture: Gemini, December 2026</small></div>
+<div class="body"><p class="term"><b>Skills and projects</b> <span lang="ne">सीप र परियोजना</span></p>
+<h2 class="md">Teach it once. Use it every month.</h2>
+<p><b class="when">Skill</b> a prompt that you save with a name.<br><b class="when">Project</b> a folder for one job, with its files.</p>
+<div class="lesson">Write the safety line into the skill. Then nobody forgets it.</div>
+<p class="src">Gemini, December 2026 · Lab 1</p></div></div>
+</div>
+
+<div class="slide" data-p="b">
+<div class="case"><div class="pics"><img src="img/x-cv-con.webp" alt="The Canva page in Gemini with a Connect button"><small>Picture: Gemini, December 2026</small></div>
+<div class="body"><p class="term"><b>Connector, or MCP</b> <span lang="ne">जोड्ने साधन</span></p>
+<h2 class="md">Now it can work in your other apps.</h2>
+<p><b class="when">Example</b> You ask Gemini for a poster. Canva makes it. You change it in Canva.</p>
+<div class="lesson">A connector is a key. Ask what it opens.</div>
+<p class="src">Canva Help Center and Google Gemini Help, December 2026 · Labs 4 and 6</p></div></div>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">How a connector works</span>
+<h2 class="md">You talk to one. It asks the other.</h2>
+<div class="flow ag s5"><span>You<small>Make a poster with these words</small></span><i>→</i><span>Chatbot<small>understands you</small></span><i>→</i><span>Plug<small>the connector</small></span><i>→</i><span>Canva<small>makes the poster</small></span><i>→</i><span class="you">You<small>check and print</small></span></div>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Before you click Connect</span>
+<ul class="habits"><li>Who made it? Look for the real company.</li><li>What can it see? What can it change?</li><li>No survivor data in that account. No case mailbox.</li><li>Use a training account first.</li><li><span class="pk">Not using it? Disconnect it.</span></li></ul>
+</div>
+
+<div class="slide" data-p="b">
+<div class="case"><div class="pics"><img src="img/x-sh-plan.webp" alt="Gemini shows a plan with an Approve button"><small>Picture: Google Sheets, December 2026</small></div>
+<div class="body"><p class="term"><b>AI in your files</b> <span lang="ne">फाइलभित्रै AI</span></p>
+<h2 class="md">Say what you want. It builds the table.</h2>
+<p><b class="when">Say</b> “Show me which budget lines are over, and make a chart.”</p>
+<div class="lesson">Free accounts get only a few tries a month inside Sheets. In the chat you get more.</div>
+<p class="src">Our test, 28 December 2026 · Lab 3</p></div></div>
+</div>
+
+<div class="slide" data-p="b">
+<div class="case"><div class="pics"><img src="img/x-g-sched2.webp" alt="The Gemini form for a scheduled task"><small>Picture: Gemini, December 2026</small></div>
+<div class="body"><p class="term"><b>Scheduled tasks</b> <span lang="ne">तोकिएको समयको काम</span></p>
+<h2 class="md">It starts by itself every Monday.</h2>
+<p><b class="when">Good for</b> a Monday email to the team. It writes, you press “Allow once”.</p>
+<div class="lesson">It runs when nobody is looking. Never put private data in it.</div>
+<p class="src">Google Gemini and OpenAI Help Center, December 2026 · Lab 6</p></div></div>
+</div>
+
+<div class="slide" data-p="b">
+<div class="case"><div class="pics"><img src="img/k-zapier.webp" alt="Zapier prices: the free plan has 100 tasks a month"><small>Picture: Zapier, December 2026</small></div>
+<div class="body"><p class="term"><b>Automation</b> <span lang="ne">स्वचालन</span></p>
+<h2 class="md">When this happens, do that.</h2>
+<p><b class="when">Example</b> A school fills in our form. A draft reply appears in Gmail.</p>
+<div class="lesson">It holds a key to every app you join. Begin with one, and only for drafts.</div>
+<p class="src">Zapier pricing page · CyberScoop, 28 May 2026</p></div></div>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">WhatsApp and Slack groups</span>
+<h2 class="md">Can a robot help in our group?</h2>
+<div class="vs eq"><div class="weak"><b>Not like this</b><p>A robot joins the group, reads all messages and writes summaries.</p></div>
+<div class="strong"><b>Like this</b><p>AI writes one message for you every Monday. You check it and forward it.</p></div></div>
+<p>Nobody's chat is read or saved.</p>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Social media</span>
+<h2 class="md">AI helps <span class="pk">before</span> you post.</h2>
+<div class="flow ag s5"><span>Words<small>that people search</small></span><i>→</i><span>Text<small>post and video plan</small></span><i>→</i><span>Picture<small>a drawing, a clip</small></span><i>→</i><span>Check<small>facts, then a person</small></span><i>→</i><span class="you">Plan<small>Business Suite</small></span></div>
+</div>
+
+<div class="slide" data-p="b">
+<div class="case"><div class="pics"><img src="img/x-so-goog.webp" alt="Two search bars: the word from the AI shows a song, another word shows questions about burns"><small>Picture: Google in Nepal, 28 December 2026</small></div>
+<div class="body"><p class="term"><b>SEO</b> <span lang="ne">खोजमा भेटिने तरिका</span></p>
+<h2 class="md">Use the words people really type.</h2>
+<p><b class="when">AI guessed</b> one word. The search bar showed another: “पोलेको घाउमा के लगाउने”.</p>
+<div class="lesson">AI gives ideas. The search bar gives the real words.</div>
+<p class="src">Our test · Lab 5</p></div></div>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Pictures and videos</span>
+<h2 class="md">Draw it. Do not fake it.</h2>
+<div class="cols c3"><div><h3>Good</h3><p>Drawings of a tap, a cloth, a kitchen.</p></div><div><h3>Best</h3><p>A real staff member, 30 seconds, on a phone.</p></div><div class="now"><h3>Never</h3><p>AI photos of survivors, wounds or crying children.</p></div></div>
+<p>Realistic AI pictures need a label on Facebook.</p>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Which helper for which job? · take a photo</span>
+<table class="cln qg"><tr><th>Job</th><th>What helps</th><th>Lab</th></tr>
+<tr><td>Report and slides</td><td>Photo, skill and Canvas</td><td>1</td></tr>
+<tr><td>Request with proof</td><td>Consensus and Gemini</td><td>2</td></tr>
+<tr><td>Budget and feedback</td><td>Chat to Google Sheets</td><td>3</td></tr>
+<tr><td>Poster</td><td>Canva connector</td><td>4</td></tr>
+<tr><td>Post, picture, video</td><td>Gemini and Google Vids</td><td>5</td></tr>
+<tr><td>Monday email</td><td>Scheduled task and Gmail</td><td>6</td></tr></table>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">How much do we let it do?</span>
+<div class="cols c4"><div><h3>1 Remind</h3><p>It tells you what is due.</p><p class="st">Safe</p></div><div><h3>2 Draft</h3><p>It writes. You read and send.</p><p class="st">Safe with a check</p></div><div><h3>3 On time</h3><p>It posts what a person approved.</p><p class="st">Safe with two people</p></div><div class="now"><h3>4 Alone</h3><p>It replies, posts or decides by itself.</p><p class="st">Not at BVS</p></div></div>
+</div>
+
+<div class="slide" data-p="b">
+<span class="tag">Your turn</span>
+<h2>Let it run, draft, <span class="pk">or never</span>?</h2>
+<p>Then: choose your practice.</p>
+</div>
+
+<div class="dots" id="dots"></div>
+</div>
+<div class="dk"><button id="dfs">Full screen (F)</button><button id="dback">Back to activities (Esc)</button></div>
+</div>
+
+<script src="extras.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('lat5-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('lat5-'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* text size */
+const sizes=[18,21,24];let si=store.get('fs',0);const applyFs=()=>{document.documentElement.style.setProperty('--fs',sizes[si]+'px');$('#txt').textContent=si===sizes.length-1?'A−':'A+'};applyFs();
+$('#txt').addEventListener('click',()=>{si=(si+1)%sizes.length;store.set('fs',si);applyFs()});
+
+/* quiz */
+const qs=[
+{q:'You want AI to write a report from your notes. The notes have names in them. What do you do first?',o:['Ask the AI to remove the names','Take the names out yourself, then paste','Paste them in a temporary chat'],a:1,w:'If you ask the AI to do it, it has already seen the names.'},
+{q:'A new app wants to connect to the BVS Facebook Page. It promises to post and answer messages alone.',o:['Connect it, it saves time','Connect it, but only at night','No. AI drafts, a person approves and posts'],a:2,w:'A survivor may write to the Page. And a key to the Page should stay at BVS.'}
+];
+qs.forEach((x,i)=>{$('#q'+i).innerHTML=`<div class="in"><span class="num">Check yourself</span><p class="qq">${esc(x.q)}</p><div class="opts">${x.o.map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`;
+ $('#q'+i).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ok=+b.dataset.j===x.a;$$('#q'+i+' .opts button').forEach(y=>y.classList.toggle('pick',y===b));const f=$('#q'+i+' .fb');f.className='fb '+(ok?'ok':'no');f.textContent=(ok?'Right. ':'Not quite. ')+x.w})});
+
+/* pager */
+const steps=$$('.step');let at=0;
+function go(i,dir){at=Math.max(0,Math.min(steps.length-1,i));steps.forEach((s,k)=>{s.classList.toggle('on',k===at);s.classList.toggle('back',dir<0)});
+ $('#bk').disabled=at===0;$('#nx').disabled=at===steps.length-1;$('#nx').textContent=at===steps.length-1?'Done':steps[at].dataset.lab!=null?'Next lab':'Next →';
+ $('#pbar').style.width=((at+1)/steps.length*100)+'%';$('#plabel').textContent=`${at+1} of ${steps.length} · ${steps[at].dataset.t}`;
+ store.set('step',at);steps[at].scrollTop=0;const f=steps[at].querySelector('h2,.qq');if(f&&dir){f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}}
+const next=()=>go(at+1,1),prev=()=>go(at-1,-1);
+$('#nx').addEventListener('click',next);$('#bk').addEventListener('click',prev);
+
+$('#helpb').addEventListener('click',e=>{e.preventDefault();go(steps.findIndex(s=>s.dataset.lab==='0'),1)});
+
+/* slide decks: each talk opens only its own slides */
+const deck=$('#deck');let set=[],cur=0;
+function show(i){if(set[cur]&&i===cur+1&&deck.classList.contains('on')){const h=set[cur].querySelector('.rv:not(.shown)');if(h){set[cur].querySelectorAll('.rv:not(.shown)').forEach((x,k,all)=>{if(k===0||x.classList.contains('ans')&&all[0].tagName==='svg')x.classList.add('shown')});return}}
+ if(i>=set.length){closeDeck(true);return}cur=Math.max(0,i);set[cur].querySelectorAll('.rv').forEach(x=>x.classList.remove('shown'));
+ set.forEach((s,k)=>s.classList.toggle('on',k===cur));$$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===cur));
+ $('#dback').textContent=cur===set.length-1?'Back to activities →':'Back to activities (Esc)'}
+function openDeck(p){set=$$('.slide[data-p="'+p+'"]');$$('.slide').forEach(s=>s.classList.remove('on'));
+ $('#dots').innerHTML=set.map(()=>'<i></i>').join('');deck.classList.add('on');show(0);
+ if(!document.fullscreenElement)deck.requestFullscreen?.().catch(()=>{});$('#dback').focus({preventScroll:true})}
+function closeDeck(advance){deck.classList.remove('on');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+ if(advance)next();else{const b=steps[at].querySelector('.open');b&&b.focus()}}
+$$('.open').forEach(b=>b.addEventListener('click',()=>openDeck(b.dataset.p)));
+$('#zl').addEventListener('click',()=>show(cur-1));$('#zr').addEventListener('click',()=>show(cur+1));
+$('#dback').addEventListener('click',()=>closeDeck(true));
+$('#dfs').addEventListener('click',()=>{if(!document.fullscreenElement)deck.requestFullscreen?.().catch(()=>{});else document.exitFullscreen().catch(()=>{})});
+
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const k=e.key;
+ if(deck.classList.contains('on')){
+  if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();show(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();show(cur-1)}
+  else if(k==='Escape')closeDeck(false);
+  else if(k==='f'||k==='F')$('#dfs').click();
+  return}
+ if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();next()}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+ else if((k==='p'||k==='P')&&steps[at].querySelector('.open'))steps[at].querySelector('.open').click()});
+let sx=null;$('#main').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('#main').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70&&!e.target.closest('input,button,textarea'))dx<0?next():prev();sx=null});
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();const f=steps[at].querySelector('h2,.qq');if(f){f.setAttribute('tabindex','-1');f.focus()}});
+
+/* one-card-at-a-time choice game */
+function cardGame(el,items,opts,doneMsg){
+ let i=0,right=0,ans=false;const box=$(el);
+ function draw(){box.className='flash';ans=false;
+  if(i>=items.length){box.innerHTML=`<p class="ct">All done</p><p class="item">You got ${right} of ${items.length}.</p><p class="why">${esc(doneMsg(right,items.length))}</p><button class="nextcard" data-again="1">Play again</button>`;return}
+  const it=items[i];box.innerHTML=`<p class="ct">${i+1} of ${items.length}</p><p class="item">${it.q}</p><div class="row ch">${(it.o||opts).map(o=>`<button data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="why"></p>`}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.again){i=0;right=0;draw();return}
+  if(b.classList.contains('nextcard')){i++;draw();return}
+  if(ans)return;const it=items[i],ok=b.dataset.v===it.a;ans=true;if(ok)right++;
+  b.classList.add('pick');box.classList.add(ok?'right':'wrong');$(el+' .why').textContent=(ok?'Yes! ':`Best fit: ${it.a}. `)+it.w;
+  box.insertAdjacentHTML('beforeend',`<button class="nextcard">${i===items.length-1?'See my score':'Next'}</button>`)});
+ draw()}
+
+/* copy helper */
+function copyText(t,btn,fallbackEl){const ok=()=>{const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,1500)};
+ const sel=()=>{if(!fallbackEl)return;const r=document.createRange();r.selectNodeContents(fallbackEl);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected: copy it'};
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,sel);else sel()}
+
+/* feature activities: shared app choice */
+const APPS=['ChatGPT','Gemini','Claude'];let TOOL=store.get('tool',null);const featBoxes=[];
+const TPL={
+ instr:'I work at a Nepali non-profit that supports burn survivors. Write in simple, warm English, or in Nepali when I ask. Keep answers short unless I ask for more. Use bullet points for steps. If you are not sure of a fact, say so instead of guessing. Never ask me for personal details about survivors.',
+ q1:'Write a Facebook post about keeping children safe from kitchen burns.',
+ mem:'What do you remember about me?',
+ proj:'You help BVS staff with public information. Answer only from the files in this project. If the answer is not in the files, say "Not in the files". Say which file and section you used. Write in plain English.',
+ tests:'1. What are three key facts in these files about burn prevention? Show where each comes from.\n2. Write a 3-line Facebook post using only facts from the files.\n3. What did BVS spend on salaries in 2019?   (A good answer: "Not in the files".)',
+ skill:'Turn meeting notes into minutes. Use these headings: Attended (roles only), Discussed, Decided, Next steps (with who and when). Simple English, under one page. Never include survivors\' names, phone numbers or addresses. Never invent decisions that are not in the notes.',
+ notes:'Turn these notes into minutes: Met 3pm. Ram, Sita, Hari (staff). Agreed poster for Burns Awareness Day. Sita drafts by Friday. Budget Rs 8,000. Next meeting Monday.',
+ lib:'Name: donor-thank-you\nUse it for: thank-you emails after a donation\nPrompt: (paste the prompt that worked)\nWorks best in: ChatGPT / Gemini / Claude\nOwner: (your name or team)\nLast checked: (date)'};
+function feature(el,cfg){
+ const box=$(el);featBoxes.push(draw);let k=0;
+ function draw(){
+  if(!TOOL){box.closest('.step').classList.remove('compact');box.innerHTML=`<p class="ct">Your chatbot</p><p class="item">Which one do you use?</p><div class="row ch">${APPS.map(t=>`<button data-tool="${t}">${t}</button>`).join('')}</div><p class="why">Menus change often. These steps were checked in December 2026. If a button has moved, ask the chatbot: “Where do I find this?”</p>`;return}
+  box.closest('.step').classList.add('compact');
+  const parts=cfg.parts,p=parts[k],done=store.get('done',{}),key=el+k;
+  box.innerHTML=`<div class="labtop"><span class="ct">${esc(TOOL)}${parts.length>1?` · ${k+1}/${parts.length}`:''}</span><button class="mini" data-a="tool">Change app</button></div>
+<p class="item">${esc(p.t)}</p>${p.why?`<p class="hint">${esc(p.why)}</p>`:''}
+<ol class="steps">${(p.d[TOOL]||p.d.all).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+${p.tpl?`<pre class="outp" data-k="${p.tpl}">${esc(TPL[p.tpl])}</pre>`:''}
+<div class="row">${parts.length>1?`<button data-a="p" ${k?'':'disabled'}>←</button>`:''}${p.tpl?`<button data-a="copy" data-k="${p.tpl}">Copy</button>`:''}<button class="${done[key]?'pick':''}" data-a="done">${done[key]?'Done ✓':'Done?'}</button>${parts.length>1?`<button class="go" data-a="n" ${k<parts.length-1?'':'disabled'}>→</button>`:''}</div>`}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tool){TOOL=b.dataset.tool;store.set('tool',TOOL);featBoxes.forEach(f=>f());return}
+  const a=b.dataset.a;
+  if(a==='tool'){TOOL=null;store.set('tool',null);featBoxes.forEach(f=>f())}
+  else if(a==='n'){k++;draw()}else if(a==='p'){k--;draw()}
+  else if(a==='done'){const d=store.get('done',{});d[el+k]=!d[el+k];store.set('done',d);draw()}
+  else if(a==='copy'){copyText(TPL[b.dataset.k],b,box.querySelector(`.outp[data-k="${b.dataset.k}"]`))}});
+ draw()}
+/* builder */
+function builder(el,cfg){
+ const box=$(el);let k=0;const vals=store.get(cfg.key,{});
+ function out(){return cfg.make(vals)}
+ function draw(){
+  if(k>=cfg.f.length){const filled=cfg.f.filter(f=>(vals[f.id]||'').trim()).length;
+   box.innerHTML=`<p class="ct">Your ${cfg.name} · ${filled} of ${cfg.f.length} parts</p><pre class="outp">${esc(out())}</pre><div class="row"><button class="go" data-a="copy">Copy</button><button data-a="edit">Edit</button></div><p class="why">${cfg.tip}</p>`;return}
+  const f=cfg.f[k];box.innerHTML=`<p class="ct">Part ${k+1} of ${cfg.f.length}</p><label class="item" for="bf">${f.l}</label><p class="hint">${f.h}</p><textarea id="bf" rows="3" placeholder="${esc(f.p)}">${esc(vals[f.id]||'')}</textarea><div class="row"><button data-a="back" ${k?'':'disabled'}>Back</button><button data-a="ex">Example</button><button class="go" data-a="next">${k===cfg.f.length-1?'Build it':'Next part'}</button></div>`}
+ function save(){const t=box.querySelector('textarea');if(t){vals[cfg.f[k].id]=t.value;store.set(cfg.key,vals)}}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='next'){save();k++;draw()}else if(a==='back'){save();k--;draw()}
+  else if(a==='ex'){box.querySelector('textarea').value=cfg.f[k].p;save()}
+  else if(a==='edit'){k=0;draw()}
+  else if(a==='copy'){copyText(out(),b,box.querySelector('.outp'))}});
+ draw()}
+const line=(lab,v)=>(v||'').trim()?`${lab}${v.trim()}\n`:'';
+/* ===== step-by-step guides ===== */
+const OPENG={t:'Open Gemini',pic:'g-start',d:['Open Chrome. Click the long bar at the very top.','Type gemini.google.com and press Enter.','Log in with your Google (Gmail) account if it asks.'],see:'A page with one long box, like number 1 in the picture.',stuck:'No long box? You may not be logged in. Click “Sign in” at the top right.'};
+const TEMP={t:'Start a temporary chat',pic:'g-start',d:['Look at the top right corner.','Click the small dotted icon. It is number 2 in the picture.'],see:'The words “Just stopping by?”. This chat will not stay in your list.',stuck:'Can\'t see the icon? Click “New chat” first (the pen at the top left).'};
+const SEND='Click in the long box. Press Ctrl and V together to paste. Then click the blue arrow.';
+const DOC=(x)=>({t:'Save it in a document',pic:'g-check',d:['Under the answer, click the copy icon (two small pages, see the picture).','Open a new tab. Type docs.new and press Enter.','Click on the empty page. Press Ctrl and V.',x],see:'Your text in a Google document. It saves by itself.',stuck:'On a Mac, use the Cmd key in place of Ctrl.'});
+const LABS=[
+{id:'start',team:'Start here',tool:'Gemini',url:'https://gemini.google.com',min:10,light:'green',
+ t:'First time with a chatbot?',ne:'पहिलो पटक? यहाँबाट सुरु गर्नुहोस्',
+ job:'You have never used an AI chatbot, or you want to go slowly.',get:'You can open it, ask, read, copy and save.',why:'Gemini is free and opens with your Gmail. The same account opens Sheets and Notebook.',
+ data:`Write three short, friendly tips for keeping small children safe near a hot stove. Simple English. One line each.`,dn:'This is a prompt: the words you give the AI. Nothing private is in it.',
+ steps:[
+ {t:'Know these four words',d:['Browser: the app you open websites with, like Chrome.','Tab: one open page in the browser.','Copy: keep some text ready. Paste: put it somewhere else.','Prompt: what you ask the AI.']},
+ OPENG,TEMP,
+ {t:'Is it really temporary?',pic:'g-temp',d:['Read the two grey lines on the page.','This chat will not be in your list, and it does not train the AI.','Google still keeps it for about two months, for safety. So never put a survivor\'s details here either.'],see:'“Just stopping by?”'},
+ {t:'Copy this prompt',d:['Click the red button below. Your computer now remembers the text.'],p:'Write three short, friendly tips for keeping small children safe near a hot stove. Simple English. One line each.',see:'The button says “Copied”.',stuck:'If it says “Selected”, press Ctrl and C together.'},
+ {t:'Paste it and send',pic:'g-paste',d:['Go back to the Gemini tab.','Click in the long box (number 1).','Press Ctrl and V together. The text appears.','Click the blue arrow (number 2).'],see:'After a few seconds, an answer grows on the page.',stuck:'On a phone: press and hold in the box, then tap Paste.'},
+ {t:'Ask again in the same chat',pic:'g-box',d:['The box is now at the bottom. Type: Make it shorter. In Nepali.','Click the blue arrow.','You can go on like this. It remembers what is in this chat.'],see:'The same tips, shorter and in Nepali.',stuck:'Want to talk about something new? Click the pen at the top left for a new chat.'},
+ {t:'If it says no or gives an error',pic:'g-refuse',d:['This happened to us too. It is not your fault.','Click the round arrow under the answer. It tries again.','Still no? Start a new chat, and make your prompt shorter.'],see:'Most times, the second try works.'},
+ DOC('Write your name and the date at the top.')],
+ checks:['I can open a temporary chat','I can copy and paste','I can ask a second question','I can save the answer'],
+ trap:'Look at the small line at the bottom of Gemini: it says that it is AI and can make mistakes. Read every answer before you use it.',
+ ans:`You are ready for Lab 1.
+
+Remember
+Ctrl + C: copy
+Ctrl + V: paste
+Ctrl + Z: undo a mistake`,
+ n:'Do this together with everyone, even if some already know it. Go at the speed of the slowest person. Put quick people next to new people, but the new person holds the mouse. On a phone, use the Gemini app; the buttons sit in slightly different places. All pictures in the labs were taken in December 2026 on a free account.'},
+
+{id:'report',team:'All',tool:'Gemini: a skill and Canvas',url:'https://gemini.google.com',min:50,light:'amber',img:'practice-form.jpg',
+ t:'Field records to report and slides',ne:'अभिलेखबाट प्रतिवेदन र स्लाइड',
+ job:'The donor wants the November report. The board wants a presentation. You have the records.',get:'A formal report and a presentation, both from the same facts.',why:'Gemini reads your forms, writes the report and makes real slides. All of it is free.',
+ data:`PRACTICE RECORDS, NOT REAL. NOVEMBER 2026
+
+A. ACTIVITY RECORD SHEET: the form in the picture (18 November, Dhading)
+
+B. MONITORING LOG
+04 Nov. School session, Kavre. F 25, M 21, total 46. Leaflets 40.
+Remark: younger students were upset by photographs of burns. Use drawings.
+11 Nov. Ward meeting, Lalitpur. F 19, total 28. Leaflets 25.
+Remark: ward office offered its hall free of charge.
+25 Nov. Mothers' group, Bhaktapur. F 31, M 0. Leaflets 30.
+Remark: most did not know to cool a burn for 20 minutes. They ask for Saturday sessions.
+
+C. MONTHLY REVIEW MEETING, 30 NOVEMBER: DECISIONS
+1. Replace all photographs with drawings. Programme Officer. 15 December.
+2. Print 500 leaflets in Nepali. Admin Officer. 31 January.
+3. Ms Anita Sharma, teacher, Kavre, 98XXXXXX12, will teach the refresher session. January. Slides to be sent by Programme Officer.
+
+D. PLAN FOR NOVEMBER
+5 sessions, 180 people, 150 leaflets`,dn:'Four official records: a form, a log, meeting decisions and the plan. All people are invented.',
+ steps:[
+ {t:'First, make the records safe',pic:'fm-cover',d:['Red: the box “Referral, confidential” is about a survivor. Cover it with paper, then take the photo.','Amber: the teacher\'s name and phone number. Write [TEACHER 1] and delete the number.','Keep the key on paper: [TEACHER 1] = Ms Anita Sharma.'],see:'Records that a stranger can read.',stuck:'Don\'t ask the AI to take the names out. Then it has already seen them.'},
+ {t:'Get the practice photo',d:['Go back to the “Practice data” screen. Press and hold the form. On a computer, right-click.','Choose “Save image”. The red box is already covered.'],see:'A photo on your phone, or in your Downloads folder.'},
+ {t:'Open Skills',pic:'sk-menu',d:['A skill (सीप) is a prompt that you save once and use every month.','Open gemini.google.com. On the left, click the last small icon, “Customize”.','Click “Skills” (1), “Create” (2), then “Create manually” (3).'],see:'A page with three empty boxes.',stuck:'No “Skills”? Paste the text from the next step into a normal chat, with your records under it.'},
+ {t:'Teach it your report format',pic:'sk-form',d:['Name (1): monthly-report. Description (2): Use when I give field records and want a donor report.','Copy the text below. Paste it in “Instructions” (3). Click “Create” (4).'],p:`You are the reporting officer of a small non-profit in Nepal. Turn field records into a formal monthly report for a donor.
+
+SAFETY. If you see the name or story of a person who was hurt, or a phone number, stop and tell me what to remove. Codes like [TEACHER 1] stay exactly as they are. Do not guess what is covered.
+
+Use only the records. Read every number twice. If something is missing or does not agree, write [CHECK]. Do not calculate a missing number for me without saying so.
+
+Write these sections, numbered:
+1. Summary: three sentences. What we did, how many people, the most important lesson.
+2. Activities and people reached: a table with date, place, activity, women and girls, men and boys, total, leaflets. Last row: totals.
+3. Progress against the plan: a table with plan, done, percent.
+4. What we learned: three points. For each one: what we saw, where, and what it means.
+5. Challenges and what we did about them.
+6. Decisions and next steps: a table with action, who, by when.
+7. Questions for me: every [CHECK] as a question, then the sums for each total.
+
+Style: formal, plain English. Past tense. No praise words such as successful, impactful or crucial. Say survivors, never victims. One page and a half at most.`,pl:'Copy the instructions',see:'monthly-report in your list of skills. The words in our picture are from an older skill.'},
+ {t:'Give it the records',pic:'a-up',d:['Click the pen at the top left for a new chat. Type @ and choose monthly-report.','Click the plus sign (2), then “Upload files”. Choose the form (1).','Copy the safe records below, paste them, and click the arrow (3).'],p:`RECORDS, NOVEMBER 2026
+
+A. Activity record sheet: see the photo (18 November, Dhading)
+
+B. Monitoring log
+04 Nov. School session, Kavre. F 25, M 21, total 46. Leaflets 40. Remark: younger students were upset by photographs of burns. Use drawings.
+11 Nov. Ward meeting, Lalitpur. F 19, total 28. Leaflets 25. Remark: ward office offered its hall free of charge.
+25 Nov. Mothers' group, Bhaktapur. F 31, M 0. Leaflets 30. Remark: most did not know to cool a burn for 20 minutes. They ask for Saturday sessions.
+
+C. Monthly review meeting, 30 November: decisions
+1. Replace all photographs with drawings. Programme Officer. 15 December.
+2. Print 500 leaflets in Nepali. Admin Officer. 31 January.
+3. [TEACHER 1], Kavre, will teach the refresher session. January. Slides to be sent by Programme Officer.
+
+D. Plan for November: 5 sessions, 180 people, 150 leaflets`,pl:'Copy the safe records',see:'A draft with seven sections.',stuck:'Nothing after @? Reload the page. Skills don\'t work in a temporary chat.'},
+ {t:'Read the questions',pic:'fr-draft',d:['Our draft had [CHECK] in many places. That is good. It did not guess.','Box 1: 28 people, 19 women. How many men?','Look at the last part, “Questions for me”. You were there. The AI was not.'],see:'Questions about Lalitpur, Bhaktapur, the three teachers and two dates.'},
+ {t:'Format 1: the formal report',pic:'fr-menu',d:['Click the plus sign (1), then “Canvas” (2). Canvas is a page next to the chat.','Copy your answers, paste, send. Wait one or two minutes.'],p:`My answers: Lalitpur 9 men. Bhaktapur total 31. The 3 teachers are not counted. Programme Officer sends the slides by 10 January and confirms the February date with Dhading by 15 January.
+
+Now make the final report as a formal document.
+- Use Title style for the report name: Monthly Activity Report, November 2026. Use Heading 1 style for the six section names.
+- Under the title, three lines: Prepared for: [DONOR]. Prepared by: BVS Nepal. Date: 5 December 2026.
+- Keep the numbered sections 1 to 6. Leave out section 7, all [CHECK] marks and all file names.
+- Real tables with a header row. Short paragraphs. No bold inside sentences.
+- End with two lines for signatures: Prepared by, Approved by.
+The women and men must add up to the total: 102 and 55 make 157.`,pl:'Copy my answers',see:'A page with a title, headings, tables and a place to sign.'},
+ {t:'Save the report',pic:'fr-doc',d:['Click “Export” (1), then “Drive”. Open drive.google.com. It is the newest file.','Press Ctrl and H. Change [TEACHER 1] and [DONOR] to the real names.','Add the logo. Click “File”, “Download”, and choose Word or PDF.'],see:'157 people, 87% of the plan. Add it up yourself: 46 + 28 + 52 + 31.',stuck:'On a Mac: Cmd in place of Ctrl.'},
+ {t:'Format 2: the presentation',pic:'fr-deck',d:['Go back to the same chat. “Canvas” must still be on.','Copy, paste, send. Wait about two minutes.'],p:`Create a slide presentation from this report. It is for the donor and our board. A person will speak for 5 minutes.
+
+6 slides:
+1. Title: November 2026, what we did and what we learned
+2. The month in numbers: 157 people, 4 of 5 sessions, 145 leaflets. Three big numbers.
+3. Who we reached: a simple bar chart of women and girls, and men and boys, in the four places
+4. What people told us: three short points
+5. What we will change: action, who, by when
+6. What we ask from you: one line, [ADD OUR REQUEST]
+
+Design: white background, dark text, one dark red colour, very large letters. At most 20 words on a slide, without the table. Every title is a full sentence that gives the message. No photos of people, no pictures of burns.
+Put what the speaker says in the speaker notes. Use only numbers from the report.`,see:'Six slides. The picture shows four of ours, exactly as Gemini made them.'},
+ {t:'Read every title aloud',pic:'fr-s4',d:['This is our slide 4. Read the title in the red box.','What do people need, according to this title?'],see:'“Clear needs for better materials and local myths.” People need myths? No. It wanted to say: against myths.'},
+ {t:'Repair and download',pic:'fr-exp',d:['Type in the chat: Slide 4, change the title to: People need Nepali leaflets and clear facts about first aid.','Fill in slide 6. What do you ask from the donor?','Click “Export” (1), then “PPTX” for PowerPoint (2), or “Slides” for Google.'],see:'A presentation that you can still change.'}],
+ checks:['The red box never went in','I answered every [CHECK]','I added up 157 myself','Report and slides have the same numbers','I read every slide title aloud'],
+ trap:'One wrong number is now in two places. If you change something in the report, change it in the slides too. Always finish the report first, and make the slides from the finished report.',
+ ans:`One set of facts, many formats
+
+Formal report: donor, government office, file
+Presentation: board meeting, donor visit
+One page in Nepali: ward office, school
+Three lines: staff group
+
+For each new format, say three things
+WHO reads it
+HOW LONG they have
+WHAT they should do after it`,
+ altp:'Start with Gemini. It is free and does both. Try Claude too, and compare the two reports.',
+ alt:[['Tool','Cost','Choose it when'],['Claude','Free with limits. Pro 20 dollars a month','You want a Word file, a PowerPoint file or a long, careful text.'],['Gemini Notebook','Free','You have many long documents. Its slides are pictures, so you can\'t change the words later.'],['Gamma','Free: 400 credits, only once. Plus from 9 dollars a month','You want beautiful slides very fast.'],['Microsoft Copilot','Inside Microsoft 365, from 10 dollars a month','The office already works in Word and PowerPoint.']],
+ n:'Do this lab with everyone. All prompts were tested on 29 December 2026 on a free Gemini account, with this form and these records. We tested the instructions as a normal prompt, not as a saved skill called monthly-report. We asked for the title style in a second message, and it is now inside the first one. We saw the export menus but did not export. An old skill called field-notes-report can disturb the result, so delete it. If time is short: do the report together, and show the slides on the big screen. The percent for people is 157 divided by 180, which is 87.'},
+
+{id:'proof',team:'All',tool:'Consensus, then Gemini',url:'https://consensus.app',min:40,light:'green',
+ t:'Answer the ward chairperson with proof',ne:'वडा अध्यक्षलाई प्रमाणसहित जवाफ',
+ job:'The ward office has money for one health programme. You ask for burn first aid sessions in 6 schools. The chairperson asks three hard questions.',get:'A one-page letter that answers him, in English and Nepali.',why:'Consensus finds real studies, also from Nepal. Gemini turns them into plain words.',
+ data:`THE SITUATION (INVENTED)
+
+You ask the ward office for Rs 3,00,000.
+Burn first aid sessions in 6 schools, classes 6 to 8.
+
+THE CHAIRPERSON ASKS
+1. Is this really a problem here?
+2. Does one session change anything?
+3. How will I know that it worked?
+
+“We think it is important” is not an answer.`,dn:'Another programme wants the same money. The best answer gets it.',
+ steps:[
+ {t:'One question, one proof',d:['Question 1, a real problem? We need a study from Nepal.','Question 2, does a session help? We need a study from schools like ours.','Question 3, how will I know? No study can answer this. We need our own plan.'],see:'Two things to find, and one thing to decide yourself.'},
+ {t:'Find proof for question 1',pic:'cs-nepal',d:['Type consensus.app in the top bar. Sign up with Google.','On the left, click “Paper search”. Copy the words, paste, and click the blue button (1).','Look at the first result (2).'],p:'burn first aid knowledge in Nepal',pl:'Copy the words',see:'A study by Luitel and others, 2025, from a burn hospital in Nepal.'},
+ {t:'Open it and write four things',pic:'cs-nepal',d:['Click “Full text” (3), or the title. Read only the short summary, the “abstract”.','Write: who did it, where, how many people, what they found.'],see:'196 burn patients in Nepal. Only 23% knew first aid. 72% were burned at home. Half needed more than 32 hours to reach that hospital.',stuck:'You can\'t open a study? Then don\'t use it.'},
+ {t:'Find proof for question 2',d:['Search again with these words.','Look for a study in schools, in a country like Nepal. Write the same four things.'],p:'burn first aid education for schoolchildren India',pl:'Copy the words',see:'Gorka and others, 2025. 12 schools in Jammu, India. 1,200 students. After 3 months they still knew more than before.'},
+ OPENG,TEMP,
+ {t:'Let AI write the letter',pic:'pr-ward',d:['Copy, paste, send. The facts are the ones you just found.','You only have to change the facts and the plan next time.'],p:`Write a one-page request from BVS Nepal, a small non-profit that works with burn survivors, to a ward office in Nepal. We ask for Rs 3,00,000 to hold burn first aid sessions in 6 schools.
+
+The reader is the ward chairperson. He is busy and is not a doctor. He asked us three questions. Use each question as a heading and answer it in two or three short sentences.
+
+1. Is this really a problem here?
+2. Does one session change anything?
+3. How will I know that it worked?
+
+RULES. Use only the facts below. Put the source in brackets after each fact, like (Luitel, 2025). Say where the study was done. Do not say that it proves anything about our ward. If something is not known, say so in one sentence. No big words, no pity. Say survivors, never victims. Write [ADD] where we must fill in something.
+
+FACTS
+- Luitel and others, 2025: 196 burn patients in a burn hospital in Nepal. Only 23% knew first aid for burns. 72% were burned at home. Half of them needed more than 32 hours to reach that hospital.
+- Gorka and others, 2025: 12 schools in Jammu, India, 1,200 students. After one burn first aid programme they knew more. After 3 months they had forgotten a little, but still knew more than before.
+- Price and others, 2021: a review of 24 studies in poorer countries. All the teaching programmes improved what people knew. Few of them measured if there were fewer burns.
+
+OUR PLAN
+- 6 schools, one session each, classes 6 to 8, drawings and a Nepali leaflet to take home
+- 5 questions before the session, the same 5 questions after 3 months
+- A two-page result for the ward office in the fourth month
+
+Start with one sentence that says what we ask for. End with one clear next step: a 20-minute meeting on [ADD DATE].
+After the English, write the same page in simple, polite Nepali for a ward office.`,see:'Three questions, three short answers, and the same page in Nepali.'},
+ {t:'Find what the AI added',pic:'pr-ward',d:['Look at box 2: “a Nepali leaflet for survivors and families to take home”.','Is this in our plan? Read the plan again.'],see:'No. The leaflet is for the students. The AI knew that BVS works with survivors, and mixed it in.'},
+ {t:'Keep the honest sentence',pic:'pr-ward',d:['Box 1 says: “We do not know from this study what happens in our ward.”','Don\'t delete it. The chairperson will ask this anyway.','Better: ask the health post for the number of burns last year. Write it there.'],see:'One local number, next to the study from the hospital.'},
+ {t:'Make it official',pic:'g-check',d:['Copy it into docs.new. Fill in every [ADD].','Read the Nepali aloud. Gemini wrote “जलेका”. Do you say “पोलेको”? Change it.','Add the letterhead, the links to the studies, and a signature.'],see:'A letter that you can take to the meeting.'},
+ {t:'A longer proposal? Try Jenni',d:['Type jenni.ai. Sign up with Google. Click “New”, then “Create new document”.','Paste your page. Click after a fact, then “@ Cite”, and search for the study.','It puts the source in the text for you. The free plan allows only a few AI requests.'],see:'A long text with its sources in place.'}],
+ checks:['I opened both studies','Every fact says where the study was done','It says what we don\'t know','The leaflet sentence is repaired','A colleague read the Nepali'],
+ trap:'It is easy to write “Only 23% of people in Nepal know first aid.” The study does not say this. It says 23% of the patients in one hospital. If the chairperson finds one wrong sentence, he stops believing the rest.',
+ ans:`1. Is this really a problem here?
+In a burn hospital in Nepal, only 23% of 196 patients knew first aid for burns, and 72% were burned at home (Luitel, 2025). We do not have numbers for this ward yet. The health post treated [ADD] burns last year.
+
+2. Does one session change anything?
+In 12 schools in Jammu, India, students still knew more three months after a programme (Gorka, 2025). We cannot promise fewer burns. Few studies have measured that (Price, 2021).
+
+3. How will I know that it worked?
+We ask 5 questions before the session, and the same 5 after 3 months. You get a two-page result in the fourth month.`,
+ altp:'For a letter like this, Consensus and Gemini are enough. For a big proposal, pay for one month of Jenni or Consensus, then stop.',
+ alt:[['Tool','Cost','Choose it when'],['Google Scholar','Free, no AI needed','You want to check that a study is real.'],['Gemini Notebook','Free','You already have the reports as PDF files and want answers from them.'],['Jenni','Free: a few AI requests. Plus from 12 dollars a month','You write a long proposal with many sources.'],['Elicit','Free basic plan. Pro 49 dollars a month','You must compare many studies in one table.'],['Consensus Pro','From 12 dollars a month','You search for studies every week.']],
+ n:'The search and the letter prompt were tested on 29 December 2026. All three studies are real, and the numbers come from their summaries: Luitel and others 2025, International Journal of Surgery Open. Gorka and others 2025, Indian Journal of Plastic Surgery. Price and others 2021, Burns and Trauma. The study from Jammu had one programme with presentations, videos and demonstrations for classes 8 to 12, so it is not the same as our single session. Say this if someone asks. The amount of money and the ward are invented. Jenni was not tested, because it needs an account. The steps come from a published guide. Let two people play it: one is the chairperson and asks the three questions, the other answers with the letter.'},
+
+{id:'numbers',team:'All',tool:'Gemini and Google Sheets',url:'https://gemini.google.com',min:35,light:'amber',
+ t:'Budget and feedback, sorted',ne:'बजेट र प्रतिक्रिया, मिलाएर',
+ job:'You have a budget list and a pile of feedback forms. The meeting is in one hour.',get:'A sheet that does the maths, and two clear ideas from the feedback.',why:'You say what you want in normal words. The AI writes the formulas and sorts the comments.',
+ data:[['Line','Budget','Spent'],['Training','250000','232500'],['Printing','80000','92400'],['Travel','120000','61200'],['Office','150000','141000'],['Awareness materials','100000','38500'],['Communication','60000','59400']],dn:'Part 1 is this budget. Part 2 is the feedback, it comes later. Both are invented.',
+ steps:[
+ {t:'Is it okay to share?',d:['A real budget is amber. Write Line A, Line B, or ask your finance lead first.','Salaries, bank details and donor names never go in.','Feedback: take out names and personal stories first.'],see:'Only practice numbers today.'},
+ OPENG,TEMP,
+ {t:'Part 1: ask for the budget sheet',pic:'g-paste',d:['Click the red button. It copies the prompt and the numbers.','Paste it in the box and send.'],wd:1,p:`This is a practice budget. Give me one table that I can export to Google Sheets. The headings are in row 1 and Line is column A.
+Add three columns: Left, Percent, and Status (Over, Watch if 90% or more, or OK). Add a Total row.
+In the new columns and the Total row, write Google Sheets formulas, not results, so it updates when I change a number.
+Under the table, tell me in three short sentences which lines need attention, with the real numbers.
+`,see:'A table with strange text like =B2-C2. Those are formulas. You don\'t need to understand them.',stuck:'It says that it cannot open Google Sheets? Look below that message. The table is there.'},
+ {t:'Send it to Google Sheets',pic:'sh-ask',d:['Under the table, click the three dots (1). Click “Export to Sheets” (2).','A message comes at the top right. Click “Open Sheets”.'],see:'A new tab with a real spreadsheet.',stuck:'The message is gone? Type sheets.google.com. It is the newest file.'},
+ {t:'Test it',pic:'sh-out',d:['Click the box with 92400. Type 70000 and press Enter.','Look at the end of that line. It changed from “Over” to “OK”.','Press Ctrl and Z to bring the old number back.'],see:'The sheet does the maths again, by itself.'},
+ {t:'Ask for a chart',pic:'sh-in',d:['Click the star at the top right (1). Ask (2) and click the arrow (3).','It shows a plan. Read it, then click “Approve”.'],p:'Colour every row red where Status is Over. Then make a chart that compares Budget and Spent for each line.',see:'Red rows and a chart.',stuck:'No star, or “limit reached”? Free accounts get only a few tries each month. Skip this step.'},
+ {t:'Part 2: the feedback',pic:'fb-out',d:['Go back to Gemini. Start a new temporary chat.','Copy, paste, send. The answers are in the same text.'],p:`This is practice feedback from a safety session. Some of it is wrong or repeated.
+
+First, give me one clean table.
+- Write each district name the same way. Remove repeated rows.
+- A score must be 1 to 5. If it is wrong or empty, write CHECK. Do not guess it.
+- Add a column Theme: Language, Pictures, Time, Place, New visit or Learned something.
+- Do not change the comments.
+
+Under the table:
+1. What you changed, one line each, with the row number.
+2. The average score without the CHECK rows. Show the sum.
+3. The two changes that would help most people. For each: how many people asked, their row numbers, and one thing we can do next time.
+4. A thank-you message to the group in simple Nepali, two sentences: what we heard, and what we will change.
+
+DATA:
+No	District	Useful (1-5)	Comment
+1	Lalitpur	5	Very clear, I will tell my mother about the water
+2	lalitpur	4	More time for questions please
+3	Kathmandu	4	चित्र हेर्न डर लाग्यो
+4	Ktm	3	The hall was cold and too small
+5	Bhaktapur	5	नेपालीमा पर्चा चाहियो
+5	Bhaktapur	5	नेपालीमा पर्चा चाहियो
+6	Lalitpur	55	I did not know toothpaste was bad
+7	Kathmandu	4	Please come to our tole also
+8	Bhaktapur	3	Too fast, could not write notes
+9	Lalitpur		Leaflet in Nepali would help my family
+10	kathmandu	5	शनिबार राख्नुस् न`,see:'A clean table with ten rows. It understands the Nepali comments too.'},
+ {t:'Go back to the comments',pic:'fb-idea',d:['Look at the red box. It says 3 people want more time: rows 2, 8 and 10.','Read row 10 again: “शनिबार राख्नुस् न”. Is that about more time?'],see:'Row 10 wants a Saturday. So two people asked for more time, not three.'},
+ {t:'Save it',d:['Click the three dots under the table, then “Export to Sheets”.','Fix row 10 yourself. Read the Nepali message aloud before you send it.'],see:'Two sheets, ready for the meeting.'}],
+ checks:['I changed a number and the sheet changed','I checked one line with a calculator','Wrong scores say CHECK','I read the comments behind each idea'],
+ trap:'Look at the last line of the budget. The total says “OK”, because all lines together are at 82%. But Printing is over by 12,400. A summary can hide a problem. So read the lines too.',
+ ans:[['Line','Left','Percent','Status'],['Training','17,500','93.0%','Watch'],['Printing','-12,400','115.5%','Over'],['Travel','58,800','51.0%','OK'],['Office','9,000','94.0%','Watch'],['Awareness materials','61,500','38.5%','OK'],['Communication','600','99.0%','Watch'],['Total','135,000','82.2%','OK']],
+ altp:'Does the office work in Excel? Try the ChatGPT add-in first. For feedback from the field, use KoboToolbox.',
+ alt:[['Tool','Cost','Choose it when'],['ChatGPT for Excel','Free with limits','You work in Excel, not in Google Sheets.'],['Copilot in Excel','Inside Microsoft 365, from 10 dollars a month','The office already pays for Microsoft 365.'],['Claude for Excel','Paid: 20 dollars a month','You must understand a big, old workbook.'],['KoboToolbox','Free for nonprofits: 5,000 forms a month','You collect answers on phones, also without internet.']],
+ n:'Both parts were tested on a free account on 28 and 29 December 2026. The panel inside Sheets reached its monthly limit after a few requests, so keep it as a bonus and do not use it up the day before. In Excel, Copilot needs a paid Microsoft plan. The average of the feedback is 33 divided by 8, about 4.1. Ten comments are a small group, so never write that everyone wants something.'},
+
+{id:'poster',team:'All',tool:'Canva, connected to Gemini',url:'https://gemini.google.com/customize',min:25,light:'green',
+ t:'Ask AI to make a poster in Canva',ne:'AI लाई Canva मा पोस्टर बनाउन लगाउने',
+ job:'You need a poster for a school wall, today.',get:'A Canva poster from one prompt. You can still change every word.',why:'A connector joins Gemini and Canva. It works with free accounts.',
+ data:`TITLE: पोलेमा के गर्ने?
+STEP 1: चिसो बगिरहेको पानीले सेलाउनुहोस्
+STEP 2: औंठी र कसिएका गहना फुकाल्नुहोस्
+STEP 3: सफा कपडाले छोप्नुहोस्
+STEP 4: स्वास्थ्य संस्था जानुहोस्
+RED STRIP: बरफ, तेल, टुथपेस्ट नलगाउनुहोस्`,dn:'What to do for a burn? 1 Cool with running water. 2 Take off rings and tight jewellery. 3 Cover with a clean cloth. 4 Go to a health facility. No ice, oil or toothpaste.',
+ steps:[
+ {t:'Find Canva in Gemini',pic:'cv-find',d:['A connector (जोड्ने साधन) is a plug. You talk to Gemini, and Gemini asks Canva.','Open gemini.google.com. On the left, click the last small icon, “Customize” (1).','Click “Canva” (2).'],see:'A page with the Canva logo.',stuck:'No Canva? Set your Google language to English. ChatGPT has it too: Plugins, search “Canva”.'},
+ {t:'Read, then connect',pic:'cv-con',d:['Who made it? Look under “Made by”: Canva Pty Ltd. Good.','What can it do? It can see, make and change your designs.','Click “Connect”. Log in to Canva and click “Allow”.'],see:'You are back in Gemini, and Canva is connected.'},
+ {t:'Give it a real design order',d:['Start a new chat. Not a temporary one.','Type @ and choose Canva. Copy the prompt and the words, paste, send.','Wait a minute or two.'],wd:1,p:`Make one A3 portrait poster in Canva for a school wall in Nepal. Children of 10 and their parents must understand it in five seconds, from three metres away.
+
+LANGUAGE: every word on the poster is in Nepali. Copy the text below letter by letter. Do not translate it. Add no other words. Use the font Mukta.
+
+LAYOUT, from top to bottom:
+1. The title, very large.
+2. Four steps in a 2 by 2 grid. Each step has a big number, one simple drawing and its line of text. Drawings: a hand under a tap, a ring, a clean cloth, a health post.
+3. A red strip with the last line in white.
+4. An empty white strip at the bottom for our logo and phone number.
+
+STYLE: flat drawings with thick lines, white background, dark text, one blue and one red. Lots of empty space. No photos, no faces, no wounds, no fire.
+`,see:'A picture of your poster, and a link to Canva.'},
+ {t:'Why did this prompt work?',pic:'cv-new',d:['It says who reads it, and from where.','It says where everything goes, and which colours.','It says what must not be there.'],see:'This is what we got on the first try. A short prompt had given us an English poster.'},
+ {t:'Now find the mistake',pic:'cv-new',d:['It looks finished. Read every word aloud, letter by letter.','Compare it with our text. One word is wrong.'],see:'Step 1 says “बगिरहेवो”. It must be “बगिरहेको”.'},
+ {t:'Ask for one repair',d:['Same chat. Change the words in this prompt to fit your own mistake.','Copy, paste, send. Or click the word in Canva and type it yourself.'],p:'In step 1, change बगिरहेवो to बगिरहेको. Change nothing else on the poster.',see:'The same poster with the right word.'},
+ {t:'Finish it in Canva',pic:'cv-share',d:['Click the link. Add the logo (“Uploads” on the left) and the phone number.','Click “Share”, “Download”, and choose PDF for printing.','Shared account? Go back to “Customize”, “Connectors”, and remove Canva.'],see:'A file that you can print.'}],
+ checks:['I read every word aloud','A second Nepali speaker read it','A medical person said yes','The phone number works'],
+ trap:'The better a picture looks, the less we read it. One wrong letter in a big title goes on fifty walls. Always: one person reads the words aloud, and another person looks at the original text.',
+ ans:`Use the same order for other designs
+
+WHO reads it, and where
+LANGUAGE and exact words
+LAYOUT, from top to bottom
+STYLE: colours, kind of drawing
+NOT: what must not be there
+
+Try: a picture for Facebook, an invitation for a school event, five slides from a report`,
+ altp:'First, apply for Canva for Nonprofits. If BVS is approved, you do not need Canva Pro.',
+ alt:[['Tool','Cost','Choose it when'],['Canva for Nonprofits','Free for approved charities, up to 50 people','Always apply for this first. The whole team can use it.'],['Canva Pro','About 144 dollars a year','You were not approved, but you need more AI pictures.'],['Adobe Express','Free plan. Premium is free for approved nonprofits','You want other templates. Check first if Nepal is accepted.'],['Gemini pictures','Free with limits','You need one drawing without any text.']],
+ n:'We made this poster on 29 December 2026 with this prompt and the Canva connector, but from Claude, not from Gemini, and on a Canva account for nonprofits. The Gemini pages up to Connect were opened on a free account, but we did not press Connect there. Do it once yourself before the day. Canva says that the connector works with free accounts and uses the monthly Canva AI allowance. The Nepali text needs a colleague and a medical person.'},
+
+{id:'social',team:'All',tool:'Gemini, Google Vids, Business Suite',url:'https://gemini.google.com',min:50,light:'green',
+ t:'One message: a post, a picture, a video',ne:'एउटै सन्देश: पोस्ट, तस्बिर र भिडियो',
+ job:'You want mothers to know what to do for a burn. Tomorrow it should be on Facebook.',get:'One post, one drawing and one short video, checked and planned.',why:'You bring three facts. AI makes the text, the picture and the clip from the same facts.',
+ data:`WHAT GOES IN: three facts
+1. Cool a burn quickly with clean, cool running water.
+2. No ice, oil, butter, ghee or toothpaste.
+3. Go to a health facility quickly if the burn is large or deep, or from electricity or chemicals.
+
+WHAT COMES OUT
+A Facebook post, a drawing, a 25-second video`,dn:'Our facts, from the WHO page on burns. The AI adds none of its own.',
+ steps:[
+ {t:'What do people type?',pic:'so-goog',d:['Open google.com. Type पोलेको and a space. Do not press Enter.','Look at the list. These are things people search for.','Write down one line. We start our post with it, so people can find us. This is called SEO.'],see:'In our test: “पोलेको घाउमा के लगाउने”, what to put on a burn.',stuck:'Your list can be different. That is fine.'},
+ OPENG,TEMP,
+ {t:'One prompt for post and video',pic:'so-all',d:['Copy, paste, send. Change the search words if you found better ones.'],p:`You make social media for a small non-profit in Nepal that works on burns. Make one Facebook post and one 25-second video from the facts below. They are for mothers at home.
+
+FACTS. Use only these. Add no other advice.
+1. Cool a burn quickly with clean, cool running water.
+2. No ice, oil, butter, ghee or toothpaste.
+3. Go to a health facility quickly if the burn is large or deep, or from electricity or chemicals.
+
+PEOPLE SEARCH FOR: पोलेको घाउमा के लगाउने
+
+PART A. THE POST, in Nepali, under 60 words.
+Line 1: the search words above, as a question.
+Line 2: the answer, in one short sentence.
+Then: what not to use. Then: when to go to a health facility.
+Last line: ask people to share it with one mother they know.
+Three hashtags.
+
+PART B. THE VIDEO, as a table with four rows: seconds, what we see, what the speaker says in Nepali, words on the screen in Nepali.
+Row 1 is the hook: a surprising question about toothpaste.
+The speaker is a real staff member. What we see: only objects, hands and drawings. About 55 Nepali words in total.
+
+PART C. One alt text line in Nepali for a drawing of two hands under a tap.
+
+STYLE. Everyday spoken Nepali, short sentences, warm and calm. No fear, no blame, no emojis. Spell every word carefully.
+After part C, give the whole thing in English, so my colleague can check it.`,see:'A post, and a plan for the video, second by second.'},
+ {t:'Find two mistakes',pic:'so-all',d:['The picture shows our result. Look at the red boxes.','Box 1: our fact has five things. Which one is missing?','Box 2: “बिजुली र रसायन”. Electricity AND chemicals? Our fact says OR.'],see:'Butter (मक्खन) is missing. And one small word changes who goes to hospital.'},
+ {t:'Repair it',d:['Same chat. Copy, paste, send.'],p:`Two repairs. In the post and in the video, the list must have all five: बरफ, तेल, मक्खन, घिउ, मञ्जन. In the last row of the video, write वा, not र, between electricity and chemicals.
+Then compare every sentence with my three facts. List anything that is missing or added. Give me the final post and the final video table.`,see:'The final text. Save it in a document.'},
+ {t:'Make the drawing',pic:'so-img',d:['Same chat. Copy, paste, send. Wait about half a minute.','Count the fingers. Then click the arrow at the top right to download.'],p:'Make a square picture for Facebook. A simple flat drawing, not a photo: two hands under a water tap in a Nepali kitchen, clean cool water running. Calm colours, lots of empty space at the top. No text, no wounds, no faces.',see:'A drawing with space for your words. Add the words in Canva, not here.'},
+ {t:'Open Google Vids',pic:'vd-start',d:['Use a computer. Type docs.google.com/videos in the top bar.','Click “Create AI videos”.'],see:'An empty video with buttons on the right.',stuck:'No AI videos? Film a real tap with your phone. That is just as good.'},
+ {t:'Make a short clip',pic:'vd-prompt',d:['Click “AI Video” on the right (1).','Paste the prompt (2). Click the arrow (3). Wait about a minute.','Click “Insert” under the clip. If you don\'t, it is lost.'],p:'A simple flat cartoon, not realistic. A brass water tap in a tidy Nepali kitchen. Clean cool water runs gently over two hands. Calm colours, soft morning light. No faces, no text, no wounds. Slow and quiet.',see:'Ten seconds of video. This is for seconds 6 to 13 of your plan.'},
+ {t:'Add your voice and your words',pic:'vd-out',d:['Click “Record” on the right. A staff member reads the script. A real voice is warmer than a robot.','Click “Text”. Type the words for the screen. Many people watch without sound.','Do the other rows the same way: a clip, a drawing or your own film.'],see:'A video with a voice and words.'},
+ {t:'Download the video',pic:'vd-file',d:['Click “File” (1), then “Download” (2).'],see:'A video file on your computer.'},
+ {t:'A second person says yes',d:['Give your chair to the person next to you. They read the text aloud and watch the video.','For first aid, a medical person must say yes too.'],see:'Two names. No second person? Then no post.'},
+ {t:'Plan it in Business Suite',pic:'m-sched',d:['Type business.facebook.com. Use a test Page. Click “Planner”, then “Create post”.','Paste the text. Add the picture or the video, and the alt text.','Turn on “Set date and time” (1). Choose the time (2). Click “Schedule” (3).','Then open the post again and delete it. This is only practice.'],see:'Your post on a day in the planner, and then an empty day again.',stuck:'No Page? Watch the trainer. And don\'t click “Publish”. That posts it now.'}],
+ checks:['It begins with words that people search for','All three facts are there, complete','It is a drawing, not a fake photo','Two people said yes','I deleted the practice post'],
+ trap:'It is so easy now to make a “real” woman in a “real” hospital. Don\'t. People were angry with charities that did it, and stopped trusting them. Realistic AI pictures and videos also need an AI label on Facebook. A clear drawing does not.',
+ ans:`पोलेको घाउमा के लगाउने?
+सफा, चिसो बगिरहेको पानीले तुरुन्तै सेलाउनुहोस्।
+बरफ, तेल, मक्खन, घिउ वा मञ्जन नलगाउनुहोस्।
+घाउ ठूलो वा गहिरो छ भने, वा बिजुली वा रसायनले पोलेको हो भने, तुरुन्तै स्वास्थ्य संस्था जानुहोस्।
+यो कुरा एक जना आमालाई सुनाउनुहोस्।
+
+To be found on Google too
+1. Google Business Profile: a public address and phone number
+2. The same name and phone number everywhere
+3. One clear page on your website for each question people ask`,
+ altp:'Film on a phone, cut in CapCut, plan in Business Suite. All of it is free.',
+ alt:[['Tool','Cost','Choose it when'],['CapCut','Free. Automatic subtitles need Pro, 20 dollars a month','You cut real phone videos. Never upload a survivor.'],['Canva','Free with limits','You want ready video and post templates.'],['Buffer','Free: 3 accounts, 10 planned posts each. Then from 5 dollars for each account','You also post on LinkedIn, TikTok or YouTube.'],['Google AI Pro','20 dollars a month','You make AI clips every week.']],
+ n:'This lab has three natural stops: after the repair, after the drawing, and after the video. With little time, do the text and the drawing, and show the video on the big screen. The first text prompt, the drawing and the clip were tested on 28 and 29 December 2026 on free accounts. The repair prompt was not tested. Google Vids showed an offer of up to 25 free AI clips until 31 January, so check it again. We could not open Business Suite without a Page, so that picture is a drawing. Never switch on an AI that answers messages: a survivor may be writing.'},
+
+{id:'monday',team:'All',tool:'Gemini, connected to Gmail',url:'https://gemini.google.com/scheduled',min:30,light:'green',
+ t:'A Monday email that writes itself',ne:'आफैं तयार हुने सोमबारको इमेल',
+ job:'Every Monday somebody must remind the team. Every Monday somebody forgets.',get:'AI writes the email every week. You press one button, and everyone gets it.',why:'It joins two helpers: a scheduled task and the Gmail connector. Both are free.',
+ data:`WHAT IS IN IT EVERY WEEK
+- Field reports are due on Friday
+- Team meeting on Wednesday at 11
+- One burn safety fact from our own list
+- One question for the team
+
+WHAT IS NEVER IN IT
+Names, cases, donors, money`,
+ steps:[
+ {t:'Use the right account',d:['This connector can read the mail in the account. So never use a mailbox that survivors write to.','Make one new Gmail account for office news. It has no old mail in it.','For today: send it only to yourself.'],see:'An empty mailbox that only sends news.'},
+ OPENG,TEMP,
+ {t:'Test the text first',pic:'mo-out',d:['Copy, paste, send. Read it like a tired colleague on Monday.','Change the prompt until you like it.'],p:`Write our Monday email to the staff of a small non-profit in Nepal that works on burns. Date it with the coming Monday.
+
+Subject: Monday note, and the date.
+Body, in simple English, under 120 words:
+1. Good morning, and one line that says what is inside.
+2. This week: field reports are due on Friday. Team meeting on Wednesday at 11.
+3. Safety fact of the week. Choose one from this list and do not add to it: cool a burn with cool running water; no ice, oil, butter or toothpaste; take off rings and tight things early; keep hot liquids away from children.
+4. One question for the team that they can answer in one line. For example: what did people ask you in the field last week?
+Sign: BVS office.
+
+Then write the same as a WhatsApp message in simple Nepali, under 50 words.
+No names, no cases, no donors, no money. Friendly and calm. No emojis.`,see:'A short email, and a Nepali message for the group.'},
+ {t:'Connect Gmail',pic:'ws-con',d:['Click “Customize” on the left. Click “Google Workspace”.','Read the list. It can read your mail, files and calendar, not only write.','Is it the right account? Click “Connect”.'],see:'Google Workspace is in your list of connectors.',stuck:'It says that activity is off? Schedules need “History” in the Gemini settings. Then Google keeps these chats, so nothing private goes in.'},
+ {t:'Open “Scheduled”',pic:'g-sched1',d:['On the left, click the clock (1).','Click the pen on the right (2).'],see:'An empty form on the right side.',stuck:'No clock? Use the text from the test, and in Gmail click the arrow next to “Send”, then “Schedule send”.'},
+ {t:'Give it the Monday job',pic:'g-sched2',d:['Name (1): Monday email. Plan (2): paste the text below.','Write your own address in the brackets.','Repeat (3): Weekly, Monday. Click “Create” (4).'],p:`Every Monday, write and send our staff email with Gmail.
+To: [YOUR OWN EMAIL]
+Subject: Monday note, and today's date.
+Body, in simple English, under 120 words:
+1. Good morning, and one line that says what is inside.
+2. This week: field reports are due on Friday. Team meeting on Wednesday at 11.
+3. Safety fact of the week. Choose one from this list, not the same as last week, and do not add to it: cool a burn with cool running water; no ice, oil, butter or toothpaste; take off rings and tight things early; keep hot liquids away from children.
+4. One question for the team that they can answer in one line.
+Sign: BVS office.
+Under the email, in this task only, write the same as a WhatsApp message in simple Nepali, under 50 words.
+Do not read my other emails. No names, no cases, no donors, no money.
+Always show me the email and ask me before you send it.`,pl:'Copy the job',see:'“Monday email” in your list.'},
+ {t:'What you do on Monday',d:['Gemini has the email ready and asks you: may I send it?','Read it. Is the meeting really on Wednesday this week?','Click “Allow once”. Never “Always allow”. Then it would send without you.','Copy the Nepali text into the WhatsApp group yourself.'],see:'One minute of work. Everyone has the message.'},
+ {t:'Send it to everyone',d:['Ten addresses in one prompt is a mess. Make one address for all.','Open groups.google.com. Click “Create group”. Add the staff.','Put the group address in the job, in place of your own.'],see:'One address, for example our-team@googlegroups.com. New colleague? Add them once.'},
+ {t:'Learn to stop it',d:['Click the clock. Open your job. Click “More”, then “Pause” or “Delete”.','Delete the practice job now.','Not using Gmail in Gemini? Disconnect it under “Customize”, “Connectors”.'],see:'No job is running by accident.'}],
+ checks:['The mailbox has no survivor messages','It asks me before it sends','I chose “Allow once”','I know how to pause it'],
+ trap:'The machine never forgets. That is also the problem. On a holiday Monday it still writes “meeting on Wednesday at 11”. It does not know that the office is closed. That is why a person reads it before it goes.',
+ ans:`Subject: Monday note, 4 January 2027
+
+Good morning. Here is our plan, a safety fact and one quick question.
+
+Field reports are due on Friday. Our team meeting is on Wednesday at 11.
+
+Safety fact: cool a burn with cool running water. No ice, oil, butter or toothpaste.
+
+What did people ask you in the field last week? Please answer in one line.
+
+BVS office
+
+Can a robot write in our WhatsApp group?
+We don't let it. It could read what everybody writes. You copy the message, and the group stays private.`,
+ altp:'For your own team, Gemini or “Schedule send” is enough. For many supporters, use Brevo.',
+ alt:[['Tool','Cost','Choose it when'],['Gmail “Schedule send”','Free, no AI connection','You write it yourself and only choose the time.'],['ChatGPT scheduled tasks','Free: up to three','You want a reminder or a draft, only for you.'],['Brevo','Free: 300 emails a day','You write to hundreds of supporters.'],['Make','Free: 1,000 credits a month. Then from 12 dollars','A technical colleague joins many apps.'],['Zapier','Free: 100 tasks a month. Then from 20 dollars','The same, but simpler. The free plan joins only two apps.']],
+ n:'Google opened these tasks to free personal accounts in December 2026. Its help pages say: 18 or older, a personal account, History on, up to 10 schedules, and free accounts choose a part of the day, not an exact time. Gemini is designed to ask before it sends an email. The text was tested on 29 December 2026. We did not connect Gmail and did not save or send anything, so do it once yourself, to your own address. The first run is a week away, so for a live show choose Once or Daily, or ask for it in a normal task. About WhatsApp: since January 2026 Meta does not allow general AI assistants on its business service.'}
+];
+const LIGHT={green:['Green','Safe to use here'],amber:['Amber','Codes or blanks only'],red:['Red','No AI for this']};
+const TEAMS=[['All','Practice']];
+const labIdx=i=>steps.findIndex(s=>s.dataset.lab===String(i));
+const tableHTML=r=>`<div class="tbl"><table><tr>${r[0].map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${r.slice(1).map(x=>`<tr>${x.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const show_=x=>Array.isArray(x)?tableHTML(x):`<pre class="outp">${esc(x)}</pre>`;
+const toText=x=>Array.isArray(x)?x.map(r=>r.join('\t')).join('\n'):x;
+const withData=s=>!!s.wd;
+let labDone=store.get('labs',{});
+function lab(i){
+ const L=LABS[i],box=$('#lab'+i),N=L.steps.length+4+(L.alt?1:0);let k=0,seen=false,tk=store.get('tq'+i,[]);
+ const lt=LIGHT[L.light];
+ function draw(){
+  box.closest('.step').classList.toggle('compact',k>0);
+  let b='';
+  const top=(name)=>`<div class="labtop"><span class="ct">${name}</span><button class="mini" data-a="menu">All practice</button></div><div class="pips">${Array.from({length:N},(_,j)=>`<i class="${j<=k?'on':''}"></i>`).join('')}</div>`;
+  if(k===0)b=top('The job')+`<p class="item">${esc(L.job)}</p><dl class="facts"><div><dt>You will have</dt><dd>${esc(L.get)}</dd></div><div><dt>Tool</dt><dd>${L.url?`<a href="${L.url}" target="_blank" rel="noopener">${esc(L.tool)}</a>`:esc(L.tool)}</dd></div><div><dt>Why this one</dt><dd>${esc(L.why)}</dd></div><div><dt>Data light</dt><dd><i class="lt ${L.light}"></i>${lt[0]}: ${lt[1]}</dd></div></dl><p class="remind"><b>Reminder</b><span>Look at the colour.</span><span>Take names out.</span><span>Check the answer.</span><span>You decide.</span></p>`;
+  else if(k===1)b=top('Practice data')+(L.dn?`<p class="hint2">${esc(L.dn)}</p>`:'')+(L.img?`<div class="imgd"><a href="img/${L.img}" target="_blank" rel="noopener"><img src="img/${L.img}" alt="Practice form with a private box covered"></a>${show_(L.data)}</div>`:show_(L.data))+`<div class="row"><button class="go" data-a="copyd">${L.dl||'Copy the data'}</button></div>`;
+  else if(k<L.steps.length+2){const s=L.steps[k-2];
+   b=top(`Step ${k-1} of ${L.steps.length}`)+`<p class="item">${esc(s.t)}</p><div class="gd${s.pic?'':' solo'}">${s.pic?`<button class="shot" data-a="pic" data-p="${s.pic}" aria-label="Make the picture bigger"><img src="img/x-${s.pic}.webp" alt="Screen for: ${esc(s.t)}"><span>Tap to see it bigger</span></button>`:''}<div><ol class="steps">${s.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>${s.p?`<pre class="outp">${esc(s.p)}</pre><div class="row"><button class="go" data-a="copyp">${s.pl||(withData(s)?'Copy prompt and data':'Copy the prompt')}</button></div>`:''}${s.see?`<p class="see"><b>You should see</b> ${esc(s.see)}</p>`:''}${s.stuck?`<p class="stuck"><b>Stuck?</b> ${esc(s.stuck)}</p>`:''}</div></div>`}
+  else if(k===L.steps.length+2)b=top('Check')+`<p class="item">Tick what is true</p><div class="ticks">${L.checks.map((c,j)=>`<button data-c="${j}" class="${tk.includes(j)?'on':''}" aria-pressed="${tk.includes(j)}">${tk.includes(j)?'✓':'○'} ${esc(c)}</button>`).join('')}</div>`;
+  else if(L.alt&&k===N-1)b=top('Other tools')+`<p class="item">Other tools for the same job</p><div class="altt">${L.alt.slice(1).map(x=>`<div><b>${esc(x[0])}</b><i>${esc(x[1])}</i><span>${esc(x[2])}</span></div>`).join('')}</div><p class="see"><b>Our advice</b> ${esc(L.altp)}</p><p class="hint2">Prices in US dollars, checked in December 2026. They change.</p>`;
+  else b=top('Compare')+(seen?`<p class="trap"><b>Watch for this.</b> ${esc(L.trap)}</p><p class="hint2">One good answer. Yours can be different.</p>${show_(L.ans)}`:`<p class="item">One thing often goes wrong here. Did you catch it?</p><div class="row"><button class="go" data-a="see">Show me</button></div>`);
+  box.innerHTML=b+`<div class="row nav2"><button data-a="p" ${k?'':'disabled'}>← Step back</button>${k<N-1?`<button class="go" data-a="n">${k===0?'Start':'Next step →'}</button>`:`<button class="go" data-a="fin">${labDone[L.id]?'Done ✓':'Mark as done'}</button>`}</div>`}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,st=box.closest('.step');
+  if(b.dataset.c!=null){const j=+b.dataset.c;tk=tk.includes(j)?tk.filter(x=>x!==j):[...tk,j];store.set('tq'+i,tk);draw();return}
+  if(a==='n'){k++;draw();[k-1,k].forEach(q=>{const z=L.steps[q];if(z&&z.pic)new Image().src='img/x-'+z.pic+'.webp'});st.scrollTop=0}else if(a==='p'){k--;draw();st.scrollTop=0}
+  else if(a==='menu')go(steps.findIndex(s=>s.dataset.t==='All practice'),-1);
+  else if(a==='see'){seen=true;draw()}
+  else if(a==='fin'){labDone[L.id]=!labDone[L.id];store.set('labs',labDone);draw();menu()}
+  else if(a==='copyd')copyText(toText(L.data),b,box.querySelector('.outp,.tbl'));
+  else if(a==='copyp'){const s=L.steps[k-2],o=box.querySelector('.outp'),t=withData(s)?s.p+'\n'+toText(L.data):s.p;if(withData(s))o.textContent=t;copyText(t,b,o)}
+  else if(a==='pic'){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<img src="img/x-${b.dataset.p}.webp" alt="The same picture, larger"><button>Close</button>`;z.addEventListener('click',()=>z.remove());box.appendChild(z)}});
+ draw()}
+let tm=store.get('team',null);
+function menu(){const box=$('#menu');box.innerHTML=`<p class="ct">${LABS.filter(l=>labDone[l.id]).length} of ${LABS.length} done</p><div class="lablist">${LABS.map((l,i)=>`<button data-l="${i}"><em>${labDone[l.id]?'✓':(i||'★')}</em><b>${esc(l.t)}</b><span>${esc(l.tool)} · ${l.min} min</span></button>`).join('')}</div>`}
+$('#menu').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(labIdx(b.dataset.l),1)});
+LABS.forEach((_,i)=>lab(i));menu();
+
+/* catch the mistakes */
+(function(){
+ const S=[['We held 3 sessions in Kavre.',0],['We reached 94 people.','The notes say 84. One wrong digit.'],['Of these, 50 were women.',0],['We gave out 90 leaflets.',0],['Everyone said the sessions were very useful.','The notes don\'t say this. It was made up.'],['According to WHO, 40% of burns in Nepal happen in kitchens.','A made-up number with a real name on it. We invented it for this game. Never use it.'],['One session had no projector.',0],['Burn victims in the area are now safe.','Nobody can promise this. And we say "survivors".']];
+ const box=$('#catch');let hit=[],msg='';const bad=S.filter(s=>s[1]).length;
+ function draw(){box.closest('.step').classList.toggle('compact',!!msg);box.innerHTML=`<p class="hint2"><b>The notes:</b> 3 sessions in Kavre. 84 people: 50 women, 34 men. 90 leaflets. One session had no projector.</p><p class="ct">The AI's report. Tap what is wrong. Found ${hit.length} of ${bad}</p><p class="note">${S.map((s,i)=>`<button class="tok${hit.includes(i)?' hit':''}" data-i="${i}">${esc(s[0])}</button>`).join(' ')}</p><p class="why" aria-live="polite">${esc(msg)}</p>${hit.length===bad?'<div class="row"><button data-again="1">Play again</button></div>':''}`}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.again){hit=[];msg='';draw();return}
+  const i=+b.dataset.i,s=S[i];if(s[1]){if(!hit.includes(i))hit.push(i);msg=s[1]+(hit.length===bad?' You found all four.':'')}else msg='This one matches the notes. It is fine.';draw()});
+ draw()})();
+
+/* automate? */
+cardGame('#auto',[
+ {q:'A reminder every Monday: which report is due?',a:'Let it run',w:'It only writes to you, and nothing private is inside.'},
+ {q:'A thank-you email to a donor.',a:'AI drafts, I send',w:'Use blanks. A person fills them in and presses Send.'},
+ {q:'Answer a private Facebook message: "I was burned. Please help."',a:'Never',w:'A person answers, quickly. No robot and no ready reply in place of help.'},
+ {q:'Every Monday, write the staff email and ask me before sending.',a:'AI drafts, I send',w:'It asks, you read, you click “Allow once”.'},
+ {q:'A Facebook post with first aid advice.',a:'AI drafts, I send',w:'A medical person checks it, a second person approves, then you schedule it.'},
+ {q:'Choose which survivor gets support first.',a:'Never',w:'People decide about people.'},
+ {q:'Let a robot join the staff WhatsApp group to write summaries.',a:'Never',w:'It would read everything, also the things about cases.'},
+ {q:'A weekly list of new WHO pages on burns.',a:'Let it run',w:'Public information, sent only to you. Open the link before you share it.'}
+],['Let it run','AI drafts, I send','Never'],(r,n)=>r>=7?'You know where the person must stand.':'Ask: who gets hurt if it goes wrong at night?');
+
+/* swap and check */
+(function(){const Q=[['Numbers','Add them up again. Do they match the notes?'],['Facts','Point to each fact. Where did it come from?'],['Extra','Is there anything the notes never said?'],['People','Could you guess who someone is?'],['Words','Kind and plain? "Survivors", not "victims"?'],['Nepali','Would you say it like this?']];
+ const box=$('#swap');let k=0,r={};
+ function draw(){if(k>=Q.length){const f=Q.filter((_,i)=>r[i]===0).map(q=>q[0]);box.innerHTML=`<p class="ct">Give it back</p><p class="item">${f.length?'Fix first: '+f.join(', '):'It is ready for a second person to approve.'}</p><p class="why">Tell your partner one good thing, and one thing to fix.</p><div class="row"><button data-a="r">Check another</button></div>`;return}
+  box.innerHTML=`<p class="ct">${k+1} of ${Q.length} · ${Q[k][0]}</p><p class="item">${esc(Q[k][1])}</p><div class="row ch"><button data-v="1">Good</button><button data-v="0">Needs work</button></div>`}
+ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a){k=0;r={}}else{r[k]=+b.dataset.v;k++}draw()});draw()})();
+
+/* save your prompt */
+builder('#b-card',{key:'card',name:'prompt card',tip:'Send this to the team folder. In Session 6 it becomes part of your plan.',f:[
+ {id:'n',l:'What is the job?',h:'A short name others can find.',p:'Monthly report from field notes'},
+ {id:'t',l:'Which tool?',h:'The one that worked for you.',p:'Gemini, temporary chat'},
+ {id:'p',l:'The prompt',h:'Paste the one that worked. No private data in it.',p:'Turn these field notes into one report section. Use only the facts below. Add nothing. If something is missing, write [CHECK].'},
+ {id:'g',l:'What must never go in?',h:'Think of green, amber and red.',p:'Names, places or dates about a survivor'},
+ {id:'c',l:'Who checks it, and what?',h:'A role, and the one thing to look at.',p:'Programme lead adds up the numbers'}],
+ make:v=>`PROMPT CARD\n${line('Job: ',v.n)}${line('Tool: ',v.t)}${line('Prompt: ',v.p)}${line('Never put in: ',v.g)}${line('Checked by: ',v.c)}Date: December 2026`});
+
+
+
+sheetPanel('#sheet',5);readsPanel('#reads',5);
+go(location.hash==='#start'?steps.findIndex(s=>s.dataset.lab==='0'):Math.min(store.get('step',0),steps.length-1),0);
+}
+</script>
+</body>
+</html>
