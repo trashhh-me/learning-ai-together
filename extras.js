@@ -1,12 +1,12 @@
 /* cheat sheets, tools cheat sheet and resources, shared by all pages */
 (function(){
-const css=`.xsh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center}
+const css=`h2[tabindex],.qq[tabindex],h3[tabindex]{outline:none!important}.xsh{display:grid;gap:12px}.xss{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:16px;align-items:start}.step:has(#sheet) .in{max-width:1080px}
 .xsh .pic{border:0;padding:0;background:none;border-radius:16px;min-height:0;cursor:zoom-in}.xsh .pic:hover{background:none}
-.xsh img{display:block;height:min(62vh,600px);width:auto;max-width:100%;border-radius:16px;border:1px solid var(--line)}
+.xsh img{display:block;height:auto;width:auto;max-height:min(50vh,640px);max-width:100%;border-radius:16px;border:1px solid var(--line)}
 .xsh ol,.xsh ul{margin:0 0 14px;padding-left:1.3em}.xsh li{margin:.35em 0}.xsh .btm{font-weight:800;color:var(--plum);font-size:1.15rem;margin:.2em 0 1em}
 .xbtn{display:inline-grid;place-items:center;min-height:48px;padding:6px 20px;border-radius:999px;background:var(--lav);color:#fff!important;text-decoration:none;font-weight:700}.xbtn.lt{background:var(--sun);color:var(--ink)!important}
 .xrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.xbig{position:fixed;inset:0;z-index:80;background:rgba(44,18,16,.86);display:grid;place-items:center;padding:12px;cursor:zoom-out;overflow:auto}.xbig img{max-width:100%;max-height:96vh;border-radius:14px}
+.xbig{position:fixed;inset:0;z-index:80;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}.xbig img{display:block;width:100%;min-width:1150px;height:auto}.xbig button{position:fixed;top:10px;inset-inline-end:10px;background:var(--plum);color:#fff;box-shadow:0 3px 14px rgba(0,0,0,.3)}.xbig button:hover{background:var(--acc)}
 .xrd{display:grid;gap:10px;margin:0 0 16px;padding:0;list-style:none}
 .xrd li{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
 .xrd a{font-weight:800;font-size:1.08rem}.xrd p{margin:.15em 0 0;max-width:none}.xrd small{color:var(--mute);font-size:.9rem}
@@ -15,7 +15,7 @@ const css=`.xsh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;a
 .xt table{border-collapse:collapse;width:100%;margin:12px 0;font-size:1rem;line-height:1.35}.xt th{text-align:start;color:var(--plum);padding:6px 10px;font-size:.95rem}.xt td{border-top:1px solid var(--line);padding:9px 10px;vertical-align:top}.xt td:first-child{font-weight:800;white-space:nowrap}
 .xt .cn{display:block;font-weight:600;font-size:.85rem;color:var(--acc);white-space:nowrap}.xt .st{background:var(--sun);border-radius:14px;padding:10px 14px}.xt .wa{color:var(--no);font-weight:700}
 .step.tall{align-items:start}
-@media(max-width:700px){.xsh{grid-template-columns:1fr;gap:12px;justify-items:center}.xsh img{height:auto;max-height:50vh}.xsh .txt{width:100%}.xsh ol,.xsh .btm{display:none}
+@media(max-width:700px){.xss{grid-auto-flow:row}.xsh img{max-height:none;width:100%}
 .xjobs{grid-template-columns:1fr 1fr;gap:8px}.xjobs button{font-size:.95rem;padding:8px 12px}
 .xt table,.xt tbody,.xt tr,.xt td{display:block;width:100%}.xt tr:first-child{display:none}.xt tr{border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:8px;background:var(--field)}.xt td{border:0;padding:2px 0}.xt td:first-child{font-size:1.1rem}.xt .cn{display:inline;margin-inline-start:8px}}
 @media print{.xbig{display:none}}`;
@@ -25,17 +25,18 @@ const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"
 /* ---------- cheat sheets ---------- */
 const S={
 1:['What is AI?',['It finds patterns, then guesses.','It sounds sure, even when it is wrong.','Ask twice, get two answers.','It may not know today’s news.','What you type leaves the room.'],'Using it is a choice.'],
-2:['Asking well',['Role: who should it be?','Task: what should it do?','Format: how should it look?','Show an example.','Big job? Go step by step.','Let it ask you first.'],'If it works, it works.'],
-3:['Staying safe',['Red: survivors. Never. Amber: internal. Clean it first. Green: public. Go.','Write [NAME], not her name.','Turn training off.','Check every fact.','Urgent and secret? Call back.','Ask who is left out.'],'Survivors need people.'],
-4:['The right tool',['Write or simplify: chat tool','Ask about a long file: notebook tool','Find studies: research tool','Make a poster: design tool','Budget or chart: spreadsheet','About a survivor: no AI'],'Job first. Tool last.'],
+2:['Ask well',['Role: who should it be?','Task: what should it do?','Format: how should it look?','Show an example.','Big job? Go step by step.','Let it ask you first.'],'If it works, it works.'],
+3:['Stay safe',['Red: survivors. Never. Amber: internal. Clean it first. Green: public. Go.','Write [NAME], not her name.','Turn training off.','Check every fact.','Urgent and secret? Call back.','Ask who is left out.'],'Survivors need people.'],
+4:['Which tool?',['Write or simplify: chat tool','Ask about a long file: notebook tool','Find studies: research tool','Make a poster: design tool','Budget or chart: spreadsheet','About a survivor: no AI'],'Job first. Tool last.'],
 5:['AI in our work',['Colour','Names out','Clear prompt','Check','A person decides'],'AI drafts. We check.'],
 6:['Our rules, our plan',['One page of clear rules.','One contact person.','One team, one job, one month.','Count the minutes, and the mistakes.','Something wrong? Stop and tell.','Her safety comes first.'],'We decide.']};
-function big(n){const d=document.createElement('div');d.className='xbig';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cheat sheet, large');d.tabIndex=-1;d.innerHTML=`<img src="img/sheet${n}.webp" alt="${E(alt(n))}">`;
- const off=e=>{if(e.type==='keydown'){e.stopPropagation();if(e.key!=='Escape')return}d.remove()};d.addEventListener('click',off);d.addEventListener('keydown',off);document.body.append(d);d.focus()}
+S['3b']=['The feminist lens',['Who is in the data?','Who did the hidden work?','Did she say yes?','Who decides?','Who could be hurt?','Who gains?'],'Sometimes the right answer is no AI.'];
 const alt=n=>`Cheat sheet: ${S[n][0]} ${S[n][1].join(' ')} ${S[n][2]}`;
-window.sheetPanel=function(el,n){const b=typeof el==='string'?document.querySelector(el):el;if(!b)return;const [t,l,z]=S[n];
- b.innerHTML=`<div class="xsh"><button class="pic" aria-label="Make the picture bigger"><img src="img/sheet${n}.webp" alt="${E(alt(n))}"></button><div class="txt">${n===3?`<p class="btm">${E(l[0])}</p>`:''}<ol>${(n===3?l.slice(1):l).map(x=>`<li>${E(x)}</li>`).join('')}</ol><p class="btm">${E(z)}</p><div class="xrow"><a class="xbtn" href="img/sheet${n}.webp" download="Session ${n} cheat sheet.webp">Save the picture</a><button data-b>Make it bigger</button></div></div></div>`;
- b.querySelector('.pic').addEventListener('click',()=>big(n));b.querySelector('[data-b]').addEventListener('click',()=>big(n))};
+window.bigSheet=function(n){const back=document.activeElement,d=document.createElement('div');d.className='xbig';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cheat sheet, large');d.innerHTML=`<img src="img/sheet${n}.webp" alt="${E(alt(n))}"><button>Close</button>`;
+ const off=()=>{d.remove();back&&back.focus()};d.querySelector('button').addEventListener('click',off);d.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')off()});['touchstart','touchend'].forEach(t=>d.addEventListener(t,e=>e.stopPropagation(),{passive:true}));document.body.append(d);d.querySelector('button').focus()};
+window.sheetPanel=function(el,n){const b=typeof el==='string'?document.querySelector(el):el;if(!b)return;const a=n===3?[3,'3b']:[n];
+ b.innerHTML=`<div class="xsh"><div class="xss">${a.map(k=>`<button class="pic" data-b="${k}" aria-label="Open ${E(S[k][0])} in full size"><img src="img/sheet${k}.webp" alt="${E(alt(k))}"></button>`).join('')}</div><div class="xrow">${a.map(k=>`<button class="go" data-b="${k}">Read ${a.length>1?E(S[k][0]):'it full size'}</button>`).join('')}<a class="xbtn" href="cheat-sheets.pdf" target="_blank" rel="noopener">All sheets to print (PDF)</a></div></div>`;
+ b.addEventListener('click',e=>{const x=e.target.closest('[data-b]');if(x)bigSheet(x.dataset.b)})};
 
 /* ---------- tools for each job ---------- */
 const CN=1;
@@ -51,7 +52,7 @@ const T=[
 {j:'Slides and reports',k:'Presentation tool',w:'You give it a report or notes. It makes slides you can edit.',y:'It saves the slow part: cutting text and making a layout.',s:'Gemini Canvas, then open it in Google Slides (Session 5, Lab 1).',c:'Check every number on every slide.',
  r:[['Gemini Canvas','Free, with limits','You want slides that open in Google Slides.'],['Gamma','400 free credits once. Plus $9 a month, paid yearly','You want a good looking deck fast.'],['Canva','Free. Nonprofits can apply for the full version free','You want your own colours and logo.'],['Copilot in PowerPoint','From about $10 a month','Your donor wants a PowerPoint file.'],['Kimi','Free plan','You want slides and sheets from a long public document.',CN],['Z.ai','Free slides','You want to try another free slide maker.',CN]]},
 {j:'Posters and pictures',k:'Design tool',w:'It makes a drawing, or a full poster you can change.',y:'Use a design tool when you need to fix words later. Use a picture tool when you only need one drawing.',s:'Canva. You can change every word.',c:'Drawings only. No survivor photos, and no AI photos of “survivors”.',
- r:[['Canva','Free: 20 AI uses a month. Free for approved nonprofits','You need posters, posts and Nepali text you can edit.'],['ChatGPT Images','Free, a few a day','You want a drawing with short English words. We made our cheat sheets with it.'],['Gemini images','Free, limited','You want a drawing, and small changes by chatting.'],['Adobe Express','Free. Nonprofits can apply for Premium free','You want ready templates like Canva.'],['Adobe Firefly','Free, limited','You worry about copyright. Adobe says it trains on licensed content.'],['Ideogram','May not be free for new accounts','The words inside the picture matter most.'],['Qwen Chat','Free, with daily limits','You want free pictures for something public.',CN]]},
+ r:[['Canva','Free: 20 AI uses a month. Free for approved nonprofits','You need posters, posts and Nepali text you can edit.'],['ChatGPT Images','Free, a few a day','You want a drawing with short English words. The people in our cheat sheets came from it.'],['Gemini images','Free, limited','You want a drawing, and small changes by chatting.'],['Adobe Express','Free. Nonprofits can apply for Premium free','You want ready templates like Canva.'],['Adobe Firefly','Free, limited','You worry about copyright. Adobe says it trains on licensed content.'],['Ideogram','May not be free for new accounts','The words inside the picture matter most.'],['Qwen Chat','Free, with daily limits','You want free pictures for something public.',CN]]},
 {j:'Short videos',k:'Video tool',w:'It turns words or a picture into a clip, or helps cut your own.',y:'A real person on a phone is trusted more. Use AI for drawings, subtitles and cutting.',s:'Film a colleague on a phone. Cut it in CapCut. Use Google Vids for drawn clips.',c:'Free clips often have a watermark. Say it is AI.',
  r:[['Google Vids','Free with a Google account, on a computer','You want drawn clips and a voice.'],['CapCut','Free. Automatic subtitles need Pro','You cut phone videos.',CN],['Canva','Free, with limits','You want ready video templates.'],['Kling','Free daily uses, watermark, not for business use','You want to test smooth, realistic motion.',CN],['Dreamina','Free daily credits, watermark','You want to try short clips from words.',CN]]},
 {j:'Budgets, surveys, charts',k:'Spreadsheet',w:'The sheet does the maths. AI writes the formula or the chart for you.',y:'Chatbots guess numbers. A formula does not.',s:'Google Sheets or Excel. Ask a chatbot for the formula, not the total.',c:'Check one line by hand. Keep names and salaries out.',
